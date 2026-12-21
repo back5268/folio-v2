@@ -24,3 +24,10 @@ dist-ssr
 *.sw?
 test-results
 playwright-report
+
+# Local data and personal exports
+.env
+.env.*
+!.env.example
+folio-v2-*.json
+backups/

@@ -13,7 +13,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 Mở [Folio trên máy](http://127.0.0.1:5173/#/vocabulary). Nên sử dụng cùng địa chỉ và cổng qua các lần học. Trình duyệt phân tách dữ liệu của localhost, 127.0.0.1 và các cổng khác nhau.
 
-Bản build dùng đường dẫn gốc `/folio-v2/` và HashRouter để cho phép tải lại liên kết sâu. Chạy `npm run build` rồi `npm run preview` để xem bản build trên máy. Dự án không kèm quy trình tự triển khai.
+Bản build dùng đường dẫn gốc `/folio-v2/` và HashRouter để cho phép tải lại liên kết sâu. Chạy `npm run build` rồi `npm run preview` để xem bản build trên máy. Push lên nhánh `folio-v2` của `back5268/folio-v2` sẽ kích hoạt GitHub Actions. Xem [hướng dẫn triển khai và khôi phục](DEPLOYMENT.md) trước lần push đầu tiên.
 
 ## Cách học
 
