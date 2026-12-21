@@ -1,7 +1,8 @@
 import { useState, useRef } from 'react'
-import { Check, Download, Upload } from 'lucide-react'
+import { Check, Download, Upload, Volume2, RotateCcw } from 'lucide-react'
 import { Dialog } from '../../components/UI'
-import { useFolio, themes, cue, notify } from '../../stores/useFolio'
+import { audioDefaults } from '../../services/feedback'
+import { useFolio, themes, cue, speak, notify } from '../../stores/useFolio'
 export function ThemePicker({ full = false }) {
   const theme = useFolio((s) => s.preferences.theme),
     configure = useFolio((s) => s.configure)
@@ -87,32 +88,50 @@ export function CardSettings() {
     </>
   )
 }
-function FeedbackSettings() {
-  const { sound, volume } = useFolio((s) => s.preferences)
+function VolumeSetting({ label, name, disabled }) {
+  const value = useFolio((s) => s.preferences[name])
+  const configure = useFolio((s) => s.configure)
+  return (
+    <label className="setting volume">
+      {label}
+      <input
+        type="range"
+        aria-label={label}
+        aria-valuetext={value + '%'}
+        min="0"
+        max="100"
+        value={value}
+        disabled={disabled}
+        onChange={(e) => configure({ [name]: +e.target.value })}
+      />
+      <output>{value}%</output>
+    </label>
+  )
+}
+
+function AudioSettings() {
+  const { sound, volume, speechVolume } = useFolio((s) => s.preferences)
   const configure = useFolio((s) => s.configure)
   return (
     <>
+      <VolumeSetting label="Âm lượng phát âm" name="speechVolume" />
+      <button className="text-link" onClick={() => speak('beautiful')} disabled={!speechVolume}>
+        <Volume2 size={16} /> Nghe thử giọng đọc
+      </button>
       <h3>Âm thanh học tập</h3>
       <Setting label="Âm thanh phản hồi" name="sound" />
-      <label className="setting volume">
-        Âm lượng
-        <input
-          type="range"
-          aria-label="Âm lượng phản hồi"
-          min="0"
-          max="100"
-          value={volume}
-          disabled={!sound}
-          onChange={(e) => configure({ volume: +e.target.value })}
-        />
-        <output>{volume}%</output>
-      </label>
-      <div className="actions">
+      <VolumeSetting label="Âm lượng phản hồi" name="volume" disabled={!sound} />
+      <div className="row audio-previews">
         <button className="text-link" onClick={() => cue('correct')} disabled={!sound || !volume}>
-          Nghe thử
+          <Volume2 size={16} /> Nghe thử âm đúng
         </button>
-        <small>Giọng đọc có điều khiển riêng.</small>
+        <button className="text-link" onClick={() => cue('incorrect')} disabled={!sound || !volume}>
+          <Volume2 size={16} /> Nghe thử âm sai
+        </button>
       </div>
+      <button className="text-link" onClick={() => configure(audioDefaults)}>
+        <RotateCcw size={16} /> Khôi phục âm lượng mặc định
+      </button>
     </>
   )
 }
@@ -234,7 +253,7 @@ export default function Settings({ onClose }) {
         label="Tốc độ đọc"
         options={[0.7, 0.9, 1, 1.2].map((n) => [n, n + '×'])}
       />
-      <FeedbackSettings />
+      <AudioSettings />
       <Data />
     </Dialog>
   )

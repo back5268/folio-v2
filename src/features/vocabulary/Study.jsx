@@ -98,6 +98,7 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
       } else if (kind === 'answer') {
         if (!(await answer(next, payload))) return
         if (mode !== 'test') cue(payload.correct ? 'correct' : 'incorrect')
+        else if (next.done) cue('test')
       } else await writeSession(next)
       // A new combined run is mounted once by the live query above. Rendering it
       // here first would reset a just-flipped card or typed response on remount.

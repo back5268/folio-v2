@@ -10,12 +10,12 @@ import {
   Shuffle,
   SlidersHorizontal,
 } from 'lucide-react'
-import { useFolio } from '../../stores/useFolio'
+import { useFolio, speak } from '../../stores/useFolio'
 import { db } from '../../database/db'
 import { useShortcuts } from '../../hooks/useShortcuts'
 import { useNow } from '../../hooks/useLibrary'
 import { hasInteracted } from '../../services/feedback'
-import { speak, stopSpeech } from '../../services/speech'
+import { stopSpeech } from '../../services/speech'
 import { mixRemaining } from '../../services/combined'
 import { shuffle } from '../../services/practice'
 import { grades, preview } from '../../services/scheduler'
@@ -123,9 +123,9 @@ export default function Flashcards({ session, word, busy, update, catalog, words
   const last = index === ids.length - 1
   const rated = ratings[word.id]
   useEffect(() => {
-    if (autoSpeak && hasInteracted() && reverse === flipped) speak(word.en)
+    if (!busy && autoSpeak && hasInteracted() && reverse === flipped) speak(word.en)
     return stopSpeech
-  }, [word.en, autoSpeak, reverse, flipped])
+  }, [word.en, autoSpeak, reverse, flipped, busy])
   function move(step, grade) {
     if (busy || index + step < 0 || (grade && (!flipped || rated))) return
     const done = index + step >= ids.length

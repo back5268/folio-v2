@@ -2,8 +2,8 @@ import { createPortal } from 'react-dom'
 import { useEffect, useId, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, AudioLines, Search as SearchIcon, Volume2, X } from 'lucide-react'
-import { useFolio } from '../stores/useFolio'
-import { speak, stopSpeech } from '../services/speech'
+import { useFolio, speak } from '../stores/useFolio'
+import { stopSpeech } from '../services/speech'
 
 export function IconButton({ label, children, className = '', ...props }) {
   return (

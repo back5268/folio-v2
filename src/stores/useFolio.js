@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { db } from '../database/db'
-import { playCue, silence } from '../services/feedback'
+import { playSpeech, stopSpeech } from '../services/speech'
+import { audioDefaults, playCue, silence } from '../services/feedback'
 export const themes = [
   { id: 'pine', name: 'Pine Green', color: '#367866' },
   { id: 'iris', name: 'Iris', color: '#9191c5' },
@@ -19,7 +20,7 @@ export const defaults = {
   accent: 'us',
   rate: 0.9,
   sound: true,
-  volume: 35,
+  ...audioDefaults,
   view: 'grid',
 }
 let timer
@@ -29,7 +30,14 @@ export function notify(toast) {
   timer = setTimeout(() => useFolio.setState({ toast: '' }), 3300)
 }
 export const onFailure = (e) => notify('Không thể lưu. ' + e.message)
-export const cue = (name) => playCue(name, useFolio.getState().preferences)
+export function cue(name) {
+  if (playCue(name, useFolio.getState().preferences)) stopSpeech()
+}
+export function speak(text) {
+  playSpeech(text, useFolio.getState().preferences, notify, (speaking) =>
+    useFolio.setState({ speaking }),
+  )
+}
 export const useFolio = create((set, get) => ({
   preferences: defaults,
   toast: '',
@@ -37,7 +45,8 @@ export const useFolio = create((set, get) => ({
   speaking: null,
   configure(change) {
     const preferences = { ...get().preferences, ...change }
-    if (!preferences.sound) silence()
+    if (!preferences.sound || !preferences.volume) silence()
+    if (!preferences.speechVolume) stopSpeech()
     set({ preferences })
     db.settings.put({ id: 'preferences', value: preferences }).catch(onFailure)
   },
@@ -45,6 +54,11 @@ export const useFolio = create((set, get) => ({
 export async function bootstrap(catalog) {
   const saved = await db.settings.get('preferences')
   const preferences = { ...defaults, ...saved?.value }
-  if (!saved) await db.settings.put({ id: 'preferences', value: preferences })
+  // Legacy installations stored 35 even when the slider was never touched.
+  // The presence of speechVolume marks the new scale, including a deliberate 35.
+  if (saved?.value.speechVolume == null) {
+    if (saved?.value.volume === 35) preferences.volume = audioDefaults.volume
+    await db.settings.put({ id: 'preferences', value: preferences })
+  }
   useFolio.setState({ catalog, preferences })
 }

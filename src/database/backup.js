@@ -131,6 +131,7 @@ const schemas = {
       rate: num.min(0.5).max(2),
       sound: bool,
       volume: int.max(100),
+      speechVolume: int.max(100).optional(),
     }),
   }),
 }

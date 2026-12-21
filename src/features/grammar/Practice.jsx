@@ -136,13 +136,16 @@ export default function Practice({ l, progress, save, test, back }) {
     const q = questions[rows.length]
     const correct = q.type === 'translation' ? null : grade(q, value)
     if (!test && correct != null) cue(correct ? 'correct' : 'incorrect')
+    else if (test && rows.length + 1 === questions.length) cue('test')
     record([...rows, { id: q.id, value, correct }], !test)
   }
-  const assess = (i, correct) =>
+  const assess = (i, correct) => {
+    cue(correct ? 'correct' : 'incorrect')
     record(
       rows.map((a, j) => (i === j ? { ...a, correct } : a)),
       !test,
     )
+  }
   const retry = () => save({ [key]: [], reviewing: false })
   if (reviewing && (!submitted || pending !== -1)) {
     const i = rows.length - 1
