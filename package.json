@@ -1,0 +1,45 @@
+{
+  "name": "folio-v2",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint src scripts e2e *.js",
+    "preview": "vite preview",
+    "format": "prettier --write src scripts e2e index.html *.js",
+    "test": "vitest run",
+    "validate": "node scripts/validate-content.js",
+    "test:e2e": "playwright test",
+    "format:check": "prettier --check src scripts e2e index.html *.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5",
+    "@fontsource-variable/lora": "^5",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "lucide-react": "^1.94.0",
+    "motion": "^12",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7",
+    "ts-fsrs": "^6.0.1",
+    "zod": "^4.6.7",
+    "zustand": "^5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7",
+    "fake-indexeddb": "^6.2.9",
+    "globals": "^16",
+    "prettier": "^3",
+    "tailwindcss": "^4",
+    "vite": "^8.4.3",
+    "vitest": "^4"
+  }
+}

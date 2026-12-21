@@ -1,0 +1,2535 @@
+{
+  "lessons": [
+    {
+      "id": "folio-vn-a1-01",
+      "title": "A1 · 01 — Đại từ làm chủ ngữ",
+      "subtitle": "I, you, he, she, it, we, they + động từ",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm đại từ làm chủ ngữ.",
+      "theory": "Chọn đại từ theo người được nói đến. We gồm cả người nói, they chỉ nhóm người khác.",
+      "formula": "I, you, he, she, it, we, they + động từ",
+      "use": "Chọn đại từ theo người được nói đến. We gồm cả người nói, they chỉ nhóm người khác.",
+      "cue": "She is my sister.",
+      "comparison": "Her là tân ngữ hoặc từ chỉ sở hữu. Đầu câu này cần she.",
+      "example": "She is my sister.",
+      "examples": [
+        [
+          "She is my sister.",
+          "Cô ấy là chị tôi."
+        ],
+        [
+          "We live in Hanoi.",
+          "Chúng tôi sống ở Hà Nội."
+        ],
+        [
+          "They play football.",
+          "Họ chơi bóng đá."
+        ]
+      ],
+      "translation": "Cô ấy là chị tôi.",
+      "parts": [
+        [
+          "She",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Cô ấy"
+        ],
+        [
+          "is",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "là"
+        ],
+        [
+          "my sister.",
+          "C",
+          "Bổ ngữ cho chủ ngữ",
+          null,
+          "chị tôi"
+        ]
+      ],
+      "mistake": [
+        "Her is my sister.",
+        "She is my sister.",
+        "Her là tân ngữ hoặc từ chỉ sở hữu. Đầu câu này cần she."
+      ],
+      "summary": "I, you, he, she, it, we, they + động từ",
+      "questions": [
+        {
+          "id": "folio-vn-a1-01-q1",
+          "lessonId": "folio-vn-a1-01",
+          "type": "choice",
+          "prompt": "____ work here.",
+          "answer": "I",
+          "explanation": "I work here. — Chọn đại từ theo người được nói đến. We gồm cả người nói, they chỉ nhóm người khác.",
+          "topic": "Đại từ làm chủ ngữ",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Me",
+            "I"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-01-q2",
+          "lessonId": "folio-vn-a1-01",
+          "type": "choice",
+          "prompt": "My brothers are students. ____ study here.",
+          "answer": "They",
+          "explanation": "My brothers are students. They study here. — Chọn đại từ theo người được nói đến. We gồm cả người nói, they chỉ nhóm người khác.",
+          "topic": "Đại từ làm chủ ngữ",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Them",
+            "They"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-01-q3",
+          "lessonId": "folio-vn-a1-01",
+          "type": "choice",
+          "prompt": "____ like music.",
+          "answer": "We",
+          "explanation": "We like music. — Chọn đại từ theo người được nói đến. We gồm cả người nói, they chỉ nhóm người khác.",
+          "topic": "Đại từ làm chủ ngữ",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Us",
+            "We"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-01-q4",
+          "lessonId": "folio-vn-a1-01",
+          "type": "order",
+          "prompt": "live / in / We / Hanoi",
+          "answer": "We live in Hanoi.",
+          "explanation": "Chúng tôi sống ở Hà Nội. — I, you, he, she, it, we, they + động từ",
+          "topic": "Đại từ làm chủ ngữ",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-01-q5",
+          "lessonId": "folio-vn-a1-01",
+          "type": "translation",
+          "prompt": "Cô ấy là chị tôi.",
+          "answer": "She is my sister.",
+          "explanation": "Chọn đại từ theo người được nói đến. We gồm cả người nói, they chỉ nhóm người khác. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Đại từ làm chủ ngữ",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-01-q6",
+          "lessonId": "folio-vn-a1-01",
+          "type": "choice",
+          "prompt": "My bike is new. ____ is blue.",
+          "answer": "It",
+          "explanation": "My bike is new. It is blue. — Chọn đại từ theo người được nói đến. We gồm cả người nói, they chỉ nhóm người khác.",
+          "topic": "Đại từ làm chủ ngữ",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "It",
+            "He"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-01-q7",
+          "lessonId": "folio-vn-a1-01",
+          "type": "translation",
+          "prompt": "Họ chơi bóng đá.",
+          "answer": "They play football.",
+          "explanation": "I, you, he, she, it, we, they + động từ. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Đại từ làm chủ ngữ",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-02",
+      "title": "A1 · 02 — Động từ be",
+      "subtitle": "I am • he/she/it is • you/we/they are",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm động từ be.",
+      "theory": "Dùng be để giới thiệu, mô tả trạng thái hoặc vị trí. Chia be theo chủ ngữ.",
+      "formula": "I am • he/she/it is • you/we/they are",
+      "use": "Dùng be để giới thiệu, mô tả trạng thái hoặc vị trí. Chia be theo chủ ngữ.",
+      "cue": "I am a developer.",
+      "comparison": "I đi với am.",
+      "example": "I am a developer.",
+      "examples": [
+        [
+          "I am a developer.",
+          "Tôi là lập trình viên."
+        ],
+        [
+          "My friends are busy.",
+          "Bạn bè tôi đang bận."
+        ],
+        [
+          "The key is here.",
+          "Chìa khóa ở đây."
+        ]
+      ],
+      "translation": "Tôi là lập trình viên.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "am",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "là"
+        ],
+        [
+          "a developer.",
+          "C",
+          "Bổ ngữ cho chủ ngữ",
+          null,
+          "lập trình viên"
+        ]
+      ],
+      "mistake": [
+        "I is a developer.",
+        "I am a developer.",
+        "I đi với am."
+      ],
+      "summary": "I am • he/she/it is • you/we/they are",
+      "questions": [
+        {
+          "id": "folio-vn-a1-02-q1",
+          "lessonId": "folio-vn-a1-02",
+          "type": "choice",
+          "prompt": "My parents ____ at home.",
+          "answer": "are",
+          "explanation": "My parents are at home. — Dùng be để giới thiệu, mô tả trạng thái hoặc vị trí. Chia be theo chủ ngữ.",
+          "topic": "Động từ be",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "is",
+            "are"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-02-q2",
+          "lessonId": "folio-vn-a1-02",
+          "type": "choice",
+          "prompt": "I ____ tired.",
+          "answer": "am",
+          "explanation": "I am tired. — Dùng be để giới thiệu, mô tả trạng thái hoặc vị trí. Chia be theo chủ ngữ.",
+          "topic": "Động từ be",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "are",
+            "am"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-02-q3",
+          "lessonId": "folio-vn-a1-02",
+          "type": "choice",
+          "prompt": "This desk ____ new.",
+          "answer": "is",
+          "explanation": "This desk is new. — Dùng be để giới thiệu, mô tả trạng thái hoặc vị trí. Chia be theo chủ ngữ.",
+          "topic": "Động từ be",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "is",
+            "are"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-02-q4",
+          "lessonId": "folio-vn-a1-02",
+          "type": "order",
+          "prompt": "are / busy / friends / My",
+          "answer": "My friends are busy.",
+          "explanation": "Bạn bè tôi đang bận. — I am • he/she/it is • you/we/they are",
+          "topic": "Động từ be",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-02-q5",
+          "lessonId": "folio-vn-a1-02",
+          "type": "translation",
+          "prompt": "Tôi là lập trình viên.",
+          "answer": "I am a developer.",
+          "explanation": "Dùng be để giới thiệu, mô tả trạng thái hoặc vị trí. Chia be theo chủ ngữ. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Động từ be",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-02-q6",
+          "lessonId": "folio-vn-a1-02",
+          "type": "choice",
+          "prompt": "You ____ early.",
+          "answer": "are",
+          "explanation": "You are early. — Dùng be để giới thiệu, mô tả trạng thái hoặc vị trí. Chia be theo chủ ngữ.",
+          "topic": "Động từ be",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "are",
+            "am"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-02-q7",
+          "lessonId": "folio-vn-a1-02",
+          "type": "translation",
+          "prompt": "Chìa khóa ở đây.",
+          "answer": "The key is here.",
+          "explanation": "I am • he/she/it is • you/we/they are. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Động từ be",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-03",
+      "title": "A1 · 03 — Câu hỏi và phủ định với be",
+      "subtitle": "Be + chủ ngữ … ? • Chủ ngữ + be + not",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm câu hỏi và phủ định với be.",
+      "theory": "Đưa be lên trước chủ ngữ khi hỏi có hoặc không. Đặt not sau be khi phủ định.",
+      "formula": "Be + chủ ngữ … ? • Chủ ngữ + be + not",
+      "use": "Đưa be lên trước chủ ngữ khi hỏi có hoặc không. Đặt not sau be khi phủ định.",
+      "cue": "Are you ready?",
+      "comparison": "Khi be là động từ chính, đảo be lên đầu câu hỏi.",
+      "example": "Are you ready?",
+      "examples": [
+        [
+          "Are you ready?",
+          "Bạn sẵn sàng chưa?"
+        ],
+        [
+          "He is not here.",
+          "Anh ấy không có ở đây."
+        ],
+        [
+          "Is the shop open?",
+          "Cửa hàng có mở cửa không?"
+        ]
+      ],
+      "translation": "Bạn sẵn sàng chưa?",
+      "parts": [
+        [
+          "Are",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "là (đảo lên để hỏi)"
+        ],
+        [
+          "you",
+          "S",
+          "Chủ ngữ",
+          null,
+          "bạn"
+        ],
+        [
+          "ready?",
+          "C",
+          "Bổ ngữ cho chủ ngữ",
+          null,
+          "sẵn sàng"
+        ]
+      ],
+      "mistake": [
+        "Do you are ready?",
+        "Are you ready?",
+        "Khi be là động từ chính, đảo be lên đầu câu hỏi."
+      ],
+      "summary": "Be + chủ ngữ … ? • Chủ ngữ + be + not",
+      "questions": [
+        {
+          "id": "folio-vn-a1-03-q1",
+          "lessonId": "folio-vn-a1-03",
+          "type": "choice",
+          "prompt": "____ she at work?",
+          "answer": "Is",
+          "explanation": "Is she at work? — Đưa be lên trước chủ ngữ khi hỏi có hoặc không. Đặt not sau be khi phủ định.",
+          "topic": "Câu hỏi và phủ định với be",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Does",
+            "Is"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-03-q2",
+          "lessonId": "folio-vn-a1-03",
+          "type": "choice",
+          "prompt": "____ they late?",
+          "answer": "Are",
+          "explanation": "Are they late? — Đưa be lên trước chủ ngữ khi hỏi có hoặc không. Đặt not sau be khi phủ định.",
+          "topic": "Câu hỏi và phủ định với be",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Do",
+            "Are"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-03-q3",
+          "lessonId": "folio-vn-a1-03",
+          "type": "choice",
+          "prompt": "I ____ hungry.",
+          "answer": "am not",
+          "explanation": "I am not hungry. — Đưa be lên trước chủ ngữ khi hỏi có hoặc không. Đặt not sau be khi phủ định.",
+          "topic": "Câu hỏi và phủ định với be",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "am not",
+            "do not"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-03-q4",
+          "lessonId": "folio-vn-a1-03",
+          "type": "order",
+          "prompt": "here / He / is / not",
+          "answer": "He is not here.",
+          "explanation": "Anh ấy không có ở đây. — Be + chủ ngữ … ? • Chủ ngữ + be + not",
+          "topic": "Câu hỏi và phủ định với be",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-03-q5",
+          "lessonId": "folio-vn-a1-03",
+          "type": "translation",
+          "prompt": "Bạn sẵn sàng chưa?",
+          "answer": "Are you ready?",
+          "explanation": "Đưa be lên trước chủ ngữ khi hỏi có hoặc không. Đặt not sau be khi phủ định. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Câu hỏi và phủ định với be",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-03-q6",
+          "lessonId": "folio-vn-a1-03",
+          "type": "choice",
+          "prompt": "____ your room warm?",
+          "answer": "Is",
+          "explanation": "Is your room warm? — Đưa be lên trước chủ ngữ khi hỏi có hoặc không. Đặt not sau be khi phủ định.",
+          "topic": "Câu hỏi và phủ định với be",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Are",
+            "Is"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-03-q7",
+          "lessonId": "folio-vn-a1-03",
+          "type": "translation",
+          "prompt": "Cửa hàng có mở cửa không?",
+          "answer": "Is the shop open?",
+          "explanation": "Be + chủ ngữ … ? • Chủ ngữ + be + not. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Câu hỏi và phủ định với be",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-04",
+      "title": "A1 · 04 — Mạo từ",
+      "subtitle": "a/an + danh từ đếm được số ít • the + danh từ xác định",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm mạo từ.",
+      "theory": "Chọn a hoặc an theo âm đầu của từ tiếp theo. Dùng the khi người nghe biết rõ đối tượng nào.",
+      "formula": "a/an + danh từ đếm được số ít • the + danh từ xác định",
+      "use": "Chọn a hoặc an theo âm đầu của từ tiếp theo. Dùng the khi người nghe biết rõ đối tượng nào.",
+      "cue": "I need a pen.",
+      "comparison": "Pen bắt đầu bằng âm phụ âm nên dùng a.",
+      "example": "I need a pen.",
+      "examples": [
+        [
+          "I need a pen.",
+          "Tôi cần một cây bút."
+        ],
+        [
+          "She has an umbrella.",
+          "Cô ấy có một chiếc ô."
+        ],
+        [
+          "The pen is blue.",
+          "Cây bút đó màu xanh dương."
+        ]
+      ],
+      "translation": "Tôi cần một cây bút.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "need",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "cần"
+        ],
+        [
+          "a pen.",
+          "O",
+          "Tân ngữ",
+          null,
+          "một cây bút"
+        ]
+      ],
+      "mistake": [
+        "I need an pen.",
+        "I need a pen.",
+        "Pen bắt đầu bằng âm phụ âm nên dùng a."
+      ],
+      "summary": "a/an + danh từ đếm được số ít • the + danh từ xác định",
+      "questions": [
+        {
+          "id": "folio-vn-a1-04-q1",
+          "lessonId": "folio-vn-a1-04",
+          "type": "choice",
+          "prompt": "It takes ____ hour.",
+          "answer": "an",
+          "explanation": "It takes an hour. — Chọn a hoặc an theo âm đầu của từ tiếp theo. Dùng the khi người nghe biết rõ đối tượng nào.",
+          "topic": "Mạo từ",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "a",
+            "an"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-04-q2",
+          "lessonId": "folio-vn-a1-04",
+          "type": "choice",
+          "prompt": "He is ____ student.",
+          "answer": "a",
+          "explanation": "He is a student. — Chọn a hoặc an theo âm đầu của từ tiếp theo. Dùng the khi người nghe biết rõ đối tượng nào.",
+          "topic": "Mạo từ",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "an",
+            "a"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-04-q3",
+          "lessonId": "folio-vn-a1-04",
+          "type": "choice",
+          "prompt": "I saw a cat. ____ cat was black.",
+          "answer": "The",
+          "explanation": "I saw a cat. The cat was black. — Chọn a hoặc an theo âm đầu của từ tiếp theo. Dùng the khi người nghe biết rõ đối tượng nào.",
+          "topic": "Mạo từ",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "The",
+            "An"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-04-q4",
+          "lessonId": "folio-vn-a1-04",
+          "type": "order",
+          "prompt": "umbrella / She / has / an",
+          "answer": "She has an umbrella.",
+          "explanation": "Cô ấy có một chiếc ô. — a/an + danh từ đếm được số ít • the + danh từ xác định",
+          "topic": "Mạo từ",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-04-q5",
+          "lessonId": "folio-vn-a1-04",
+          "type": "translation",
+          "prompt": "Tôi cần một cây bút.",
+          "answer": "I need a pen.",
+          "explanation": "Chọn a hoặc an theo âm đầu của từ tiếp theo. Dùng the khi người nghe biết rõ đối tượng nào. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Mạo từ",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-04-q6",
+          "lessonId": "folio-vn-a1-04",
+          "type": "choice",
+          "prompt": "She has ____ university degree.",
+          "answer": "a",
+          "explanation": "She has a university degree. — Chọn a hoặc an theo âm đầu của từ tiếp theo. Dùng the khi người nghe biết rõ đối tượng nào.",
+          "topic": "Mạo từ",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "a",
+            "an"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-04-q7",
+          "lessonId": "folio-vn-a1-04",
+          "type": "translation",
+          "prompt": "Cây bút đó màu xanh dương.",
+          "answer": "The pen is blue.",
+          "explanation": "a/an + danh từ đếm được số ít • the + danh từ xác định. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Mạo từ",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-05",
+      "title": "A1 · 05 — Danh từ số nhiều",
+      "subtitle": "danh từ + s/es • phụ âm + y → ies",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm danh từ số nhiều.",
+      "theory": "Sau số lớn hơn một, dùng số nhiều. Một số dạng cần nhớ riêng như child → children và person → people.",
+      "formula": "danh từ + s/es • phụ âm + y → ies",
+      "use": "Sau số lớn hơn một, dùng số nhiều. Một số dạng cần nhớ riêng như child → children và person → people.",
+      "cue": "I have two bikes.",
+      "comparison": "Sau two cần danh từ số nhiều bikes.",
+      "example": "I have two bikes.",
+      "examples": [
+        [
+          "I have two bikes.",
+          "Tôi có hai chiếc xe đạp."
+        ],
+        [
+          "We need three boxes.",
+          "Chúng tôi cần ba chiếc hộp."
+        ],
+        [
+          "The children are happy.",
+          "Bọn trẻ rất vui."
+        ]
+      ],
+      "translation": "Tôi có hai chiếc xe đạp.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "have",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "có"
+        ],
+        [
+          "two bikes.",
+          "O",
+          "Tân ngữ",
+          null,
+          "hai chiếc xe đạp"
+        ]
+      ],
+      "mistake": [
+        "I have two bike.",
+        "I have two bikes.",
+        "Sau two cần danh từ số nhiều bikes."
+      ],
+      "summary": "danh từ + s/es • phụ âm + y → ies",
+      "questions": [
+        {
+          "id": "folio-vn-a1-05-q1",
+          "lessonId": "folio-vn-a1-05",
+          "type": "choice",
+          "prompt": "three ____",
+          "answer": "cities",
+          "explanation": "three cities — Sau số lớn hơn một, dùng số nhiều. Một số dạng cần nhớ riêng như child → children và person → people.",
+          "topic": "Danh từ số nhiều",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "cities",
+            "citys"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-05-q2",
+          "lessonId": "folio-vn-a1-05",
+          "type": "choice",
+          "prompt": "two ____",
+          "answer": "children",
+          "explanation": "two children — Sau số lớn hơn một, dùng số nhiều. Một số dạng cần nhớ riêng như child → children và person → people.",
+          "topic": "Danh từ số nhiều",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "childs",
+            "children"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-05-q3",
+          "lessonId": "folio-vn-a1-05",
+          "type": "choice",
+          "prompt": "five ____",
+          "answer": "buses",
+          "explanation": "five buses — Sau số lớn hơn một, dùng số nhiều. Một số dạng cần nhớ riêng như child → children và person → people.",
+          "topic": "Danh từ số nhiều",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "buses",
+            "buss"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-05-q4",
+          "lessonId": "folio-vn-a1-05",
+          "type": "order",
+          "prompt": "need / We / boxes / three",
+          "answer": "We need three boxes.",
+          "explanation": "Chúng tôi cần ba chiếc hộp. — danh từ + s/es • phụ âm + y → ies",
+          "topic": "Danh từ số nhiều",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-05-q5",
+          "lessonId": "folio-vn-a1-05",
+          "type": "translation",
+          "prompt": "Tôi có hai chiếc xe đạp.",
+          "answer": "I have two bikes.",
+          "explanation": "Sau số lớn hơn một, dùng số nhiều. Một số dạng cần nhớ riêng như child → children và person → people. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Danh từ số nhiều",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-05-q6",
+          "lessonId": "folio-vn-a1-05",
+          "type": "choice",
+          "prompt": "four ____",
+          "answer": "books",
+          "explanation": "four books — Sau số lớn hơn một, dùng số nhiều. Một số dạng cần nhớ riêng như child → children và person → people.",
+          "topic": "Danh từ số nhiều",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "books",
+            "book"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-05-q7",
+          "lessonId": "folio-vn-a1-05",
+          "type": "translation",
+          "prompt": "Bọn trẻ rất vui.",
+          "answer": "The children are happy.",
+          "explanation": "danh từ + s/es • phụ âm + y → ies. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Danh từ số nhiều",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-06",
+      "title": "A1 · 06 — Sở hữu",
+      "subtitle": "my/your/his/her/our/their + danh từ • tên người + 's",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm sở hữu.",
+      "theory": "Dùng từ chỉ sở hữu trước danh từ. Với tên một người, thêm 's để chỉ thứ thuộc về họ.",
+      "formula": "my/your/his/her/our/their + danh từ • tên người + 's",
+      "use": "Dùng từ chỉ sở hữu trước danh từ. Với tên một người, thêm 's để chỉ thứ thuộc về họ.",
+      "cue": "This is my desk.",
+      "comparison": "Mine đứng độc lập. Trước desk cần my.",
+      "example": "This is my desk.",
+      "examples": [
+        [
+          "This is my desk.",
+          "Đây là bàn của tôi."
+        ],
+        [
+          "Her bike is red.",
+          "Xe đạp của cô ấy màu đỏ."
+        ],
+        [
+          "Lan's room is small.",
+          "Phòng của Lan nhỏ."
+        ]
+      ],
+      "translation": "Đây là bàn của tôi.",
+      "parts": [
+        [
+          "This",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Đây"
+        ],
+        [
+          "is",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "là"
+        ],
+        [
+          "my desk.",
+          "C",
+          "Bổ ngữ cho chủ ngữ",
+          null,
+          "bàn của tôi"
+        ]
+      ],
+      "mistake": [
+        "This is mine desk.",
+        "This is my desk.",
+        "Mine đứng độc lập. Trước desk cần my."
+      ],
+      "summary": "my/your/his/her/our/their + danh từ • tên người + 's",
+      "questions": [
+        {
+          "id": "folio-vn-a1-06-q1",
+          "lessonId": "folio-vn-a1-06",
+          "type": "choice",
+          "prompt": "We love ____ garden.",
+          "answer": "our",
+          "explanation": "We love our garden. — Dùng từ chỉ sở hữu trước danh từ. Với tên một người, thêm 's để chỉ thứ thuộc về họ.",
+          "topic": "Sở hữu",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "ours",
+            "our"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-06-q2",
+          "lessonId": "folio-vn-a1-06",
+          "type": "choice",
+          "prompt": "He lost ____ phone.",
+          "answer": "his",
+          "explanation": "He lost his phone. — Dùng từ chỉ sở hữu trước danh từ. Với tên một người, thêm 's để chỉ thứ thuộc về họ.",
+          "topic": "Sở hữu",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "his",
+            "he"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-06-q3",
+          "lessonId": "folio-vn-a1-06",
+          "type": "choice",
+          "prompt": "____ house is big.",
+          "answer": "Their",
+          "explanation": "Their house is big. — Dùng từ chỉ sở hữu trước danh từ. Với tên một người, thêm 's để chỉ thứ thuộc về họ.",
+          "topic": "Sở hữu",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Theirs",
+            "Their"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-06-q4",
+          "lessonId": "folio-vn-a1-06",
+          "type": "order",
+          "prompt": "Her / is / bike / red",
+          "answer": "Her bike is red.",
+          "explanation": "Xe đạp của cô ấy màu đỏ. — my/your/his/her/our/their + danh từ • tên người + 's",
+          "topic": "Sở hữu",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-06-q5",
+          "lessonId": "folio-vn-a1-06",
+          "type": "translation",
+          "prompt": "Đây là bàn của tôi.",
+          "answer": "This is my desk.",
+          "explanation": "Dùng từ chỉ sở hữu trước danh từ. Với tên một người, thêm 's để chỉ thứ thuộc về họ. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Sở hữu",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-06-q6",
+          "lessonId": "folio-vn-a1-06",
+          "type": "choice",
+          "prompt": "This is ____ seat.",
+          "answer": "your",
+          "explanation": "This is your seat. — Dùng từ chỉ sở hữu trước danh từ. Với tên một người, thêm 's để chỉ thứ thuộc về họ.",
+          "topic": "Sở hữu",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "your",
+            "yours"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-06-q7",
+          "lessonId": "folio-vn-a1-06",
+          "type": "translation",
+          "prompt": "Phòng của Lan nhỏ.",
+          "answer": "Lan's room is small.",
+          "explanation": "my/your/his/her/our/their + danh từ • tên người + 's. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Sở hữu",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-07",
+      "title": "A1 · 07 — Từ chỉ định",
+      "subtitle": "this/that + số ít • these/those + số nhiều",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm từ chỉ định.",
+      "theory": "This và these chỉ vật ở gần. That và those chỉ vật ở xa. Chọn is hoặc are theo số lượng.",
+      "formula": "this/that + số ít • these/those + số nhiều",
+      "use": "This và these chỉ vật ở gần. That và those chỉ vật ở xa. Chọn is hoặc are theo số lượng.",
+      "cue": "This is my bag.",
+      "comparison": "Keys là số nhiều và ở gần nên dùng these.",
+      "example": "This is my bag.",
+      "examples": [
+        [
+          "This is my bag.",
+          "Đây là túi của tôi."
+        ],
+        [
+          "Those shoes are nice.",
+          "Đôi giày kia đẹp."
+        ],
+        [
+          "These are my keys.",
+          "Đây là những chiếc chìa khóa của tôi."
+        ]
+      ],
+      "translation": "Đây là túi của tôi.",
+      "parts": [
+        [
+          "This",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Đây"
+        ],
+        [
+          "is",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "là"
+        ],
+        [
+          "my bag.",
+          "C",
+          "Bổ ngữ cho chủ ngữ",
+          null,
+          "túi của tôi"
+        ]
+      ],
+      "mistake": [
+        "This are my keys.",
+        "This is my bag.",
+        "Keys là số nhiều và ở gần nên dùng these."
+      ],
+      "summary": "this/that + số ít • these/those + số nhiều",
+      "questions": [
+        {
+          "id": "folio-vn-a1-07-q1",
+          "lessonId": "folio-vn-a1-07",
+          "type": "choice",
+          "prompt": "____ car is fast.",
+          "answer": "That",
+          "explanation": "That car is fast. — This và these chỉ vật ở gần. That và those chỉ vật ở xa. Chọn is hoặc are theo số lượng.",
+          "topic": "Từ chỉ định",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "That",
+            "Those"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-07-q2",
+          "lessonId": "folio-vn-a1-07",
+          "type": "choice",
+          "prompt": "____ books are new.",
+          "answer": "These",
+          "explanation": "These books are new. — This và these chỉ vật ở gần. That và those chỉ vật ở xa. Chọn is hoặc are theo số lượng.",
+          "topic": "Từ chỉ định",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "This",
+            "These"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-07-q3",
+          "lessonId": "folio-vn-a1-07",
+          "type": "choice",
+          "prompt": "____ trees are tall.",
+          "answer": "Those",
+          "explanation": "Those trees are tall. — This và these chỉ vật ở gần. That và those chỉ vật ở xa. Chọn is hoặc are theo số lượng.",
+          "topic": "Từ chỉ định",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Those",
+            "That"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-07-q4",
+          "lessonId": "folio-vn-a1-07",
+          "type": "order",
+          "prompt": "nice / Those / shoes / are",
+          "answer": "Those shoes are nice.",
+          "explanation": "Đôi giày kia đẹp. — this/that + số ít • these/those + số nhiều",
+          "topic": "Từ chỉ định",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-07-q5",
+          "lessonId": "folio-vn-a1-07",
+          "type": "translation",
+          "prompt": "Đây là túi của tôi.",
+          "answer": "This is my bag.",
+          "explanation": "This và these chỉ vật ở gần. That và those chỉ vật ở xa. Chọn is hoặc are theo số lượng. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Từ chỉ định",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-07-q6",
+          "lessonId": "folio-vn-a1-07",
+          "type": "choice",
+          "prompt": "____ phone is mine.",
+          "answer": "This",
+          "explanation": "This phone is mine. — This và these chỉ vật ở gần. That và those chỉ vật ở xa. Chọn is hoặc are theo số lượng.",
+          "topic": "Từ chỉ định",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "This",
+            "These"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-07-q7",
+          "lessonId": "folio-vn-a1-07",
+          "type": "translation",
+          "prompt": "Đây là những chiếc chìa khóa của tôi.",
+          "answer": "These are my keys.",
+          "explanation": "this/that + số ít • these/those + số nhiều. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Từ chỉ định",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-08",
+      "title": "A1 · 08 — Hiện tại đơn",
+      "subtitle": "I/you/we/they + V • he/she/it + V-s/es",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm hiện tại đơn.",
+      "theory": "Dùng cho thói quen và sự thật. Với ngôi ba số ít, thêm s hoặc es. Have đổi thành has.",
+      "formula": "I/you/we/they + V • he/she/it + V-s/es",
+      "use": "Dùng cho thói quen và sự thật. Với ngôi ba số ít, thêm s hoặc es. Have đổi thành has.",
+      "cue": "I ride my bike daily.",
+      "comparison": "Chủ ngữ I dùng động từ nguyên mẫu.",
+      "example": "I ride my bike daily.",
+      "examples": [
+        [
+          "I ride my bike daily.",
+          "Tôi đạp xe hằng ngày."
+        ],
+        [
+          "She works from home.",
+          "Cô ấy làm việc tại nhà."
+        ],
+        [
+          "He has a dog.",
+          "Anh ấy có một con chó."
+        ]
+      ],
+      "translation": "Tôi đạp xe hằng ngày.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "ride",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "đạp"
+        ],
+        [
+          "my bike",
+          "O",
+          "Tân ngữ",
+          null,
+          "xe đạp của tôi"
+        ],
+        [
+          "daily.",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "hằng ngày"
+        ]
+      ],
+      "mistake": [
+        "I rides my bike daily.",
+        "I ride my bike daily.",
+        "Chủ ngữ I dùng động từ nguyên mẫu."
+      ],
+      "summary": "I/you/we/they + V • he/she/it + V-s/es",
+      "questions": [
+        {
+          "id": "folio-vn-a1-08-q1",
+          "lessonId": "folio-vn-a1-08",
+          "type": "choice",
+          "prompt": "He ____ to work by bus.",
+          "answer": "goes",
+          "explanation": "He goes to work by bus. — Dùng cho thói quen và sự thật. Với ngôi ba số ít, thêm s hoặc es. Have đổi thành has.",
+          "topic": "Hiện tại đơn",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "goes",
+            "go"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-08-q2",
+          "lessonId": "folio-vn-a1-08",
+          "type": "choice",
+          "prompt": "They ____ tennis.",
+          "answer": "play",
+          "explanation": "They play tennis. — Dùng cho thói quen và sự thật. Với ngôi ba số ít, thêm s hoặc es. Have đổi thành has.",
+          "topic": "Hiện tại đơn",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "play",
+            "plays"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-08-q3",
+          "lessonId": "folio-vn-a1-08",
+          "type": "choice",
+          "prompt": "My dad ____ a car.",
+          "answer": "has",
+          "explanation": "My dad has a car. — Dùng cho thói quen và sự thật. Với ngôi ba số ít, thêm s hoặc es. Have đổi thành has.",
+          "topic": "Hiện tại đơn",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "have",
+            "has"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-08-q4",
+          "lessonId": "folio-vn-a1-08",
+          "type": "order",
+          "prompt": "home / from / works / She",
+          "answer": "She works from home.",
+          "explanation": "Cô ấy làm việc tại nhà. — I/you/we/they + V • he/she/it + V-s/es",
+          "topic": "Hiện tại đơn",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-08-q5",
+          "lessonId": "folio-vn-a1-08",
+          "type": "translation",
+          "prompt": "Tôi đạp xe hằng ngày.",
+          "answer": "I ride my bike daily.",
+          "explanation": "Dùng cho thói quen và sự thật. Với ngôi ba số ít, thêm s hoặc es. Have đổi thành has. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Hiện tại đơn",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-08-q6",
+          "lessonId": "folio-vn-a1-08",
+          "type": "choice",
+          "prompt": "Lan ____ English.",
+          "answer": "studies",
+          "explanation": "Lan studies English. — Dùng cho thói quen và sự thật. Với ngôi ba số ít, thêm s hoặc es. Have đổi thành has.",
+          "topic": "Hiện tại đơn",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "study",
+            "studies"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-08-q7",
+          "lessonId": "folio-vn-a1-08",
+          "type": "translation",
+          "prompt": "Anh ấy có một con chó.",
+          "answer": "He has a dog.",
+          "explanation": "I/you/we/they + V • he/she/it + V-s/es. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Hiện tại đơn",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-09",
+      "title": "A1 · 09 — Do và does",
+      "subtitle": "Do/Does + chủ ngữ + V … ? • don't/doesn't + V",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm do và does.",
+      "theory": "Dùng does với ngôi ba số ít. Động từ chính sau do hoặc does luôn ở dạng nguyên mẫu.",
+      "formula": "Do/Does + chủ ngữ + V … ? • don't/doesn't + V",
+      "use": "Dùng does với ngôi ba số ít. Động từ chính sau do hoặc does luôn ở dạng nguyên mẫu.",
+      "cue": "Do you like tea?",
+      "comparison": "You đi với do.",
+      "example": "Do you like tea?",
+      "examples": [
+        [
+          "Do you like tea?",
+          "Bạn thích trà không?"
+        ],
+        [
+          "She does not drive.",
+          "Cô ấy không lái xe."
+        ],
+        [
+          "Does he work here?",
+          "Anh ấy có làm ở đây không?"
+        ]
+      ],
+      "translation": "Bạn thích trà không?",
+      "parts": [
+        [
+          "Do",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "trợ động từ hỏi"
+        ],
+        [
+          "you",
+          "S",
+          "Chủ ngữ",
+          null,
+          "bạn"
+        ],
+        [
+          "like",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "thích"
+        ],
+        [
+          "tea?",
+          "O",
+          "Tân ngữ",
+          null,
+          "trà"
+        ]
+      ],
+      "mistake": [
+        "Does you like tea?",
+        "Do you like tea?",
+        "You đi với do."
+      ],
+      "summary": "Do/Does + chủ ngữ + V … ? • don't/doesn't + V",
+      "questions": [
+        {
+          "id": "folio-vn-a1-09-q1",
+          "lessonId": "folio-vn-a1-09",
+          "type": "choice",
+          "prompt": "____ your sister cook?",
+          "answer": "Does",
+          "explanation": "Does your sister cook? — Dùng does với ngôi ba số ít. Động từ chính sau do hoặc does luôn ở dạng nguyên mẫu.",
+          "topic": "Do và does",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Does",
+            "Do"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-09-q2",
+          "lessonId": "folio-vn-a1-09",
+          "type": "choice",
+          "prompt": "He doesn't ____ meat.",
+          "answer": "eat",
+          "explanation": "He doesn't eat meat. — Dùng does với ngôi ba số ít. Động từ chính sau do hoặc does luôn ở dạng nguyên mẫu.",
+          "topic": "Do và does",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "eat",
+            "eats"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-09-q3",
+          "lessonId": "folio-vn-a1-09",
+          "type": "choice",
+          "prompt": "We ____ smoke.",
+          "answer": "don't",
+          "explanation": "We don't smoke. — Dùng does với ngôi ba số ít. Động từ chính sau do hoặc does luôn ở dạng nguyên mẫu.",
+          "topic": "Do và does",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "doesn't",
+            "don't"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-09-q4",
+          "lessonId": "folio-vn-a1-09",
+          "type": "order",
+          "prompt": "drive / She / not / does",
+          "answer": "She does not drive.",
+          "explanation": "Cô ấy không lái xe. — Do/Does + chủ ngữ + V … ? • don't/doesn't + V",
+          "topic": "Do và does",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-09-q5",
+          "lessonId": "folio-vn-a1-09",
+          "type": "translation",
+          "prompt": "Bạn thích trà không?",
+          "answer": "Do you like tea?",
+          "explanation": "Dùng does với ngôi ba số ít. Động từ chính sau do hoặc does luôn ở dạng nguyên mẫu. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Do và does",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-09-q6",
+          "lessonId": "folio-vn-a1-09",
+          "type": "choice",
+          "prompt": "Does she ____ here?",
+          "answer": "live",
+          "explanation": "Does she live here? — Dùng does với ngôi ba số ít. Động từ chính sau do hoặc does luôn ở dạng nguyên mẫu.",
+          "topic": "Do và does",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "live",
+            "lives"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-09-q7",
+          "lessonId": "folio-vn-a1-09",
+          "type": "translation",
+          "prompt": "Anh ấy có làm ở đây không?",
+          "answer": "Does he work here?",
+          "explanation": "Do/Does + chủ ngữ + V … ? • don't/doesn't + V. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Do và does",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-10",
+      "title": "A1 · 10 — Câu hỏi có từ để hỏi",
+      "subtitle": "Wh-word + be + chủ ngữ … ? • Wh-word + do/does + chủ ngữ + V … ?",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm câu hỏi có từ để hỏi.",
+      "theory": "Where hỏi nơi chốn, when hỏi thời gian, why hỏi lý do và how hỏi cách thức.",
+      "formula": "Wh-word + be + chủ ngữ … ? • Wh-word + do/does + chủ ngữ + V … ?",
+      "use": "Where hỏi nơi chốn, when hỏi thời gian, why hỏi lý do và how hỏi cách thức.",
+      "cue": "Where do you live?",
+      "comparison": "Live là động từ thường nên cần do khi hỏi với you.",
+      "example": "Where do you live?",
+      "examples": [
+        [
+          "Where do you live?",
+          "Bạn sống ở đâu?"
+        ],
+        [
+          "Why are you late?",
+          "Tại sao bạn đến muộn?"
+        ],
+        [
+          "How do you travel?",
+          "Bạn đi lại bằng cách nào?"
+        ]
+      ],
+      "translation": "Bạn sống ở đâu?",
+      "parts": [
+        [
+          "Where",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "ở đâu"
+        ],
+        [
+          "do",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "trợ động từ hỏi"
+        ],
+        [
+          "you",
+          "S",
+          "Chủ ngữ",
+          null,
+          "bạn"
+        ],
+        [
+          "live?",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "sống"
+        ]
+      ],
+      "mistake": [
+        "Where you live?",
+        "Where do you live?",
+        "Live là động từ thường nên cần do khi hỏi với you."
+      ],
+      "summary": "Wh-word + be + chủ ngữ … ? • Wh-word + do/does + chủ ngữ + V … ?",
+      "questions": [
+        {
+          "id": "folio-vn-a1-10-q1",
+          "lessonId": "folio-vn-a1-10",
+          "type": "choice",
+          "prompt": "____ do you live? In Hanoi.",
+          "answer": "Where",
+          "explanation": "Where do you live? In Hanoi. — Where hỏi nơi chốn, when hỏi thời gian, why hỏi lý do và how hỏi cách thức.",
+          "topic": "Câu hỏi có từ để hỏi",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "When",
+            "Where"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-10-q2",
+          "lessonId": "folio-vn-a1-10",
+          "type": "choice",
+          "prompt": "____ are you here? To study.",
+          "answer": "Why",
+          "explanation": "Why are you here? To study. — Where hỏi nơi chốn, when hỏi thời gian, why hỏi lý do và how hỏi cách thức.",
+          "topic": "Câu hỏi có từ để hỏi",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Where",
+            "Why"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-10-q3",
+          "lessonId": "folio-vn-a1-10",
+          "type": "choice",
+          "prompt": "____ do you travel? By bus.",
+          "answer": "How",
+          "explanation": "How do you travel? By bus. — Where hỏi nơi chốn, when hỏi thời gian, why hỏi lý do và how hỏi cách thức.",
+          "topic": "Câu hỏi có từ để hỏi",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "How",
+            "When"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-10-q4",
+          "lessonId": "folio-vn-a1-10",
+          "type": "order",
+          "prompt": "late / you / Why / are",
+          "answer": "Why are you late?",
+          "explanation": "Tại sao bạn đến muộn? — Wh-word + be + chủ ngữ … ? • Wh-word + do/does + chủ ngữ + V … ?",
+          "topic": "Câu hỏi có từ để hỏi",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-10-q5",
+          "lessonId": "folio-vn-a1-10",
+          "type": "translation",
+          "prompt": "Bạn sống ở đâu?",
+          "answer": "Where do you live?",
+          "explanation": "Where hỏi nơi chốn, when hỏi thời gian, why hỏi lý do và how hỏi cách thức. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Câu hỏi có từ để hỏi",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-10-q6",
+          "lessonId": "folio-vn-a1-10",
+          "type": "choice",
+          "prompt": "____ does it start? At nine.",
+          "answer": "When",
+          "explanation": "When does it start? At nine. — Where hỏi nơi chốn, when hỏi thời gian, why hỏi lý do và how hỏi cách thức.",
+          "topic": "Câu hỏi có từ để hỏi",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "When",
+            "Where"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-10-q7",
+          "lessonId": "folio-vn-a1-10",
+          "type": "translation",
+          "prompt": "Bạn đi lại bằng cách nào?",
+          "answer": "How do you travel?",
+          "explanation": "Wh-word + be + chủ ngữ … ? • Wh-word + do/does + chủ ngữ + V … ?. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Câu hỏi có từ để hỏi",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-11",
+      "title": "A1 · 11 — Trạng từ tần suất",
+      "subtitle": "chủ ngữ + often + V • chủ ngữ + be + often",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm trạng từ tần suất.",
+      "theory": "Trong câu trung tính, đặt usually, often, always, never trước động từ thường và sau be. Never đã có nghĩa phủ định.",
+      "formula": "chủ ngữ + often + V • chủ ngữ + be + often",
+      "use": "Trong câu trung tính, đặt usually, often, always, never trước động từ thường và sau be. Never đã có nghĩa phủ định.",
+      "cue": "I often cycle to work.",
+      "comparison": "I dùng cycle. Often đứng trước động từ thường.",
+      "example": "I often cycle to work.",
+      "examples": [
+        [
+          "I often cycle to work.",
+          "Tôi thường đạp xe đi làm."
+        ],
+        [
+          "He is always early.",
+          "Anh ấy luôn đến sớm."
+        ],
+        [
+          "We never drink coffee.",
+          "Chúng tôi không bao giờ uống cà phê."
+        ]
+      ],
+      "translation": "Tôi thường đạp xe đi làm.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "often",
+          "AdvWord",
+          "Trạng từ tần suất",
+          null,
+          "thường"
+        ],
+        [
+          "cycle",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "đạp xe"
+        ],
+        [
+          "to work.",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "đi làm"
+        ]
+      ],
+      "mistake": [
+        "I often cycles to work.",
+        "I often cycle to work.",
+        "I dùng cycle. Often đứng trước động từ thường."
+      ],
+      "summary": "chủ ngữ + often + V • chủ ngữ + be + often",
+      "questions": [
+        {
+          "id": "folio-vn-a1-11-q1",
+          "lessonId": "folio-vn-a1-11",
+          "type": "choice",
+          "prompt": "She ____ home.",
+          "answer": "often walks",
+          "explanation": "She often walks home. — Trong câu trung tính, đặt usually, often, always, never trước động từ thường và sau be. Never đã có nghĩa phủ định.",
+          "topic": "Trạng từ tần suất",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "often walks",
+            "often walk"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-11-q2",
+          "lessonId": "folio-vn-a1-11",
+          "type": "choice",
+          "prompt": "I ____ busy.",
+          "answer": "am usually",
+          "explanation": "I am usually busy. — Trong câu trung tính, đặt usually, often, always, never trước động từ thường và sau be. Never đã có nghĩa phủ định.",
+          "topic": "Trạng từ tần suất",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "usually do",
+            "am usually"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-11-q3",
+          "lessonId": "folio-vn-a1-11",
+          "type": "choice",
+          "prompt": "He ____ fish.",
+          "answer": "never eats",
+          "explanation": "He never eats fish. — Trong câu trung tính, đặt usually, often, always, never trước động từ thường và sau be. Never đã có nghĩa phủ định.",
+          "topic": "Trạng từ tần suất",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "never eats",
+            "never eat"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-11-q4",
+          "lessonId": "folio-vn-a1-11",
+          "type": "order",
+          "prompt": "is / He / early / always",
+          "answer": "He is always early.",
+          "explanation": "Anh ấy luôn đến sớm. — chủ ngữ + often + V • chủ ngữ + be + often",
+          "topic": "Trạng từ tần suất",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-11-q5",
+          "lessonId": "folio-vn-a1-11",
+          "type": "translation",
+          "prompt": "Tôi thường đạp xe đi làm.",
+          "answer": "I often cycle to work.",
+          "explanation": "Trong câu trung tính, đặt usually, often, always, never trước động từ thường và sau be. Never đã có nghĩa phủ định. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Trạng từ tần suất",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-11-q6",
+          "lessonId": "folio-vn-a1-11",
+          "type": "choice",
+          "prompt": "They ____ friendly.",
+          "answer": "are always",
+          "explanation": "They are always friendly. — Trong câu trung tính, đặt usually, often, always, never trước động từ thường và sau be. Never đã có nghĩa phủ định.",
+          "topic": "Trạng từ tần suất",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "are always",
+            "is always"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-11-q7",
+          "lessonId": "folio-vn-a1-11",
+          "type": "translation",
+          "prompt": "Chúng tôi không bao giờ uống cà phê.",
+          "answer": "We never drink coffee.",
+          "explanation": "chủ ngữ + often + V • chủ ngữ + be + often. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Trạng từ tần suất",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-12",
+      "title": "A1 · 12 — There is và there are",
+      "subtitle": "There is + số ít hoặc không đếm được • There are + số nhiều",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm there is và there are.",
+      "theory": "Dùng để nói một thứ hiện diện ở đâu đó. Đảo is hoặc are lên trước there khi hỏi.",
+      "formula": "There is + số ít hoặc không đếm được • There are + số nhiều",
+      "use": "Dùng để nói một thứ hiện diện ở đâu đó. Đảo is hoặc are lên trước there khi hỏi.",
+      "cue": "There is a lake nearby.",
+      "comparison": "A lake là số ít nên dùng is.",
+      "example": "There is a lake nearby.",
+      "examples": [
+        [
+          "There is a lake nearby.",
+          "Gần đây có một cái hồ."
+        ],
+        [
+          "There are two chairs.",
+          "Có hai chiếc ghế."
+        ],
+        [
+          "Is there a bank nearby?",
+          "Gần đây có ngân hàng không?"
+        ]
+      ],
+      "translation": "Gần đây có một cái hồ.",
+      "parts": [
+        [
+          "There",
+          "S",
+          "Chủ ngữ",
+          null,
+          "chủ ngữ hình thức"
+        ],
+        [
+          "is",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "có"
+        ],
+        [
+          "a lake",
+          "N",
+          "Cụm danh từ chỉ sự vật hiện diện",
+          null,
+          "một cái hồ"
+        ],
+        [
+          "nearby.",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "gần đây"
+        ]
+      ],
+      "mistake": [
+        "There are a lake nearby.",
+        "There is a lake nearby.",
+        "A lake là số ít nên dùng is."
+      ],
+      "summary": "There is + số ít hoặc không đếm được • There are + số nhiều",
+      "questions": [
+        {
+          "id": "folio-vn-a1-12-q1",
+          "lessonId": "folio-vn-a1-12",
+          "type": "choice",
+          "prompt": "There ____ three parks.",
+          "answer": "are",
+          "explanation": "There are three parks. — Dùng để nói một thứ hiện diện ở đâu đó. Đảo is hoặc are lên trước there khi hỏi.",
+          "topic": "There is và there are",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "is",
+            "are"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-12-q2",
+          "lessonId": "folio-vn-a1-12",
+          "type": "choice",
+          "prompt": "There ____ some milk.",
+          "answer": "is",
+          "explanation": "There is some milk. — Dùng để nói một thứ hiện diện ở đâu đó. Đảo is hoặc are lên trước there khi hỏi.",
+          "topic": "There is và there are",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "are",
+            "is"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-12-q3",
+          "lessonId": "folio-vn-a1-12",
+          "type": "choice",
+          "prompt": "____ there any eggs?",
+          "answer": "Are",
+          "explanation": "Are there any eggs? — Dùng để nói một thứ hiện diện ở đâu đó. Đảo is hoặc are lên trước there khi hỏi.",
+          "topic": "There is và there are",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Is",
+            "Are"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-12-q4",
+          "lessonId": "folio-vn-a1-12",
+          "type": "order",
+          "prompt": "chairs / There / two / are",
+          "answer": "There are two chairs.",
+          "explanation": "Có hai chiếc ghế. — There is + số ít hoặc không đếm được • There are + số nhiều",
+          "topic": "There is và there are",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-12-q5",
+          "lessonId": "folio-vn-a1-12",
+          "type": "translation",
+          "prompt": "Gần đây có một cái hồ.",
+          "answer": "There is a lake nearby.",
+          "explanation": "Dùng để nói một thứ hiện diện ở đâu đó. Đảo is hoặc are lên trước there khi hỏi. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "There is và there are",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-12-q6",
+          "lessonId": "folio-vn-a1-12",
+          "type": "choice",
+          "prompt": "There ____ a problem.",
+          "answer": "is",
+          "explanation": "There is a problem. — Dùng để nói một thứ hiện diện ở đâu đó. Đảo is hoặc are lên trước there khi hỏi.",
+          "topic": "There is và there are",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "are",
+            "is"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-12-q7",
+          "lessonId": "folio-vn-a1-12",
+          "type": "translation",
+          "prompt": "Gần đây có ngân hàng không?",
+          "answer": "Is there a bank nearby?",
+          "explanation": "There is + số ít hoặc không đếm được • There are + số nhiều. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "There is và there are",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-13",
+      "title": "A1 · 13 — Danh từ đếm được và lượng từ",
+      "subtitle": "many + số nhiều • much + không đếm được • some/any + danh từ",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm danh từ đếm được và lượng từ.",
+      "theory": "Dùng how many để hỏi số lượng vật đếm được và how much với lượng không đếm được. Some thường dùng trong câu khẳng định, any thường dùng khi phủ định.",
+      "formula": "many + số nhiều • much + không đếm được • some/any + danh từ",
+      "use": "Dùng how many để hỏi số lượng vật đếm được và how much với lượng không đếm được. Some thường dùng trong câu khẳng định, any thường dùng khi phủ định.",
+      "cue": "How much water do you need?",
+      "comparison": "Water ở đây là danh từ không đếm được.",
+      "example": "How much water do you need?",
+      "examples": [
+        [
+          "How much water do you need?",
+          "Bạn cần bao nhiêu nước?"
+        ],
+        [
+          "We have some apples.",
+          "Chúng tôi có vài quả táo."
+        ],
+        [
+          "I have no money.",
+          "Tôi không có tiền."
+        ]
+      ],
+      "translation": "Bạn cần bao nhiêu nước?",
+      "parts": [
+        [
+          "How much water",
+          "O",
+          "Tân ngữ",
+          null,
+          "bao nhiêu nước"
+        ],
+        [
+          "do",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "trợ động từ hỏi"
+        ],
+        [
+          "you",
+          "S",
+          "Chủ ngữ",
+          null,
+          "bạn"
+        ],
+        [
+          "need?",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "cần"
+        ]
+      ],
+      "mistake": [
+        "How many water do you need?",
+        "How much water do you need?",
+        "Water ở đây là danh từ không đếm được."
+      ],
+      "summary": "many + số nhiều • much + không đếm được • some/any + danh từ",
+      "questions": [
+        {
+          "id": "folio-vn-a1-13-q1",
+          "lessonId": "folio-vn-a1-13",
+          "type": "choice",
+          "prompt": "How ____ tickets do you need?",
+          "answer": "many",
+          "explanation": "How many tickets do you need? — Dùng how many để hỏi số lượng vật đếm được và how much với lượng không đếm được. Some thường dùng trong câu khẳng định, any thường dùng khi phủ định.",
+          "topic": "Danh từ đếm được và lượng từ",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "much",
+            "many"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-13-q2",
+          "lessonId": "folio-vn-a1-13",
+          "type": "choice",
+          "prompt": "How ____ rice is left?",
+          "answer": "much",
+          "explanation": "How much rice is left? — Dùng how many để hỏi số lượng vật đếm được và how much với lượng không đếm được. Some thường dùng trong câu khẳng định, any thường dùng khi phủ định.",
+          "topic": "Danh từ đếm được và lượng từ",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "much",
+            "many"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-13-q3",
+          "lessonId": "folio-vn-a1-13",
+          "type": "choice",
+          "prompt": "There aren't ____ eggs.",
+          "answer": "any",
+          "explanation": "There aren't any eggs. — Dùng how many để hỏi số lượng vật đếm được và how much với lượng không đếm được. Some thường dùng trong câu khẳng định, any thường dùng khi phủ định.",
+          "topic": "Danh từ đếm được và lượng từ",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "a",
+            "any"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-13-q4",
+          "lessonId": "folio-vn-a1-13",
+          "type": "order",
+          "prompt": "We / apples / some / have",
+          "answer": "We have some apples.",
+          "explanation": "Chúng tôi có vài quả táo. — many + số nhiều • much + không đếm được • some/any + danh từ",
+          "topic": "Danh từ đếm được và lượng từ",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-13-q5",
+          "lessonId": "folio-vn-a1-13",
+          "type": "translation",
+          "prompt": "Bạn cần bao nhiêu nước?",
+          "answer": "How much water do you need?",
+          "explanation": "Dùng how many để hỏi số lượng vật đếm được và how much với lượng không đếm được. Some thường dùng trong câu khẳng định, any thường dùng khi phủ định. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Danh từ đếm được và lượng từ",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-13-q6",
+          "lessonId": "folio-vn-a1-13",
+          "type": "choice",
+          "prompt": "I need ____ information.",
+          "answer": "some",
+          "explanation": "I need some information. — Dùng how many để hỏi số lượng vật đếm được và how much với lượng không đếm được. Some thường dùng trong câu khẳng định, any thường dùng khi phủ định.",
+          "topic": "Danh từ đếm được và lượng từ",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "a",
+            "some"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-13-q7",
+          "lessonId": "folio-vn-a1-13",
+          "type": "translation",
+          "prompt": "Tôi không có tiền.",
+          "answer": "I have no money.",
+          "explanation": "many + số nhiều • much + không đếm được • some/any + danh từ. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Danh từ đếm được và lượng từ",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-14",
+      "title": "A1 · 14 — Giới từ thời gian và nơi chốn",
+      "subtitle": "at + giờ • on + ngày • in + tháng/năm",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm giới từ thời gian và nơi chốn.",
+      "theory": "At chỉ một mốc giờ hay một điểm. On dùng với ngày hoặc bề mặt. In dùng với khoảng thời gian lớn hoặc bên trong một nơi.",
+      "formula": "at + giờ • on + ngày • in + tháng/năm",
+      "use": "At chỉ một mốc giờ hay một điểm. On dùng với ngày hoặc bề mặt. In dùng với khoảng thời gian lớn hoặc bên trong một nơi.",
+      "cue": "I start at eight.",
+      "comparison": "Với giờ cụ thể dùng at. Có thể bỏ o'clock.",
+      "example": "I start at eight.",
+      "examples": [
+        [
+          "I start at eight.",
+          "Tôi bắt đầu lúc tám giờ."
+        ],
+        [
+          "We meet on Monday.",
+          "Chúng tôi gặp nhau vào thứ Hai."
+        ],
+        [
+          "The keys are in my bag.",
+          "Chìa khóa ở trong túi của tôi."
+        ]
+      ],
+      "translation": "Tôi bắt đầu lúc tám giờ.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "start",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "bắt đầu"
+        ],
+        [
+          "at eight.",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "lúc tám giờ"
+        ]
+      ],
+      "mistake": [
+        "I start in eight o'clock.",
+        "I start at eight.",
+        "Với giờ cụ thể dùng at. Có thể bỏ o'clock."
+      ],
+      "summary": "at + giờ • on + ngày • in + tháng/năm",
+      "questions": [
+        {
+          "id": "folio-vn-a1-14-q1",
+          "lessonId": "folio-vn-a1-14",
+          "type": "choice",
+          "prompt": "My birthday is ____ May.",
+          "answer": "in",
+          "explanation": "My birthday is in May. — At chỉ một mốc giờ hay một điểm. On dùng với ngày hoặc bề mặt. In dùng với khoảng thời gian lớn hoặc bên trong một nơi.",
+          "topic": "Giới từ thời gian và nơi chốn",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "on",
+            "in"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-14-q2",
+          "lessonId": "folio-vn-a1-14",
+          "type": "choice",
+          "prompt": "We meet ____ noon.",
+          "answer": "at",
+          "explanation": "We meet at noon. — At chỉ một mốc giờ hay một điểm. On dùng với ngày hoặc bề mặt. In dùng với khoảng thời gian lớn hoặc bên trong một nơi.",
+          "topic": "Giới từ thời gian và nơi chốn",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "at",
+            "in"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-14-q3",
+          "lessonId": "folio-vn-a1-14",
+          "type": "choice",
+          "prompt": "The cup is ____ the table.",
+          "answer": "on",
+          "explanation": "The cup is on the table. — At chỉ một mốc giờ hay một điểm. On dùng với ngày hoặc bề mặt. In dùng với khoảng thời gian lớn hoặc bên trong một nơi.",
+          "topic": "Giới từ thời gian và nơi chốn",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "at",
+            "on"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-14-q4",
+          "lessonId": "folio-vn-a1-14",
+          "type": "order",
+          "prompt": "We / meet / Monday / on",
+          "answer": "We meet on Monday.",
+          "explanation": "Chúng tôi gặp nhau vào thứ Hai. — at + giờ • on + ngày • in + tháng/năm",
+          "topic": "Giới từ thời gian và nơi chốn",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-14-q5",
+          "lessonId": "folio-vn-a1-14",
+          "type": "translation",
+          "prompt": "Tôi bắt đầu lúc tám giờ.",
+          "answer": "I start at eight.",
+          "explanation": "At chỉ một mốc giờ hay một điểm. On dùng với ngày hoặc bề mặt. In dùng với khoảng thời gian lớn hoặc bên trong một nơi. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Giới từ thời gian và nơi chốn",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-14-q6",
+          "lessonId": "folio-vn-a1-14",
+          "type": "choice",
+          "prompt": "I work ____ Fridays.",
+          "answer": "on",
+          "explanation": "I work on Fridays. — At chỉ một mốc giờ hay một điểm. On dùng với ngày hoặc bề mặt. In dùng với khoảng thời gian lớn hoặc bên trong một nơi.",
+          "topic": "Giới từ thời gian và nơi chốn",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "on",
+            "in"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-14-q7",
+          "lessonId": "folio-vn-a1-14",
+          "type": "translation",
+          "prompt": "Chìa khóa ở trong túi của tôi.",
+          "answer": "The keys are in my bag.",
+          "explanation": "at + giờ • on + ngày • in + tháng/năm. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Giới từ thời gian và nơi chốn",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-15",
+      "title": "A1 · 15 — Can chỉ khả năng",
+      "subtitle": "can/cannot + V • Can + chủ ngữ + V … ?",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm can chỉ khả năng.",
+      "theory": "Can diễn tả khả năng hoặc dùng để xin phép. Sau can dùng động từ nguyên mẫu với mọi chủ ngữ.",
+      "formula": "can/cannot + V • Can + chủ ngữ + V … ?",
+      "use": "Can diễn tả khả năng hoặc dùng để xin phép. Sau can dùng động từ nguyên mẫu với mọi chủ ngữ.",
+      "cue": "I can swim.",
+      "comparison": "Sau can bỏ to.",
+      "example": "I can swim.",
+      "examples": [
+        [
+          "I can swim.",
+          "Tôi biết bơi."
+        ],
+        [
+          "Can you help me?",
+          "Bạn giúp tôi được không?"
+        ],
+        [
+          "She cannot drive.",
+          "Cô ấy không biết lái xe."
+        ]
+      ],
+      "translation": "Tôi biết bơi.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "can swim.",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "biết bơi"
+        ]
+      ],
+      "mistake": [
+        "I can to swim.",
+        "I can swim.",
+        "Sau can bỏ to."
+      ],
+      "summary": "can/cannot + V • Can + chủ ngữ + V … ?",
+      "questions": [
+        {
+          "id": "folio-vn-a1-15-q1",
+          "lessonId": "folio-vn-a1-15",
+          "type": "choice",
+          "prompt": "He ____ read.",
+          "answer": "can",
+          "explanation": "He can read. — Can diễn tả khả năng hoặc dùng để xin phép. Sau can dùng động từ nguyên mẫu với mọi chủ ngữ.",
+          "topic": "Can chỉ khả năng",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "cans",
+            "can"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-15-q2",
+          "lessonId": "folio-vn-a1-15",
+          "type": "choice",
+          "prompt": "Can she ____?",
+          "answer": "sing",
+          "explanation": "Can she sing? — Can diễn tả khả năng hoặc dùng để xin phép. Sau can dùng động từ nguyên mẫu với mọi chủ ngữ.",
+          "topic": "Can chỉ khả năng",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "sing",
+            "sings"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-15-q3",
+          "lessonId": "folio-vn-a1-15",
+          "type": "choice",
+          "prompt": "They cannot ____ today.",
+          "answer": "come",
+          "explanation": "They cannot come today. — Can diễn tả khả năng hoặc dùng để xin phép. Sau can dùng động từ nguyên mẫu với mọi chủ ngữ.",
+          "topic": "Can chỉ khả năng",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "to come",
+            "come"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-15-q4",
+          "lessonId": "folio-vn-a1-15",
+          "type": "order",
+          "prompt": "you / me / Can / help",
+          "answer": "Can you help me?",
+          "explanation": "Bạn giúp tôi được không? — can/cannot + V • Can + chủ ngữ + V … ?",
+          "topic": "Can chỉ khả năng",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-15-q5",
+          "lessonId": "folio-vn-a1-15",
+          "type": "translation",
+          "prompt": "Tôi biết bơi.",
+          "answer": "I can swim.",
+          "explanation": "Can diễn tả khả năng hoặc dùng để xin phép. Sau can dùng động từ nguyên mẫu với mọi chủ ngữ. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Can chỉ khả năng",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-15-q6",
+          "lessonId": "folio-vn-a1-15",
+          "type": "choice",
+          "prompt": "My sister can ____ well.",
+          "answer": "cook",
+          "explanation": "My sister can cook well. — Can diễn tả khả năng hoặc dùng để xin phép. Sau can dùng động từ nguyên mẫu với mọi chủ ngữ.",
+          "topic": "Can chỉ khả năng",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "cooks",
+            "cook"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-15-q7",
+          "lessonId": "folio-vn-a1-15",
+          "type": "translation",
+          "prompt": "Cô ấy không biết lái xe.",
+          "answer": "She cannot drive.",
+          "explanation": "can/cannot + V • Can + chủ ngữ + V … ?. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Can chỉ khả năng",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a1-16",
+      "title": "A1 · 16 — Hiện tại tiếp diễn",
+      "subtitle": "am/is/are + V-ing",
+      "group": "A1 · Ngữ pháp nền tảng",
+      "level": "A1",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm hiện tại tiếp diễn.",
+      "theory": "Dùng để nói điều đang diễn ra. Một số động từ bỏ e cuối như write → writing, hoặc gấp đôi phụ âm như run → running.",
+      "formula": "am/is/are + V-ing",
+      "use": "Dùng để nói điều đang diễn ra. Một số động từ bỏ e cuối như write → writing, hoặc gấp đôi phụ âm như run → running.",
+      "cue": "I am reading a book.",
+      "comparison": "Cần am trước reading.",
+      "example": "I am reading a book.",
+      "examples": [
+        [
+          "I am reading a book.",
+          "Tôi đang đọc sách."
+        ],
+        [
+          "She is writing an email.",
+          "Cô ấy đang viết email."
+        ],
+        [
+          "They are running.",
+          "Họ đang chạy."
+        ]
+      ],
+      "translation": "Tôi đang đọc sách.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "am reading",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "đang đọc"
+        ],
+        [
+          "a book.",
+          "O",
+          "Tân ngữ",
+          null,
+          "một cuốn sách"
+        ]
+      ],
+      "mistake": [
+        "I reading a book.",
+        "I am reading a book.",
+        "Cần am trước reading."
+      ],
+      "summary": "am/is/are + V-ing",
+      "questions": [
+        {
+          "id": "folio-vn-a1-16-q1",
+          "lessonId": "folio-vn-a1-16",
+          "type": "choice",
+          "prompt": "She is ____ tea.",
+          "answer": "making",
+          "explanation": "She is making tea. — Dùng để nói điều đang diễn ra. Một số động từ bỏ e cuối như write → writing, hoặc gấp đôi phụ âm như run → running.",
+          "topic": "Hiện tại tiếp diễn",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "making",
+            "makeing"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-16-q2",
+          "lessonId": "folio-vn-a1-16",
+          "type": "choice",
+          "prompt": "They ____ working now.",
+          "answer": "are",
+          "explanation": "They are working now. — Dùng để nói điều đang diễn ra. Một số động từ bỏ e cuối như write → writing, hoặc gấp đôi phụ âm như run → running.",
+          "topic": "Hiện tại tiếp diễn",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "is",
+            "are"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-16-q3",
+          "lessonId": "folio-vn-a1-16",
+          "type": "choice",
+          "prompt": "I am ____ down.",
+          "answer": "sitting",
+          "explanation": "I am sitting down. — Dùng để nói điều đang diễn ra. Một số động từ bỏ e cuối như write → writing, hoặc gấp đôi phụ âm như run → running.",
+          "topic": "Hiện tại tiếp diễn",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "sitting",
+            "siting"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-16-q4",
+          "lessonId": "folio-vn-a1-16",
+          "type": "order",
+          "prompt": "email / an / writing / is / She",
+          "answer": "She is writing an email.",
+          "explanation": "Cô ấy đang viết email. — am/is/are + V-ing",
+          "topic": "Hiện tại tiếp diễn",
+          "level": "A1",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a1-16-q5",
+          "lessonId": "folio-vn-a1-16",
+          "type": "translation",
+          "prompt": "Tôi đang đọc sách.",
+          "answer": "I am reading a book.",
+          "explanation": "Dùng để nói điều đang diễn ra. Một số động từ bỏ e cuối như write → writing, hoặc gấp đôi phụ âm như run → running. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Hiện tại tiếp diễn",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a1-16-q6",
+          "lessonId": "folio-vn-a1-16",
+          "type": "choice",
+          "prompt": "He is ____ home.",
+          "answer": "driving",
+          "explanation": "He is driving home. — Dùng để nói điều đang diễn ra. Một số động từ bỏ e cuối như write → writing, hoặc gấp đôi phụ âm như run → running.",
+          "topic": "Hiện tại tiếp diễn",
+          "level": "A1",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "driving",
+            "drive"
+          ]
+        },
+        {
+          "id": "folio-vn-a1-16-q7",
+          "lessonId": "folio-vn-a1-16",
+          "type": "translation",
+          "prompt": "Họ đang chạy.",
+          "answer": "They are running.",
+          "explanation": "am/is/are + V-ing. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Hiện tại tiếp diễn",
+          "level": "A1",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    }
+  ]
+}

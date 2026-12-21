@@ -1,0 +1,222 @@
+import { z } from 'zod'
+import { db, personal } from './db'
+const id = z.string().min(1),
+  num = z.number(),
+  int = z.int().nonnegative(),
+  bool = z.boolean(),
+  grade = int.min(1).max(4)
+const mode = z.enum(['flashcards', 'learn', 'quiz', 'writing', 'matching', 'test'])
+const card = z.looseObject({
+  id,
+  cardId: id,
+  due: num,
+  last_review: num,
+  stability: num,
+  difficulty: num,
+  state: int.max(3),
+  reps: int,
+  lapses: int,
+  scheduledDays: num,
+  learningStep: int,
+  rating: grade,
+  latest: id,
+  again: int,
+  relapses: int,
+  declines: int,
+  recovered: int,
+})
+const answer = z.object({ wordId: id, value: z.string(), correct: bool })
+const response = z.object({ id, value: id, correct: bool.nullable() })
+const ids = z
+  .array(id)
+  .min(1)
+  .refine((v) => new Set(v).size === v.length)
+const schemas = {
+  entries: z.object({
+    id,
+    note: z.string().optional(),
+    saved: bool.optional(),
+    forget: bool.optional(),
+    extra: bool.optional(),
+    fixed: bool.optional(),
+    total: int.optional(),
+    wrong: int.optional(),
+    lastWrong: num.optional(),
+    mistakes: int.optional(),
+    streak: int.optional(),
+    lastCorrect: bool.optional(),
+    lastFailedRun: id.optional(),
+  }),
+  cards: card,
+  reviews: z.looseObject({
+    id,
+    cardId: id,
+    at: num,
+    rating: grade,
+    before: card.nullable(),
+    early: bool,
+  }),
+  attempts: answer.extend({ id, at: num, mode, root: id }),
+  grammar: z.object({
+    id,
+    step: int.max(6),
+    seen: z.array(int.max(4)),
+    wrong: z.array(id),
+    completed: bool,
+    reviewing: bool.optional(),
+    practice: z.array(response).max(5),
+    test: z.array(response).max(2),
+    history: z.array(
+      z.object({ type: z.enum(['test', 'practice']), at: num, rows: z.array(response) }),
+    ),
+  }),
+  sessions: z.object({
+    id,
+    topicId: id,
+    mode,
+    run: id,
+    root: id,
+    ids,
+    original: ids,
+    group: int.nullable(),
+    size: int.optional(),
+    index: int,
+    updated: num,
+    done: bool,
+    ratings: z.record(id, grade),
+    lastRated: id.nullable().optional(),
+    mixed: bool.optional(),
+    answers: z.array(answer),
+    feedback: answer.optional(),
+    matches: z.array(z.object({ ids, right: ids })).optional(),
+    questions: z
+      .array(
+        z.object({
+          wordId: id,
+          type: z.enum(['write', 'english', 'meaning']),
+          options: z.array(id),
+        }),
+      )
+      .optional(),
+  }),
+  settings: z.object({
+    id: z.literal('preferences'),
+    value: z.object({
+      theme: z.enum(['pine', 'iris', 'clay', 'mist']),
+      view: z.enum(['grid', 'list']),
+      size: int,
+      axis: z.enum(['x', 'y']),
+      scale: int.min(90).max(120),
+      reduce: bool,
+      speed: int.max(1000),
+      reverse: bool,
+      autoSpeak: bool,
+      accent: z.enum(['us', 'uk']),
+      rate: num.min(0.5).max(2),
+      sound: bool,
+      volume: int.max(100),
+    }),
+  }),
+}
+export const backup = () =>
+  db.transaction('r', personal, async () => ({
+    format: 'folio-v2',
+    version: 1,
+    exportedAt: Date.now(),
+    tables: Object.fromEntries(
+      await Promise.all(personal.map(async (name) => [name, await db[name].toArray()])),
+    ),
+  }))
+function requireValid(ok) {
+  if (!ok) throw Error('Tệp không hợp lệ hoặc không tương thích với thư viện này.')
+}
+export async function inspectBackup(payload) {
+  requireValid(payload?.format === 'folio-v2' && payload.version === 1 && payload.tables)
+  const tables = {}
+  for (const name of personal) {
+    const parsed = schemas[name].array().safeParse(payload.tables[name])
+    requireValid(
+      parsed.success && new Set(parsed.data.map((r) => r.id)).size === parsed.data.length,
+    )
+    tables[name] = parsed.data
+  }
+  requireValid(tables.settings.length === 1)
+  const words = new Set(await db.words.toCollection().primaryKeys())
+  const topics = new Set([...(await db.topics.toCollection().primaryKeys()), 'due', 'notebook'])
+  const lessons = new Map((await db.lessons.toArray()).map((l) => [l.id, l]))
+  const known = (id) => words.has(id)
+  for (const e of tables.entries) requireValid(known(e.id) || lessons.has(e.id))
+  const reviews = new Map(tables.reviews.map((r) => [r.id, r]))
+  for (const c of tables.cards)
+    requireValid(known(c.id) && c.id === c.cardId && reviews.get(c.latest)?.cardId === c.id)
+  for (const r of tables.reviews)
+    requireValid(known(r.cardId) && (!r.before || r.before.id === r.cardId))
+  for (const a of tables.attempts) requireValid(known(a.wordId))
+  for (const p of tables.grammar) {
+    const l = lessons.get(p.id)
+    requireValid(
+      l &&
+        p.practice.every((a, i) => a.id === l.questions[i].id) &&
+        p.test.every((a, i) => a.id === l.final[i].id) &&
+        p.history.every((h) => {
+          const source = h.type === 'test' ? l.final : l.questions
+          return (
+            h.rows.length === source.length &&
+            h.rows.every((a, i) => a.id === source[i].id && a.correct != null)
+          )
+        }) &&
+        p.wrong.every((id) => [...l.questions, ...l.final].some((q) => q.id === id)),
+    )
+  }
+  for (const s of tables.sessions) {
+    requireValid(
+      topics.has(s.topicId) &&
+        s.id === s.topicId + '/' + s.mode &&
+        s.ids.every(known) &&
+        s.original.length === s.ids.length &&
+        s.original.every((id) => s.ids.includes(id)) &&
+        s.answers.every((a) => s.ids.includes(a.wordId)) &&
+        new Set(s.answers.map((a) => a.wordId)).size === s.answers.length &&
+        Object.keys(s.ratings).every((id) => s.ids.includes(id)) &&
+        (!s.lastRated || s.ratings[s.lastRated]) &&
+        (!s.feedback || s.ids.includes(s.feedback.wordId)),
+    )
+    if (s.mode === 'matching')
+      requireValid(
+        s.matches?.[s.index] &&
+          s.matches.every(
+            (m) =>
+              m.ids.every((id) => s.ids.includes(id) && m.right.includes(id)) &&
+              m.right.every(known),
+          ) &&
+          new Set(s.matches.flatMap((m) => m.ids)).size === s.ids.length,
+      )
+    else {
+      requireValid(s.ids[s.index])
+      if (s.mode !== 'flashcards')
+        requireValid(
+          s.questions?.length === s.ids.length &&
+            s.questions.every(
+              (q, i) =>
+                q.wordId === s.ids[i] &&
+                q.options.every(known) &&
+                (q.type === 'write'
+                  ? q.options.length === 0
+                  : q.options.includes(q.wordId) &&
+                    q.options.length > 1 &&
+                    new Set(q.options).size === q.options.length),
+            ),
+        )
+    }
+  }
+  return tables
+}
+export async function restore(payload) {
+  const tables = await inspectBackup(payload)
+  await db.transaction('rw', personal, async () => {
+    for (const name of personal) {
+      await db[name].clear()
+      await db[name].bulkAdd(tables[name])
+    }
+  })
+}

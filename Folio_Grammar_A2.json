@@ -1,0 +1,2570 @@
+{
+  "lessons": [
+    {
+      "id": "folio-vn-a2-01",
+      "title": "A2 · 01 — Hiện tại đơn và tiếp diễn",
+      "subtitle": "V/V-s cho thói quen • am/is/are + V-ing cho việc đang diễn ra",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm hiện tại đơn và tiếp diễn.",
+      "theory": "Xác định người nói mô tả thói quen hay việc đang xảy ra. Các động từ trạng thái như know thường dùng hiện tại đơn.",
+      "formula": "V/V-s cho thói quen • am/is/are + V-ing cho việc đang diễn ra",
+      "use": "Xác định người nói mô tả thói quen hay việc đang xảy ra. Các động từ trạng thái như know thường dùng hiện tại đơn.",
+      "cue": "I work from home every day.",
+      "comparison": "Thói quen với chủ ngữ I dùng work.",
+      "example": "I work from home every day.",
+      "examples": [
+        [
+          "I work from home every day.",
+          "Tôi làm việc tại nhà mỗi ngày."
+        ],
+        [
+          "I am working at a café now.",
+          "Bây giờ tôi đang làm việc ở quán cà phê."
+        ],
+        [
+          "She knows the answer.",
+          "Cô ấy biết câu trả lời."
+        ]
+      ],
+      "translation": "Tôi làm việc tại nhà mỗi ngày.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "work",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "làm việc"
+        ],
+        [
+          "from home",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "tại nhà"
+        ],
+        [
+          "every day.",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "mỗi ngày"
+        ]
+      ],
+      "mistake": [
+        "I works from home every day.",
+        "I work from home every day.",
+        "Thói quen với chủ ngữ I dùng work."
+      ],
+      "summary": "V/V-s cho thói quen • am/is/are + V-ing cho việc đang diễn ra",
+      "questions": [
+        {
+          "id": "folio-vn-a2-01-q1",
+          "lessonId": "folio-vn-a2-01",
+          "type": "choice",
+          "prompt": "Look! The bus ____.",
+          "answer": "is coming",
+          "explanation": "Look! The bus is coming. — Xác định người nói mô tả thói quen hay việc đang xảy ra. Các động từ trạng thái như know thường dùng hiện tại đơn.",
+          "topic": "Hiện tại đơn và tiếp diễn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "come",
+            "is coming"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-01-q2",
+          "lessonId": "folio-vn-a2-01",
+          "type": "choice",
+          "prompt": "He usually ____ to work.",
+          "answer": "walks",
+          "explanation": "He usually walks to work. — Xác định người nói mô tả thói quen hay việc đang xảy ra. Các động từ trạng thái như know thường dùng hiện tại đơn.",
+          "topic": "Hiện tại đơn và tiếp diễn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "walk",
+            "walks"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-01-q3",
+          "lessonId": "folio-vn-a2-01",
+          "type": "choice",
+          "prompt": "I ____ this street.",
+          "answer": "know",
+          "explanation": "I know this street. — Xác định người nói mô tả thói quen hay việc đang xảy ra. Các động từ trạng thái như know thường dùng hiện tại đơn.",
+          "topic": "Hiện tại đơn và tiếp diễn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "am knowing",
+            "know"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-01-q4",
+          "lessonId": "folio-vn-a2-01",
+          "type": "order",
+          "prompt": "a / at / café / now / I / working / am",
+          "answer": "I am working at a café now.",
+          "explanation": "Bây giờ tôi đang làm việc ở quán cà phê. — V/V-s cho thói quen • am/is/are + V-ing cho việc đang diễn ra",
+          "topic": "Hiện tại đơn và tiếp diễn",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-01-q5",
+          "lessonId": "folio-vn-a2-01",
+          "type": "translation",
+          "prompt": "Tôi làm việc tại nhà mỗi ngày.",
+          "answer": "I work from home every day.",
+          "explanation": "Xác định người nói mô tả thói quen hay việc đang xảy ra. Các động từ trạng thái như know thường dùng hiện tại đơn. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Hiện tại đơn và tiếp diễn",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-01-q6",
+          "lessonId": "folio-vn-a2-01",
+          "type": "choice",
+          "prompt": "Listen! Someone ____.",
+          "answer": "is singing",
+          "explanation": "Listen! Someone is singing. — Xác định người nói mô tả thói quen hay việc đang xảy ra. Các động từ trạng thái như know thường dùng hiện tại đơn.",
+          "topic": "Hiện tại đơn và tiếp diễn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "is singing",
+            "sing"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-01-q7",
+          "lessonId": "folio-vn-a2-01",
+          "type": "translation",
+          "prompt": "Cô ấy biết câu trả lời.",
+          "answer": "She knows the answer.",
+          "explanation": "V/V-s cho thói quen • am/is/are + V-ing cho việc đang diễn ra. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Hiện tại đơn và tiếp diễn",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-02",
+      "title": "A2 · 02 — Quá khứ của be",
+      "subtitle": "I/he/she/it + was • you/we/they + were",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm quá khứ của be.",
+      "theory": "Dùng was và were để kể về vị trí hay trạng thái trước đây. Đảo lên đầu câu để hỏi.",
+      "formula": "I/he/she/it + was • you/we/they + were",
+      "use": "Dùng was và were để kể về vị trí hay trạng thái trước đây. Đảo lên đầu câu để hỏi.",
+      "cue": "I was in Ninh Binh yesterday.",
+      "comparison": "I dùng was trong câu kể quá khứ.",
+      "example": "I was in Ninh Binh yesterday.",
+      "examples": [
+        [
+          "I was in Ninh Binh yesterday.",
+          "Hôm qua tôi ở Ninh Bình."
+        ],
+        [
+          "We were tired.",
+          "Chúng tôi đã rất mệt."
+        ],
+        [
+          "Were you at home?",
+          "Lúc đó bạn có ở nhà không?"
+        ]
+      ],
+      "translation": "Hôm qua tôi ở Ninh Bình.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "was",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "đã ở"
+        ],
+        [
+          "in Ninh Binh",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "tại Ninh Bình"
+        ],
+        [
+          "yesterday.",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "hôm qua"
+        ]
+      ],
+      "mistake": [
+        "I were in Ninh Binh yesterday.",
+        "I was in Ninh Binh yesterday.",
+        "I dùng was trong câu kể quá khứ."
+      ],
+      "summary": "I/he/she/it + was • you/we/they + were",
+      "questions": [
+        {
+          "id": "folio-vn-a2-02-q1",
+          "lessonId": "folio-vn-a2-02",
+          "type": "choice",
+          "prompt": "The tickets ____ cheap.",
+          "answer": "were",
+          "explanation": "The tickets were cheap. — Dùng was và were để kể về vị trí hay trạng thái trước đây. Đảo lên đầu câu để hỏi.",
+          "topic": "Quá khứ của be",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "was",
+            "were"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-02-q2",
+          "lessonId": "folio-vn-a2-02",
+          "type": "choice",
+          "prompt": "____ she busy yesterday?",
+          "answer": "Was",
+          "explanation": "Was she busy yesterday? — Dùng was và were để kể về vị trí hay trạng thái trước đây. Đảo lên đầu câu để hỏi.",
+          "topic": "Quá khứ của be",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Were",
+            "Was"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-02-q3",
+          "lessonId": "folio-vn-a2-02",
+          "type": "choice",
+          "prompt": "You ____ late.",
+          "answer": "were",
+          "explanation": "You were late. — Dùng was và were để kể về vị trí hay trạng thái trước đây. Đảo lên đầu câu để hỏi.",
+          "topic": "Quá khứ của be",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "was",
+            "were"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-02-q4",
+          "lessonId": "folio-vn-a2-02",
+          "type": "order",
+          "prompt": "tired / We / were",
+          "answer": "We were tired.",
+          "explanation": "Chúng tôi đã rất mệt. — I/he/she/it + was • you/we/they + were",
+          "topic": "Quá khứ của be",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-02-q5",
+          "lessonId": "folio-vn-a2-02",
+          "type": "translation",
+          "prompt": "Hôm qua tôi ở Ninh Bình.",
+          "answer": "I was in Ninh Binh yesterday.",
+          "explanation": "Dùng was và were để kể về vị trí hay trạng thái trước đây. Đảo lên đầu câu để hỏi. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Quá khứ của be",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-02-q6",
+          "lessonId": "folio-vn-a2-02",
+          "type": "choice",
+          "prompt": "My interview ____ short.",
+          "answer": "was",
+          "explanation": "My interview was short. — Dùng was và were để kể về vị trí hay trạng thái trước đây. Đảo lên đầu câu để hỏi.",
+          "topic": "Quá khứ của be",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "was",
+            "were"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-02-q7",
+          "lessonId": "folio-vn-a2-02",
+          "type": "translation",
+          "prompt": "Lúc đó bạn có ở nhà không?",
+          "answer": "Were you at home?",
+          "explanation": "I/he/she/it + was • you/we/they + were. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Quá khứ của be",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-03",
+      "title": "A2 · 03 — Quá khứ đơn",
+      "subtitle": "chủ ngữ + V-ed hoặc dạng quá khứ bất quy tắc",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm quá khứ đơn.",
+      "theory": "Kể việc đã kết thúc tại một thời điểm trong quá khứ. Học động từ bất quy tắc theo cặp như go → went, take → took.",
+      "formula": "chủ ngữ + V-ed hoặc dạng quá khứ bất quy tắc",
+      "use": "Kể việc đã kết thúc tại một thời điểm trong quá khứ. Học động từ bất quy tắc theo cặp như go → went, take → took.",
+      "cue": "We visited a temple yesterday.",
+      "comparison": "Yesterday chỉ thời gian đã qua nên dùng visited.",
+      "example": "We visited a temple yesterday.",
+      "examples": [
+        [
+          "We visited a temple yesterday.",
+          "Hôm qua chúng tôi đi thăm một ngôi đền."
+        ],
+        [
+          "I went there last year.",
+          "Năm ngoái tôi đã đến đó."
+        ],
+        [
+          "She took a photo.",
+          "Cô ấy đã chụp một bức ảnh."
+        ]
+      ],
+      "translation": "Hôm qua chúng tôi đi thăm một ngôi đền.",
+      "parts": [
+        [
+          "We",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Chúng tôi"
+        ],
+        [
+          "visited",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "đã thăm"
+        ],
+        [
+          "a temple",
+          "O",
+          "Tân ngữ",
+          null,
+          "một ngôi đền"
+        ],
+        [
+          "yesterday.",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "hôm qua"
+        ]
+      ],
+      "mistake": [
+        "We visit a temple yesterday.",
+        "We visited a temple yesterday.",
+        "Yesterday chỉ thời gian đã qua nên dùng visited."
+      ],
+      "summary": "chủ ngữ + V-ed hoặc dạng quá khứ bất quy tắc",
+      "questions": [
+        {
+          "id": "folio-vn-a2-03-q1",
+          "lessonId": "folio-vn-a2-03",
+          "type": "choice",
+          "prompt": "I ____ him yesterday.",
+          "answer": "met",
+          "explanation": "I met him yesterday. — Kể việc đã kết thúc tại một thời điểm trong quá khứ. Học động từ bất quy tắc theo cặp như go → went, take → took.",
+          "topic": "Quá khứ đơn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "meet",
+            "met"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-03-q2",
+          "lessonId": "folio-vn-a2-03",
+          "type": "choice",
+          "prompt": "She ____ a ticket last night.",
+          "answer": "bought",
+          "explanation": "She bought a ticket last night. — Kể việc đã kết thúc tại một thời điểm trong quá khứ. Học động từ bất quy tắc theo cặp như go → went, take → took.",
+          "topic": "Quá khứ đơn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "bought",
+            "buyed"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-03-q3",
+          "lessonId": "folio-vn-a2-03",
+          "type": "choice",
+          "prompt": "We ____ two days ago.",
+          "answer": "arrived",
+          "explanation": "We arrived two days ago. — Kể việc đã kết thúc tại một thời điểm trong quá khứ. Học động từ bất quy tắc theo cặp như go → went, take → took.",
+          "topic": "Quá khứ đơn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "arrived",
+            "arrive"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-03-q4",
+          "lessonId": "folio-vn-a2-03",
+          "type": "order",
+          "prompt": "last / there / year / went / I",
+          "answer": "I went there last year.",
+          "explanation": "Năm ngoái tôi đã đến đó. — chủ ngữ + V-ed hoặc dạng quá khứ bất quy tắc",
+          "topic": "Quá khứ đơn",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-03-q5",
+          "lessonId": "folio-vn-a2-03",
+          "type": "translation",
+          "prompt": "Hôm qua chúng tôi đi thăm một ngôi đền.",
+          "answer": "We visited a temple yesterday.",
+          "explanation": "Kể việc đã kết thúc tại một thời điểm trong quá khứ. Học động từ bất quy tắc theo cặp như go → went, take → took. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Quá khứ đơn",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-03-q6",
+          "lessonId": "folio-vn-a2-03",
+          "type": "choice",
+          "prompt": "He ____ the report yesterday.",
+          "answer": "wrote",
+          "explanation": "He wrote the report yesterday. — Kể việc đã kết thúc tại một thời điểm trong quá khứ. Học động từ bất quy tắc theo cặp như go → went, take → took.",
+          "topic": "Quá khứ đơn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "wrote",
+            "write"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-03-q7",
+          "lessonId": "folio-vn-a2-03",
+          "type": "translation",
+          "prompt": "Cô ấy đã chụp một bức ảnh.",
+          "answer": "She took a photo.",
+          "explanation": "chủ ngữ + V-ed hoặc dạng quá khứ bất quy tắc. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Quá khứ đơn",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-04",
+      "title": "A2 · 04 — Câu hỏi và phủ định quá khứ",
+      "subtitle": "Did + chủ ngữ + V … ? • didn't + V",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm câu hỏi và phủ định quá khứ.",
+      "theory": "Did đã mang dấu hiệu quá khứ nên giữ động từ chính ở dạng nguyên mẫu. Với be dùng was hoặc were trực tiếp.",
+      "formula": "Did + chủ ngữ + V … ? • didn't + V",
+      "use": "Did đã mang dấu hiệu quá khứ nên giữ động từ chính ở dạng nguyên mẫu. Với be dùng was hoặc were trực tiếp.",
+      "cue": "Did you see the lake?",
+      "comparison": "Sau did dùng see.",
+      "example": "Did you see the lake?",
+      "examples": [
+        [
+          "Did you see the lake?",
+          "Bạn đã thấy hồ chưa?"
+        ],
+        [
+          "I didn't take a taxi.",
+          "Tôi đã không đi taxi."
+        ],
+        [
+          "Where did you stay?",
+          "Bạn đã ở đâu?"
+        ]
+      ],
+      "translation": "Bạn đã thấy hồ chưa?",
+      "parts": [
+        [
+          "Did",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "trợ động từ hỏi quá khứ"
+        ],
+        [
+          "you",
+          "S",
+          "Chủ ngữ",
+          null,
+          "bạn"
+        ],
+        [
+          "see",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "nhìn thấy"
+        ],
+        [
+          "the lake?",
+          "O",
+          "Tân ngữ",
+          null,
+          "hồ"
+        ]
+      ],
+      "mistake": [
+        "Did you saw the lake?",
+        "Did you see the lake?",
+        "Sau did dùng see."
+      ],
+      "summary": "Did + chủ ngữ + V … ? • didn't + V",
+      "questions": [
+        {
+          "id": "folio-vn-a2-04-q1",
+          "lessonId": "folio-vn-a2-04",
+          "type": "choice",
+          "prompt": "Did she ____ you?",
+          "answer": "call",
+          "explanation": "Did she call you? — Did đã mang dấu hiệu quá khứ nên giữ động từ chính ở dạng nguyên mẫu. Với be dùng was hoặc were trực tiếp.",
+          "topic": "Câu hỏi và phủ định quá khứ",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "called",
+            "call"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-04-q2",
+          "lessonId": "folio-vn-a2-04",
+          "type": "choice",
+          "prompt": "We didn't ____ out.",
+          "answer": "go",
+          "explanation": "We didn't go out. — Did đã mang dấu hiệu quá khứ nên giữ động từ chính ở dạng nguyên mẫu. Với be dùng was hoặc were trực tiếp.",
+          "topic": "Câu hỏi và phủ định quá khứ",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "went",
+            "go"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-04-q3",
+          "lessonId": "folio-vn-a2-04",
+          "type": "choice",
+          "prompt": "When did he ____?",
+          "answer": "arrive",
+          "explanation": "When did he arrive? — Did đã mang dấu hiệu quá khứ nên giữ động từ chính ở dạng nguyên mẫu. Với be dùng was hoặc were trực tiếp.",
+          "topic": "Câu hỏi và phủ định quá khứ",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "arrived",
+            "arrive"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-04-q4",
+          "lessonId": "folio-vn-a2-04",
+          "type": "order",
+          "prompt": "take / didn't / I / taxi / a",
+          "answer": "I didn't take a taxi.",
+          "explanation": "Tôi đã không đi taxi. — Did + chủ ngữ + V … ? • didn't + V",
+          "topic": "Câu hỏi và phủ định quá khứ",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-04-q5",
+          "lessonId": "folio-vn-a2-04",
+          "type": "translation",
+          "prompt": "Bạn đã thấy hồ chưa?",
+          "answer": "Did you see the lake?",
+          "explanation": "Did đã mang dấu hiệu quá khứ nên giữ động từ chính ở dạng nguyên mẫu. Với be dùng was hoặc were trực tiếp. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Câu hỏi và phủ định quá khứ",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-04-q6",
+          "lessonId": "folio-vn-a2-04",
+          "type": "choice",
+          "prompt": "I didn't ____ anything.",
+          "answer": "buy",
+          "explanation": "I didn't buy anything. — Did đã mang dấu hiệu quá khứ nên giữ động từ chính ở dạng nguyên mẫu. Với be dùng was hoặc were trực tiếp.",
+          "topic": "Câu hỏi và phủ định quá khứ",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "buy",
+            "bought"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-04-q7",
+          "lessonId": "folio-vn-a2-04",
+          "type": "translation",
+          "prompt": "Bạn đã ở đâu?",
+          "answer": "Where did you stay?",
+          "explanation": "Did + chủ ngữ + V … ? • didn't + V. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Câu hỏi và phủ định quá khứ",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-05",
+      "title": "A2 · 05 — Quá khứ tiếp diễn",
+      "subtitle": "was/were + V-ing • when + quá khứ đơn",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm quá khứ tiếp diễn.",
+      "theory": "Dùng để kể việc đang diễn ra tại một mốc quá khứ. Một hành động ngắn có thể xen vào hoạt động đang tiếp diễn.",
+      "formula": "was/were + V-ing • when + quá khứ đơn",
+      "use": "Dùng để kể việc đang diễn ra tại một mốc quá khứ. Một hành động ngắn có thể xen vào hoạt động đang tiếp diễn.",
+      "cue": "I was cooking when you called.",
+      "comparison": "Sau was cần cooking để diễn tả việc đang diễn ra.",
+      "example": "I was cooking when you called.",
+      "examples": [
+        [
+          "I was cooking when you called.",
+          "Tôi đang nấu ăn thì bạn gọi."
+        ],
+        [
+          "They were waiting outside.",
+          "Họ đang chờ bên ngoài lúc đó."
+        ],
+        [
+          "It was raining at six.",
+          "Lúc sáu giờ trời đang mưa."
+        ]
+      ],
+      "translation": "Tôi đang nấu ăn thì bạn gọi.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "was cooking",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "đang nấu ăn"
+        ],
+        [
+          "when you called.",
+          "Clause",
+          "Mệnh đề bổ sung thông tin",
+          null,
+          "khi bạn gọi"
+        ]
+      ],
+      "mistake": [
+        "I was cook when you called.",
+        "I was cooking when you called.",
+        "Sau was cần cooking để diễn tả việc đang diễn ra."
+      ],
+      "summary": "was/were + V-ing • when + quá khứ đơn",
+      "questions": [
+        {
+          "id": "folio-vn-a2-05-q1",
+          "lessonId": "folio-vn-a2-05",
+          "type": "choice",
+          "prompt": "We ____ eating when he came.",
+          "answer": "were",
+          "explanation": "We were eating when he came. — Dùng để kể việc đang diễn ra tại một mốc quá khứ. Một hành động ngắn có thể xen vào hoạt động đang tiếp diễn.",
+          "topic": "Quá khứ tiếp diễn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "were",
+            "was"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-05-q2",
+          "lessonId": "folio-vn-a2-05",
+          "type": "choice",
+          "prompt": "I was ____ at noon.",
+          "answer": "cycling",
+          "explanation": "I was cycling at noon. — Dùng để kể việc đang diễn ra tại một mốc quá khứ. Một hành động ngắn có thể xen vào hoạt động đang tiếp diễn.",
+          "topic": "Quá khứ tiếp diễn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "cycle",
+            "cycling"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-05-q3",
+          "lessonId": "folio-vn-a2-05",
+          "type": "choice",
+          "prompt": "She was reading when the phone ____.",
+          "answer": "rang",
+          "explanation": "She was reading when the phone rang. — Dùng để kể việc đang diễn ra tại một mốc quá khứ. Một hành động ngắn có thể xen vào hoạt động đang tiếp diễn.",
+          "topic": "Quá khứ tiếp diễn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "ring",
+            "rang"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-05-q4",
+          "lessonId": "folio-vn-a2-05",
+          "type": "order",
+          "prompt": "waiting / outside / were / They",
+          "answer": "They were waiting outside.",
+          "explanation": "Họ đang chờ bên ngoài lúc đó. — was/were + V-ing • when + quá khứ đơn",
+          "topic": "Quá khứ tiếp diễn",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-05-q5",
+          "lessonId": "folio-vn-a2-05",
+          "type": "translation",
+          "prompt": "Tôi đang nấu ăn thì bạn gọi.",
+          "answer": "I was cooking when you called.",
+          "explanation": "Dùng để kể việc đang diễn ra tại một mốc quá khứ. Một hành động ngắn có thể xen vào hoạt động đang tiếp diễn. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Quá khứ tiếp diễn",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-05-q6",
+          "lessonId": "folio-vn-a2-05",
+          "type": "choice",
+          "prompt": "They were ____ when I arrived.",
+          "answer": "talking",
+          "explanation": "They were talking when I arrived. — Dùng để kể việc đang diễn ra tại một mốc quá khứ. Một hành động ngắn có thể xen vào hoạt động đang tiếp diễn.",
+          "topic": "Quá khứ tiếp diễn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "talk",
+            "talking"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-05-q7",
+          "lessonId": "folio-vn-a2-05",
+          "type": "translation",
+          "prompt": "Lúc sáu giờ trời đang mưa.",
+          "answer": "It was raining at six.",
+          "explanation": "was/were + V-ing • when + quá khứ đơn. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Quá khứ tiếp diễn",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-06",
+      "title": "A2 · 06 — So sánh hơn",
+      "subtitle": "tính từ ngắn + er + than • more + tính từ dài + than",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm so sánh hơn.",
+      "theory": "So sánh hai đối tượng. Đổi y thành i trong easier. Ghi nhớ good → better và bad → worse.",
+      "formula": "tính từ ngắn + er + than • more + tính từ dài + than",
+      "use": "So sánh hai đối tượng. Đổi y thành i trong easier. Ghi nhớ good → better và bad → worse.",
+      "cue": "This route is shorter than that one.",
+      "comparison": "Shorter đã là dạng so sánh hơn.",
+      "example": "This route is shorter than that one.",
+      "examples": [
+        [
+          "This route is shorter than that one.",
+          "Tuyến này ngắn hơn tuyến kia."
+        ],
+        [
+          "This hotel is more expensive.",
+          "Khách sạn này đắt hơn."
+        ],
+        [
+          "My English is better now.",
+          "Tiếng Anh của tôi giờ tốt hơn."
+        ]
+      ],
+      "translation": "Tuyến này ngắn hơn tuyến kia.",
+      "parts": [
+        [
+          "This route",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tuyến này"
+        ],
+        [
+          "is",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "thì"
+        ],
+        [
+          "shorter than that one.",
+          "C",
+          "Bổ ngữ cho chủ ngữ",
+          null,
+          "ngắn hơn tuyến kia"
+        ]
+      ],
+      "mistake": [
+        "This route is more shorter than that one.",
+        "This route is shorter than that one.",
+        "Shorter đã là dạng so sánh hơn."
+      ],
+      "summary": "tính từ ngắn + er + than • more + tính từ dài + than",
+      "questions": [
+        {
+          "id": "folio-vn-a2-06-q1",
+          "lessonId": "folio-vn-a2-06",
+          "type": "choice",
+          "prompt": "This test is ____ than mine.",
+          "answer": "easier",
+          "explanation": "This test is easier than mine. — So sánh hai đối tượng. Đổi y thành i trong easier. Ghi nhớ good → better và bad → worse.",
+          "topic": "So sánh hơn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "easyer",
+            "easier"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-06-q2",
+          "lessonId": "folio-vn-a2-06",
+          "type": "choice",
+          "prompt": "The train is ____ than the bus.",
+          "answer": "faster",
+          "explanation": "The train is faster than the bus. — So sánh hai đối tượng. Đổi y thành i trong easier. Ghi nhớ good → better và bad → worse.",
+          "topic": "So sánh hơn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "faster",
+            "fastest"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-06-q3",
+          "lessonId": "folio-vn-a2-06",
+          "type": "choice",
+          "prompt": "This chair is ____ than mine.",
+          "answer": "more comfortable",
+          "explanation": "This chair is more comfortable than mine. — So sánh hai đối tượng. Đổi y thành i trong easier. Ghi nhớ good → better và bad → worse.",
+          "topic": "So sánh hơn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "comfortabler",
+            "more comfortable"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-06-q4",
+          "lessonId": "folio-vn-a2-06",
+          "type": "order",
+          "prompt": "is / hotel / expensive / more / This",
+          "answer": "This hotel is more expensive.",
+          "explanation": "Khách sạn này đắt hơn. — tính từ ngắn + er + than • more + tính từ dài + than",
+          "topic": "So sánh hơn",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-06-q5",
+          "lessonId": "folio-vn-a2-06",
+          "type": "translation",
+          "prompt": "Tuyến này ngắn hơn tuyến kia.",
+          "answer": "This route is shorter than that one.",
+          "explanation": "So sánh hai đối tượng. Đổi y thành i trong easier. Ghi nhớ good → better và bad → worse. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "So sánh hơn",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-06-q6",
+          "lessonId": "folio-vn-a2-06",
+          "type": "choice",
+          "prompt": "Today is ____ than yesterday.",
+          "answer": "better",
+          "explanation": "Today is better than yesterday. — So sánh hai đối tượng. Đổi y thành i trong easier. Ghi nhớ good → better và bad → worse.",
+          "topic": "So sánh hơn",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "gooder",
+            "better"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-06-q7",
+          "lessonId": "folio-vn-a2-06",
+          "type": "translation",
+          "prompt": "Tiếng Anh của tôi giờ tốt hơn.",
+          "answer": "My English is better now.",
+          "explanation": "tính từ ngắn + er + than • more + tính từ dài + than. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "So sánh hơn",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-07",
+      "title": "A2 · 07 — So sánh nhất",
+      "subtitle": "the + tính từ-est • the most + tính từ dài",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm so sánh nhất.",
+      "theory": "Dùng khi một đối tượng nổi bật nhất trong nhóm. Good đổi thành best, bad đổi thành worst.",
+      "formula": "the + tính từ-est • the most + tính từ dài",
+      "use": "Dùng khi một đối tượng nổi bật nhất trong nhóm. Good đổi thành best, bad đổi thành worst.",
+      "cue": "This is the fastest train.",
+      "comparison": "Fastest đã thể hiện mức cao nhất.",
+      "example": "This is the fastest train.",
+      "examples": [
+        [
+          "This is the fastest train.",
+          "Đây là chuyến tàu nhanh nhất."
+        ],
+        [
+          "It is the most popular café in town.",
+          "Đó là quán cà phê được ưa thích nhất thị trấn."
+        ],
+        [
+          "She is the best player on our team.",
+          "Cô ấy là người chơi giỏi nhất đội chúng tôi."
+        ]
+      ],
+      "translation": "Đây là chuyến tàu nhanh nhất.",
+      "parts": [
+        [
+          "This",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Đây"
+        ],
+        [
+          "is",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "là"
+        ],
+        [
+          "the fastest train.",
+          "C",
+          "Bổ ngữ cho chủ ngữ",
+          null,
+          "chuyến tàu nhanh nhất"
+        ]
+      ],
+      "mistake": [
+        "This is the most fastest train.",
+        "This is the fastest train.",
+        "Fastest đã thể hiện mức cao nhất."
+      ],
+      "summary": "the + tính từ-est • the most + tính từ dài",
+      "questions": [
+        {
+          "id": "folio-vn-a2-07-q1",
+          "lessonId": "folio-vn-a2-07",
+          "type": "choice",
+          "prompt": "He is the ____ of the five.",
+          "answer": "tallest",
+          "explanation": "He is the tallest of the five. — Dùng khi một đối tượng nổi bật nhất trong nhóm. Good đổi thành best, bad đổi thành worst.",
+          "topic": "So sánh nhất",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "tallest",
+            "taller"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-07-q2",
+          "lessonId": "folio-vn-a2-07",
+          "type": "choice",
+          "prompt": "This is the ____ option.",
+          "answer": "best",
+          "explanation": "This is the best option. — Dùng khi một đối tượng nổi bật nhất trong nhóm. Good đổi thành best, bad đổi thành worst.",
+          "topic": "So sánh nhất",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "goodest",
+            "best"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-07-q3",
+          "lessonId": "folio-vn-a2-07",
+          "type": "choice",
+          "prompt": "It is the ____ expensive room in the hotel.",
+          "answer": "most",
+          "explanation": "It is the most expensive room in the hotel. — Dùng khi một đối tượng nổi bật nhất trong nhóm. Good đổi thành best, bad đổi thành worst.",
+          "topic": "So sánh nhất",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "most",
+            "more"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-07-q4",
+          "lessonId": "folio-vn-a2-07",
+          "type": "order",
+          "prompt": "town / the / popular / in / most / café / is / It",
+          "answer": "It is the most popular café in town.",
+          "explanation": "Đó là quán cà phê được ưa thích nhất thị trấn. — the + tính từ-est • the most + tính từ dài",
+          "topic": "So sánh nhất",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-07-q5",
+          "lessonId": "folio-vn-a2-07",
+          "type": "translation",
+          "prompt": "Đây là chuyến tàu nhanh nhất.",
+          "answer": "This is the fastest train.",
+          "explanation": "Dùng khi một đối tượng nổi bật nhất trong nhóm. Good đổi thành best, bad đổi thành worst. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "So sánh nhất",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-07-q6",
+          "lessonId": "folio-vn-a2-07",
+          "type": "choice",
+          "prompt": "This is the ____ question of all.",
+          "answer": "easiest",
+          "explanation": "This is the easiest question of all. — Dùng khi một đối tượng nổi bật nhất trong nhóm. Good đổi thành best, bad đổi thành worst.",
+          "topic": "So sánh nhất",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "easyest",
+            "easiest"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-07-q7",
+          "lessonId": "folio-vn-a2-07",
+          "type": "translation",
+          "prompt": "Cô ấy là người chơi giỏi nhất đội chúng tôi.",
+          "answer": "She is the best player on our team.",
+          "explanation": "the + tính từ-est • the most + tính từ dài. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "So sánh nhất",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-08",
+      "title": "A2 · 08 — Dự định với going to",
+      "subtitle": "am/is/are + going to + V",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm dự định với going to.",
+      "theory": "Diễn tả ý định đã có trước lúc nói hoặc dự đoán dựa trên dấu hiệu hiện tại.",
+      "formula": "am/is/are + going to + V",
+      "use": "Diễn tả ý định đã có trước lúc nói hoặc dự đoán dựa trên dấu hiệu hiện tại.",
+      "cue": "I am going to visit Hue.",
+      "comparison": "Cần am sau I.",
+      "example": "I am going to visit Hue.",
+      "examples": [
+        [
+          "I am going to visit Hue.",
+          "Tôi định đến thăm Huế."
+        ],
+        [
+          "She is going to apply for the job.",
+          "Cô ấy định ứng tuyển công việc đó."
+        ],
+        [
+          "It is going to rain.",
+          "Trời sắp mưa."
+        ]
+      ],
+      "translation": "Tôi định đến thăm Huế.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "am going to visit",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "định đến thăm"
+        ],
+        [
+          "Hue.",
+          "O",
+          "Tân ngữ",
+          null,
+          "Huế"
+        ]
+      ],
+      "mistake": [
+        "I going to visit Hue.",
+        "I am going to visit Hue.",
+        "Cần am sau I."
+      ],
+      "summary": "am/is/are + going to + V",
+      "questions": [
+        {
+          "id": "folio-vn-a2-08-q1",
+          "lessonId": "folio-vn-a2-08",
+          "type": "choice",
+          "prompt": "They ____ going to travel.",
+          "answer": "are",
+          "explanation": "They are going to travel. — Diễn tả ý định đã có trước lúc nói hoặc dự đoán dựa trên dấu hiệu hiện tại.",
+          "topic": "Dự định với going to",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "are",
+            "is"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-08-q2",
+          "lessonId": "folio-vn-a2-08",
+          "type": "choice",
+          "prompt": "We are going to ____ here.",
+          "answer": "stay",
+          "explanation": "We are going to stay here. — Diễn tả ý định đã có trước lúc nói hoặc dự đoán dựa trên dấu hiệu hiện tại.",
+          "topic": "Dự định với going to",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "stay",
+            "staying"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-08-q3",
+          "lessonId": "folio-vn-a2-08",
+          "type": "choice",
+          "prompt": "____ he going to call?",
+          "answer": "Is",
+          "explanation": "Is he going to call? — Diễn tả ý định đã có trước lúc nói hoặc dự đoán dựa trên dấu hiệu hiện tại.",
+          "topic": "Dự định với going to",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "Is",
+            "Does"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-08-q4",
+          "lessonId": "folio-vn-a2-08",
+          "type": "order",
+          "prompt": "going / is / the / job / apply / to / for / She",
+          "answer": "She is going to apply for the job.",
+          "explanation": "Cô ấy định ứng tuyển công việc đó. — am/is/are + going to + V",
+          "topic": "Dự định với going to",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-08-q5",
+          "lessonId": "folio-vn-a2-08",
+          "type": "translation",
+          "prompt": "Tôi định đến thăm Huế.",
+          "answer": "I am going to visit Hue.",
+          "explanation": "Diễn tả ý định đã có trước lúc nói hoặc dự đoán dựa trên dấu hiệu hiện tại. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Dự định với going to",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-08-q6",
+          "lessonId": "folio-vn-a2-08",
+          "type": "choice",
+          "prompt": "She is going to ____ a bike.",
+          "answer": "buy",
+          "explanation": "She is going to buy a bike. — Diễn tả ý định đã có trước lúc nói hoặc dự đoán dựa trên dấu hiệu hiện tại.",
+          "topic": "Dự định với going to",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "buy",
+            "buys"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-08-q7",
+          "lessonId": "folio-vn-a2-08",
+          "type": "translation",
+          "prompt": "Trời sắp mưa.",
+          "answer": "It is going to rain.",
+          "explanation": "am/is/are + going to + V. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Dự định với going to",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-09",
+      "title": "A2 · 09 — Quyết định và lời hứa với will",
+      "subtitle": "will/won't + V",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm quyết định và lời hứa với will.",
+      "theory": "Dùng will khi vừa quyết định, hứa hoặc dự đoán. I'll là dạng rút gọn của I will.",
+      "formula": "will/won't + V",
+      "use": "Dùng will khi vừa quyết định, hứa hoặc dự đoán. I'll là dạng rút gọn của I will.",
+      "cue": "I will call you tonight.",
+      "comparison": "Sau will dùng call.",
+      "example": "I will call you tonight.",
+      "examples": [
+        [
+          "I will call you tonight.",
+          "Tối nay tôi sẽ gọi cho bạn."
+        ],
+        [
+          "We won't be late.",
+          "Chúng tôi sẽ không đến muộn."
+        ],
+        [
+          "Will you help me?",
+          "Bạn giúp tôi nhé?"
+        ]
+      ],
+      "translation": "Tối nay tôi sẽ gọi cho bạn.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "will call",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "sẽ gọi"
+        ],
+        [
+          "you",
+          "O",
+          "Tân ngữ",
+          null,
+          "bạn"
+        ],
+        [
+          "tonight.",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "tối nay"
+        ]
+      ],
+      "mistake": [
+        "I will calling you tonight.",
+        "I will call you tonight.",
+        "Sau will dùng call."
+      ],
+      "summary": "will/won't + V",
+      "questions": [
+        {
+          "id": "folio-vn-a2-09-q1",
+          "lessonId": "folio-vn-a2-09",
+          "type": "choice",
+          "prompt": "I'll ____ the link now.",
+          "answer": "send",
+          "explanation": "I'll send the link now. — Dùng will khi vừa quyết định, hứa hoặc dự đoán. I'll là dạng rút gọn của I will.",
+          "topic": "Quyết định và lời hứa với will",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "send",
+            "sent"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-09-q2",
+          "lessonId": "folio-vn-a2-09",
+          "type": "choice",
+          "prompt": "She ____ help you.",
+          "answer": "will",
+          "explanation": "She will help you. — Dùng will khi vừa quyết định, hứa hoặc dự đoán. I'll là dạng rút gọn của I will.",
+          "topic": "Quyết định và lời hứa với will",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "wills",
+            "will"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-09-q3",
+          "lessonId": "folio-vn-a2-09",
+          "type": "choice",
+          "prompt": "We won't ____ late.",
+          "answer": "be",
+          "explanation": "We won't be late. — Dùng will khi vừa quyết định, hứa hoặc dự đoán. I'll là dạng rút gọn của I will.",
+          "topic": "Quyết định và lời hứa với will",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "be",
+            "are"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-09-q4",
+          "lessonId": "folio-vn-a2-09",
+          "type": "order",
+          "prompt": "won't / We / late / be",
+          "answer": "We won't be late.",
+          "explanation": "Chúng tôi sẽ không đến muộn. — will/won't + V",
+          "topic": "Quyết định và lời hứa với will",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-09-q5",
+          "lessonId": "folio-vn-a2-09",
+          "type": "translation",
+          "prompt": "Tối nay tôi sẽ gọi cho bạn.",
+          "answer": "I will call you tonight.",
+          "explanation": "Dùng will khi vừa quyết định, hứa hoặc dự đoán. I'll là dạng rút gọn của I will. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Quyết định và lời hứa với will",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-09-q6",
+          "lessonId": "folio-vn-a2-09",
+          "type": "choice",
+          "prompt": "Will he ____ tomorrow?",
+          "answer": "come",
+          "explanation": "Will he come tomorrow? — Dùng will khi vừa quyết định, hứa hoặc dự đoán. I'll là dạng rút gọn của I will.",
+          "topic": "Quyết định và lời hứa với will",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "come",
+            "comes"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-09-q7",
+          "lessonId": "folio-vn-a2-09",
+          "type": "translation",
+          "prompt": "Bạn giúp tôi nhé?",
+          "answer": "Will you help me?",
+          "explanation": "will/won't + V. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Quyết định và lời hứa với will",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-10",
+      "title": "A2 · 10 — Hiện tại hoàn thành về trải nghiệm",
+      "subtitle": "have/has + phân từ quá khứ (V3)",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm hiện tại hoàn thành về trải nghiệm.",
+      "theory": "Nói về trải nghiệm tính đến hiện tại khi không nêu thời điểm quá khứ đã kết thúc. Dùng ever để hỏi, never để nói chưa từng.",
+      "formula": "have/has + phân từ quá khứ (V3)",
+      "use": "Nói về trải nghiệm tính đến hiện tại khi không nêu thời điểm quá khứ đã kết thúc. Dùng ever để hỏi, never để nói chưa từng.",
+      "cue": "I have visited Hue twice.",
+      "comparison": "Sau have cần phân từ visited.",
+      "example": "I have visited Hue twice.",
+      "examples": [
+        [
+          "I have visited Hue twice.",
+          "Tôi đã đến Huế hai lần."
+        ],
+        [
+          "Have you ever flown before?",
+          "Bạn đã từng đi máy bay chưa?"
+        ],
+        [
+          "He has never seen snow.",
+          "Anh ấy chưa từng thấy tuyết."
+        ]
+      ],
+      "translation": "Tôi đã đến Huế hai lần.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "have visited",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "đã thăm"
+        ],
+        [
+          "Hue",
+          "O",
+          "Tân ngữ",
+          null,
+          "Huế"
+        ],
+        [
+          "twice.",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "hai lần"
+        ]
+      ],
+      "mistake": [
+        "I have visit Hue twice.",
+        "I have visited Hue twice.",
+        "Sau have cần phân từ visited."
+      ],
+      "summary": "have/has + phân từ quá khứ (V3)",
+      "questions": [
+        {
+          "id": "folio-vn-a2-10-q1",
+          "lessonId": "folio-vn-a2-10",
+          "type": "choice",
+          "prompt": "She ____ been to Japan.",
+          "answer": "has",
+          "explanation": "She has been to Japan. — Nói về trải nghiệm tính đến hiện tại khi không nêu thời điểm quá khứ đã kết thúc. Dùng ever để hỏi, never để nói chưa từng.",
+          "topic": "Hiện tại hoàn thành về trải nghiệm",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "has",
+            "have"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-10-q2",
+          "lessonId": "folio-vn-a2-10",
+          "type": "choice",
+          "prompt": "Have you ever ____ sushi?",
+          "answer": "eaten",
+          "explanation": "Have you ever eaten sushi? — Nói về trải nghiệm tính đến hiện tại khi không nêu thời điểm quá khứ đã kết thúc. Dùng ever để hỏi, never để nói chưa từng.",
+          "topic": "Hiện tại hoàn thành về trải nghiệm",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "eaten",
+            "ate"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-10-q3",
+          "lessonId": "folio-vn-a2-10",
+          "type": "choice",
+          "prompt": "He has never ____ a blog post.",
+          "answer": "written",
+          "explanation": "He has never written a blog post. — Nói về trải nghiệm tính đến hiện tại khi không nêu thời điểm quá khứ đã kết thúc. Dùng ever để hỏi, never để nói chưa từng.",
+          "topic": "Hiện tại hoàn thành về trải nghiệm",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "wrote",
+            "written"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-10-q4",
+          "lessonId": "folio-vn-a2-10",
+          "type": "order",
+          "prompt": "Have / ever / flown / you / before",
+          "answer": "Have you ever flown before?",
+          "explanation": "Bạn đã từng đi máy bay chưa? — have/has + phân từ quá khứ (V3)",
+          "topic": "Hiện tại hoàn thành về trải nghiệm",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-10-q5",
+          "lessonId": "folio-vn-a2-10",
+          "type": "translation",
+          "prompt": "Tôi đã đến Huế hai lần.",
+          "answer": "I have visited Hue twice.",
+          "explanation": "Nói về trải nghiệm tính đến hiện tại khi không nêu thời điểm quá khứ đã kết thúc. Dùng ever để hỏi, never để nói chưa từng. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Hiện tại hoàn thành về trải nghiệm",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-10-q6",
+          "lessonId": "folio-vn-a2-10",
+          "type": "choice",
+          "prompt": "We have ____ this film before.",
+          "answer": "seen",
+          "explanation": "We have seen this film before. — Nói về trải nghiệm tính đến hiện tại khi không nêu thời điểm quá khứ đã kết thúc. Dùng ever để hỏi, never để nói chưa từng.",
+          "topic": "Hiện tại hoàn thành về trải nghiệm",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "seen",
+            "saw"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-10-q7",
+          "lessonId": "folio-vn-a2-10",
+          "type": "translation",
+          "prompt": "Anh ấy chưa từng thấy tuyết.",
+          "answer": "He has never seen snow.",
+          "explanation": "have/has + phân từ quá khứ (V3). Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Hiện tại hoàn thành về trải nghiệm",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-11",
+      "title": "A2 · 11 — For và since",
+      "subtitle": "have/has + V3 + for/since",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm for và since.",
+      "theory": "Với trạng thái kéo dài tới hiện tại, for đi với khoảng thời gian và since đi với mốc bắt đầu.",
+      "formula": "have/has + V3 + for/since",
+      "use": "Với trạng thái kéo dài tới hiện tại, for đi với khoảng thời gian và since đi với mốc bắt đầu.",
+      "cue": "I have lived here for five years.",
+      "comparison": "Five years là khoảng thời gian nên dùng for.",
+      "example": "I have lived here for five years.",
+      "examples": [
+        [
+          "I have lived here for five years.",
+          "Tôi sống ở đây được năm năm rồi."
+        ],
+        [
+          "We have known each other since school.",
+          "Chúng tôi quen nhau từ thời đi học."
+        ],
+        [
+          "She has worked here since May.",
+          "Cô ấy làm ở đây từ tháng Năm."
+        ]
+      ],
+      "translation": "Tôi sống ở đây được năm năm rồi.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "have lived",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "đã sống"
+        ],
+        [
+          "here",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "ở đây"
+        ],
+        [
+          "for five years.",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "được năm năm"
+        ]
+      ],
+      "mistake": [
+        "I have lived here since five years.",
+        "I have lived here for five years.",
+        "Five years là khoảng thời gian nên dùng for."
+      ],
+      "summary": "have/has + V3 + for/since",
+      "questions": [
+        {
+          "id": "folio-vn-a2-11-q1",
+          "lessonId": "folio-vn-a2-11",
+          "type": "choice",
+          "prompt": "We have waited ____ an hour.",
+          "answer": "for",
+          "explanation": "We have waited for an hour. — Với trạng thái kéo dài tới hiện tại, for đi với khoảng thời gian và since đi với mốc bắt đầu.",
+          "topic": "For và since",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "since",
+            "for"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-11-q2",
+          "lessonId": "folio-vn-a2-11",
+          "type": "choice",
+          "prompt": "He has lived here ____ 2020.",
+          "answer": "since",
+          "explanation": "He has lived here since 2020. — Với trạng thái kéo dài tới hiện tại, for đi với khoảng thời gian và since đi với mốc bắt đầu.",
+          "topic": "For và since",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "since",
+            "for"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-11-q3",
+          "lessonId": "folio-vn-a2-11",
+          "type": "choice",
+          "prompt": "I have known her ____ ten years.",
+          "answer": "for",
+          "explanation": "I have known her for ten years. — Với trạng thái kéo dài tới hiện tại, for đi với khoảng thời gian và since đi với mốc bắt đầu.",
+          "topic": "For và since",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "since",
+            "for"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-11-q4",
+          "lessonId": "folio-vn-a2-11",
+          "type": "order",
+          "prompt": "each / known / school / other / We / have / since",
+          "answer": "We have known each other since school.",
+          "explanation": "Chúng tôi quen nhau từ thời đi học. — have/has + V3 + for/since",
+          "topic": "For và since",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-11-q5",
+          "lessonId": "folio-vn-a2-11",
+          "type": "translation",
+          "prompt": "Tôi sống ở đây được năm năm rồi.",
+          "answer": "I have lived here for five years.",
+          "explanation": "Với trạng thái kéo dài tới hiện tại, for đi với khoảng thời gian và since đi với mốc bắt đầu. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "For và since",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-11-q6",
+          "lessonId": "folio-vn-a2-11",
+          "type": "choice",
+          "prompt": "They have been here ____ Monday.",
+          "answer": "since",
+          "explanation": "They have been here since Monday. — Với trạng thái kéo dài tới hiện tại, for đi với khoảng thời gian và since đi với mốc bắt đầu.",
+          "topic": "For và since",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "for",
+            "since"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-11-q7",
+          "lessonId": "folio-vn-a2-11",
+          "type": "translation",
+          "prompt": "Cô ấy làm ở đây từ tháng Năm.",
+          "answer": "She has worked here since May.",
+          "explanation": "have/has + V3 + for/since. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "For và since",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-12",
+      "title": "A2 · 12 — Lời khuyên và nghĩa vụ",
+      "subtitle": "should + V • have/has to + V • mustn't + V",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm lời khuyên và nghĩa vụ.",
+      "theory": "Should dùng để khuyên. Have to diễn tả nghĩa vụ. Mustn't nghĩa là bị cấm, còn don't have to nghĩa là không bắt buộc.",
+      "formula": "should + V • have/has to + V • mustn't + V",
+      "use": "Should dùng để khuyên. Have to diễn tả nghĩa vụ. Mustn't nghĩa là bị cấm, còn don't have to nghĩa là không bắt buộc.",
+      "cue": "You should take a break.",
+      "comparison": "Should đi với động từ nguyên mẫu không có to.",
+      "example": "You should take a break.",
+      "examples": [
+        [
+          "You should take a break.",
+          "Bạn nên nghỉ một lát."
+        ],
+        [
+          "She has to work today.",
+          "Hôm nay cô ấy phải làm việc."
+        ],
+        [
+          "You mustn't park here.",
+          "Bạn không được phép đỗ xe ở đây."
+        ]
+      ],
+      "translation": "Bạn nên nghỉ một lát.",
+      "parts": [
+        [
+          "You",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Bạn"
+        ],
+        [
+          "should take",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "nên dành"
+        ],
+        [
+          "a break.",
+          "O",
+          "Tân ngữ",
+          null,
+          "một khoảng nghỉ"
+        ]
+      ],
+      "mistake": [
+        "You should to take a break.",
+        "You should take a break.",
+        "Should đi với động từ nguyên mẫu không có to."
+      ],
+      "summary": "should + V • have/has to + V • mustn't + V",
+      "questions": [
+        {
+          "id": "folio-vn-a2-12-q1",
+          "lessonId": "folio-vn-a2-12",
+          "type": "choice",
+          "prompt": "He ____ leave now.",
+          "answer": "has to",
+          "explanation": "He has to leave now. — Should dùng để khuyên. Have to diễn tả nghĩa vụ. Mustn't nghĩa là bị cấm, còn don't have to nghĩa là không bắt buộc.",
+          "topic": "Lời khuyên và nghĩa vụ",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "have to",
+            "has to"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-12-q2",
+          "lessonId": "folio-vn-a2-12",
+          "type": "choice",
+          "prompt": "It's optional. You ____ join.",
+          "answer": "don't have to",
+          "explanation": "It's optional. You don't have to join. — Should dùng để khuyên. Have to diễn tả nghĩa vụ. Mustn't nghĩa là bị cấm, còn don't have to nghĩa là không bắt buộc.",
+          "topic": "Lời khuyên và nghĩa vụ",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "mustn't",
+            "don't have to"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-12-q3",
+          "lessonId": "folio-vn-a2-12",
+          "type": "choice",
+          "prompt": "Parking is forbidden. You ____ park here.",
+          "answer": "mustn't",
+          "explanation": "Parking is forbidden. You mustn't park here. — Should dùng để khuyên. Have to diễn tả nghĩa vụ. Mustn't nghĩa là bị cấm, còn don't have to nghĩa là không bắt buộc.",
+          "topic": "Lời khuyên và nghĩa vụ",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "don't have to",
+            "mustn't"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-12-q4",
+          "lessonId": "folio-vn-a2-12",
+          "type": "order",
+          "prompt": "has / She / work / to / today",
+          "answer": "She has to work today.",
+          "explanation": "Hôm nay cô ấy phải làm việc. — should + V • have/has to + V • mustn't + V",
+          "topic": "Lời khuyên và nghĩa vụ",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-12-q5",
+          "lessonId": "folio-vn-a2-12",
+          "type": "translation",
+          "prompt": "Bạn nên nghỉ một lát.",
+          "answer": "You should take a break.",
+          "explanation": "Should dùng để khuyên. Have to diễn tả nghĩa vụ. Mustn't nghĩa là bị cấm, còn don't have to nghĩa là không bắt buộc. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Lời khuyên và nghĩa vụ",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-12-q6",
+          "lessonId": "folio-vn-a2-12",
+          "type": "choice",
+          "prompt": "You should ____ your email.",
+          "answer": "check",
+          "explanation": "You should check your email. — Should dùng để khuyên. Have to diễn tả nghĩa vụ. Mustn't nghĩa là bị cấm, còn don't have to nghĩa là không bắt buộc.",
+          "topic": "Lời khuyên và nghĩa vụ",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "check",
+            "checking"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-12-q7",
+          "lessonId": "folio-vn-a2-12",
+          "type": "translation",
+          "prompt": "Bạn không được phép đỗ xe ở đây.",
+          "answer": "You mustn't park here.",
+          "explanation": "should + V • have/has to + V • mustn't + V. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Lời khuyên và nghĩa vụ",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-13",
+      "title": "A2 · 13 — Động từ theo sau bằng to hoặc -ing",
+      "subtitle": "want/plan/hope + to V • enjoy/finish + V-ing",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm động từ theo sau bằng to hoặc -ing.",
+      "theory": "Học động từ trước cùng dạng theo sau. Sau enjoy dùng V-ing, sau want dùng to và động từ nguyên mẫu.",
+      "formula": "want/plan/hope + to V • enjoy/finish + V-ing",
+      "use": "Học động từ trước cùng dạng theo sau. Sau enjoy dùng V-ing, sau want dùng to và động từ nguyên mẫu.",
+      "cue": "I enjoy cycling.",
+      "comparison": "Enjoy đi với cycling.",
+      "example": "I enjoy cycling.",
+      "examples": [
+        [
+          "I enjoy cycling.",
+          "Tôi thích đạp xe."
+        ],
+        [
+          "I want to travel alone.",
+          "Tôi muốn đi du lịch một mình."
+        ],
+        [
+          "We plan to leave early.",
+          "Chúng tôi dự định đi sớm."
+        ]
+      ],
+      "translation": "Tôi thích đạp xe.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "enjoy",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "thích"
+        ],
+        [
+          "cycling.",
+          "O",
+          "Tân ngữ",
+          null,
+          "việc đạp xe"
+        ]
+      ],
+      "mistake": [
+        "I enjoy to cycle.",
+        "I enjoy cycling.",
+        "Enjoy đi với cycling."
+      ],
+      "summary": "want/plan/hope + to V • enjoy/finish + V-ing",
+      "questions": [
+        {
+          "id": "folio-vn-a2-13-q1",
+          "lessonId": "folio-vn-a2-13",
+          "type": "choice",
+          "prompt": "She hopes ____.",
+          "answer": "to win",
+          "explanation": "She hopes to win. — Học động từ trước cùng dạng theo sau. Sau enjoy dùng V-ing, sau want dùng to và động từ nguyên mẫu.",
+          "topic": "Động từ theo sau bằng to hoặc -ing",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "winning",
+            "to win"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-13-q2",
+          "lessonId": "folio-vn-a2-13",
+          "type": "choice",
+          "prompt": "I finished ____ the email.",
+          "answer": "writing",
+          "explanation": "I finished writing the email. — Học động từ trước cùng dạng theo sau. Sau enjoy dùng V-ing, sau want dùng to và động từ nguyên mẫu.",
+          "topic": "Động từ theo sau bằng to hoặc -ing",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "to write",
+            "writing"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-13-q3",
+          "lessonId": "folio-vn-a2-13",
+          "type": "choice",
+          "prompt": "We want ____ English.",
+          "answer": "to learn",
+          "explanation": "We want to learn English. — Học động từ trước cùng dạng theo sau. Sau enjoy dùng V-ing, sau want dùng to và động từ nguyên mẫu.",
+          "topic": "Động từ theo sau bằng to hoặc -ing",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "learning",
+            "to learn"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-13-q4",
+          "lessonId": "folio-vn-a2-13",
+          "type": "order",
+          "prompt": "want / travel / to / alone / I",
+          "answer": "I want to travel alone.",
+          "explanation": "Tôi muốn đi du lịch một mình. — want/plan/hope + to V • enjoy/finish + V-ing",
+          "topic": "Động từ theo sau bằng to hoặc -ing",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-13-q5",
+          "lessonId": "folio-vn-a2-13",
+          "type": "translation",
+          "prompt": "Tôi thích đạp xe.",
+          "answer": "I enjoy cycling.",
+          "explanation": "Học động từ trước cùng dạng theo sau. Sau enjoy dùng V-ing, sau want dùng to và động từ nguyên mẫu. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Động từ theo sau bằng to hoặc -ing",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-13-q6",
+          "lessonId": "folio-vn-a2-13",
+          "type": "choice",
+          "prompt": "He enjoys ____.",
+          "answer": "cooking",
+          "explanation": "He enjoys cooking. — Học động từ trước cùng dạng theo sau. Sau enjoy dùng V-ing, sau want dùng to và động từ nguyên mẫu.",
+          "topic": "Động từ theo sau bằng to hoặc -ing",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "to cook",
+            "cooking"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-13-q7",
+          "lessonId": "folio-vn-a2-13",
+          "type": "translation",
+          "prompt": "Chúng tôi dự định đi sớm.",
+          "answer": "We plan to leave early.",
+          "explanation": "want/plan/hope + to V • enjoy/finish + V-ing. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Động từ theo sau bằng to hoặc -ing",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-14",
+      "title": "A2 · 14 — Nối ý bằng liên từ",
+      "subtitle": "mệnh đề + because/but/so + mệnh đề",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm nối ý bằng liên từ.",
+      "theory": "Because giới thiệu lý do, so dẫn đến kết quả, but nêu ý tương phản. Khi chọn từ hãy xem nguyên nhân nằm ở vế nào.",
+      "formula": "mệnh đề + because/but/so + mệnh đề",
+      "use": "Because giới thiệu lý do, so dẫn đến kết quả, but nêu ý tương phản. Khi chọn từ hãy xem nguyên nhân nằm ở vế nào.",
+      "cue": "I stayed home because it rained.",
+      "comparison": "Sau because of cần cụm danh từ. It rained là mệnh đề nên dùng because.",
+      "example": "I stayed home because it rained.",
+      "examples": [
+        [
+          "I stayed home because it rained.",
+          "Tôi ở nhà vì trời mưa."
+        ],
+        [
+          "It was late so we left.",
+          "Đã muộn nên chúng tôi rời đi."
+        ],
+        [
+          "The room is small but comfortable.",
+          "Căn phòng nhỏ nhưng thoải mái."
+        ]
+      ],
+      "translation": "Tôi ở nhà vì trời mưa.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "stayed",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "đã ở lại"
+        ],
+        [
+          "home",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "nhà"
+        ],
+        [
+          "because it rained.",
+          "Clause",
+          "Mệnh đề bổ sung thông tin",
+          null,
+          "vì trời mưa"
+        ]
+      ],
+      "mistake": [
+        "I stayed home because of it rained.",
+        "I stayed home because it rained.",
+        "Sau because of cần cụm danh từ. It rained là mệnh đề nên dùng because."
+      ],
+      "summary": "mệnh đề + because/but/so + mệnh đề",
+      "questions": [
+        {
+          "id": "folio-vn-a2-14-q1",
+          "lessonId": "folio-vn-a2-14",
+          "type": "choice",
+          "prompt": "We left ____ it was late.",
+          "answer": "because",
+          "explanation": "We left because it was late. — Because giới thiệu lý do, so dẫn đến kết quả, but nêu ý tương phản. Khi chọn từ hãy xem nguyên nhân nằm ở vế nào.",
+          "topic": "Nối ý bằng liên từ",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "because",
+            "because of"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-14-q2",
+          "lessonId": "folio-vn-a2-14",
+          "type": "choice",
+          "prompt": "He was tired, ____ he rested.",
+          "answer": "so",
+          "explanation": "He was tired, so he rested. — Because giới thiệu lý do, so dẫn đến kết quả, but nêu ý tương phản. Khi chọn từ hãy xem nguyên nhân nằm ở vế nào.",
+          "topic": "Nối ý bằng liên từ",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "so",
+            "because of"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-14-q3",
+          "lessonId": "folio-vn-a2-14",
+          "type": "choice",
+          "prompt": "She came ____ the meeting.",
+          "answer": "because of",
+          "explanation": "She came because of the meeting. — Because giới thiệu lý do, so dẫn đến kết quả, but nêu ý tương phản. Khi chọn từ hãy xem nguyên nhân nằm ở vế nào.",
+          "topic": "Nối ý bằng liên từ",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "because of",
+            "because"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-14-q4",
+          "lessonId": "folio-vn-a2-14",
+          "type": "order",
+          "prompt": "left / It / was / late / we / so",
+          "answer": "It was late so we left.",
+          "explanation": "Đã muộn nên chúng tôi rời đi. — mệnh đề + because/but/so + mệnh đề",
+          "topic": "Nối ý bằng liên từ",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-14-q5",
+          "lessonId": "folio-vn-a2-14",
+          "type": "translation",
+          "prompt": "Tôi ở nhà vì trời mưa.",
+          "answer": "I stayed home because it rained.",
+          "explanation": "Because giới thiệu lý do, so dẫn đến kết quả, but nêu ý tương phản. Khi chọn từ hãy xem nguyên nhân nằm ở vế nào. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Nối ý bằng liên từ",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-14-q6",
+          "lessonId": "folio-vn-a2-14",
+          "type": "choice",
+          "prompt": "The test was hard ____ I passed.",
+          "answer": "but",
+          "explanation": "The test was hard but I passed. — Because giới thiệu lý do, so dẫn đến kết quả, but nêu ý tương phản. Khi chọn từ hãy xem nguyên nhân nằm ở vế nào.",
+          "topic": "Nối ý bằng liên từ",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "because of",
+            "but"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-14-q7",
+          "lessonId": "folio-vn-a2-14",
+          "type": "translation",
+          "prompt": "Căn phòng nhỏ nhưng thoải mái.",
+          "answer": "The room is small but comfortable.",
+          "explanation": "mệnh đề + because/but/so + mệnh đề. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Nối ý bằng liên từ",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-15",
+      "title": "A2 · 15 — Điều kiện loại một",
+      "subtitle": "If + hiện tại đơn, chủ ngữ + will + V",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm điều kiện loại một.",
+      "theory": "Nói về khả năng thực tế trong tương lai và kết quả dự kiến. Khi if mở đầu câu, dùng dấu phẩy giữa hai vế.",
+      "formula": "If + hiện tại đơn, chủ ngữ + will + V",
+      "use": "Nói về khả năng thực tế trong tương lai và kết quả dự kiến. Khi if mở đầu câu, dùng dấu phẩy giữa hai vế.",
+      "cue": "If it rains, I will stay home.",
+      "comparison": "Trong mệnh đề điều kiện này dùng hiện tại đơn rains.",
+      "example": "If it rains, I will stay home.",
+      "examples": [
+        [
+          "If it rains, I will stay home.",
+          "Nếu trời mưa, tôi sẽ ở nhà."
+        ],
+        [
+          "We will walk if it is sunny.",
+          "Chúng tôi sẽ đi bộ nếu trời nắng."
+        ],
+        [
+          "If you call, I will answer.",
+          "Nếu bạn gọi, tôi sẽ nghe máy."
+        ]
+      ],
+      "translation": "Nếu trời mưa, tôi sẽ ở nhà.",
+      "parts": [
+        [
+          "If it rains,",
+          "Clause",
+          "Mệnh đề bổ sung thông tin",
+          null,
+          "Nếu trời mưa"
+        ],
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "tôi"
+        ],
+        [
+          "will stay",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "sẽ ở lại"
+        ],
+        [
+          "home.",
+          "Adv",
+          "Trạng ngữ",
+          null,
+          "nhà"
+        ]
+      ],
+      "mistake": [
+        "If it will rain, I will stay home.",
+        "If it rains, I will stay home.",
+        "Trong mệnh đề điều kiện này dùng hiện tại đơn rains."
+      ],
+      "summary": "If + hiện tại đơn, chủ ngữ + will + V",
+      "questions": [
+        {
+          "id": "folio-vn-a2-15-q1",
+          "lessonId": "folio-vn-a2-15",
+          "type": "choice",
+          "prompt": "If she ____, we will start.",
+          "answer": "comes",
+          "explanation": "If she comes, we will start. — Nói về khả năng thực tế trong tương lai và kết quả dự kiến. Khi if mở đầu câu, dùng dấu phẩy giữa hai vế.",
+          "topic": "Điều kiện loại một",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "comes",
+            "come"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-15-q2",
+          "lessonId": "folio-vn-a2-15",
+          "type": "choice",
+          "prompt": "I will call if I ____ help tomorrow.",
+          "answer": "need",
+          "explanation": "I will call if I need help tomorrow. — Nói về khả năng thực tế trong tương lai và kết quả dự kiến. Khi if mở đầu câu, dùng dấu phẩy giữa hai vế.",
+          "topic": "Điều kiện loại một",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "need",
+            "needed"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-15-q3",
+          "lessonId": "folio-vn-a2-15",
+          "type": "choice",
+          "prompt": "If he ____ late, we will wait.",
+          "answer": "is",
+          "explanation": "If he is late, we will wait. — Nói về khả năng thực tế trong tương lai và kết quả dự kiến. Khi if mở đầu câu, dùng dấu phẩy giữa hai vế.",
+          "topic": "Điều kiện loại một",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "are",
+            "is"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-15-q4",
+          "lessonId": "folio-vn-a2-15",
+          "type": "order",
+          "prompt": "if / walk / is / it / We / sunny / will",
+          "answer": "We will walk if it is sunny.",
+          "explanation": "Chúng tôi sẽ đi bộ nếu trời nắng. — If + hiện tại đơn, chủ ngữ + will + V",
+          "topic": "Điều kiện loại một",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-15-q5",
+          "lessonId": "folio-vn-a2-15",
+          "type": "translation",
+          "prompt": "Nếu trời mưa, tôi sẽ ở nhà.",
+          "answer": "If it rains, I will stay home.",
+          "explanation": "Nói về khả năng thực tế trong tương lai và kết quả dự kiến. Khi if mở đầu câu, dùng dấu phẩy giữa hai vế. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Điều kiện loại một",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-15-q6",
+          "lessonId": "folio-vn-a2-15",
+          "type": "choice",
+          "prompt": "If you study, you will ____.",
+          "answer": "improve",
+          "explanation": "If you study, you will improve. — Nói về khả năng thực tế trong tương lai và kết quả dự kiến. Khi if mở đầu câu, dùng dấu phẩy giữa hai vế.",
+          "topic": "Điều kiện loại một",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "improves",
+            "improve"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-15-q7",
+          "lessonId": "folio-vn-a2-15",
+          "type": "translation",
+          "prompt": "Nếu bạn gọi, tôi sẽ nghe máy.",
+          "answer": "If you call, I will answer.",
+          "explanation": "If + hiện tại đơn, chủ ngữ + will + V. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Điều kiện loại một",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    },
+    {
+      "id": "folio-vn-a2-16",
+      "title": "A2 · 16 — Mệnh đề quan hệ cơ bản",
+      "subtitle": "người + who + V • vật + which + V • nơi + where + mệnh đề",
+      "group": "A2 · Ngữ pháp nền tảng",
+      "level": "A2",
+      "minutes": 15,
+      "goal": "Tự đặt câu đúng với chủ điểm mệnh đề quan hệ cơ bản.",
+      "theory": "Bổ sung thông tin để xác định người, vật hoặc nơi. Khi who làm chủ ngữ, không lặp lại đại từ chỉ người đó.",
+      "formula": "người + who + V • vật + which + V • nơi + where + mệnh đề",
+      "use": "Bổ sung thông tin để xác định người, vật hoặc nơi. Khi who làm chủ ngữ, không lặp lại đại từ chỉ người đó.",
+      "cue": "I know a developer who speaks Japanese.",
+      "comparison": "Who đã làm chủ ngữ của speaks nên bỏ he.",
+      "example": "I know a developer who speaks Japanese.",
+      "examples": [
+        [
+          "I know a developer who speaks Japanese.",
+          "Tôi biết một lập trình viên nói tiếng Nhật."
+        ],
+        [
+          "This is the app which helps me study.",
+          "Đây là ứng dụng giúp tôi học."
+        ],
+        [
+          "This is the café where we met.",
+          "Đây là quán cà phê nơi chúng tôi gặp nhau."
+        ]
+      ],
+      "translation": "Tôi biết một lập trình viên nói tiếng Nhật.",
+      "parts": [
+        [
+          "I",
+          "S",
+          "Chủ ngữ",
+          null,
+          "Tôi"
+        ],
+        [
+          "know",
+          "V",
+          "Động từ hoặc trợ động từ",
+          null,
+          "biết"
+        ],
+        [
+          "a developer",
+          "O",
+          "Tân ngữ",
+          null,
+          "một lập trình viên"
+        ],
+        [
+          "who speaks Japanese.",
+          "Clause",
+          "Mệnh đề bổ sung thông tin",
+          null,
+          "người nói tiếng Nhật"
+        ]
+      ],
+      "mistake": [
+        "I know a developer who he speaks Japanese.",
+        "I know a developer who speaks Japanese.",
+        "Who đã làm chủ ngữ của speaks nên bỏ he."
+      ],
+      "summary": "người + who + V • vật + which + V • nơi + where + mệnh đề",
+      "questions": [
+        {
+          "id": "folio-vn-a2-16-q1",
+          "lessonId": "folio-vn-a2-16",
+          "type": "choice",
+          "prompt": "The woman ____ called is my aunt.",
+          "answer": "who",
+          "explanation": "The woman who called is my aunt. — Bổ sung thông tin để xác định người, vật hoặc nơi. Khi who làm chủ ngữ, không lặp lại đại từ chỉ người đó.",
+          "topic": "Mệnh đề quan hệ cơ bản",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "who",
+            "which"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-16-q2",
+          "lessonId": "folio-vn-a2-16",
+          "type": "choice",
+          "prompt": "This is the town ____ I live.",
+          "answer": "where",
+          "explanation": "This is the town where I live. — Bổ sung thông tin để xác định người, vật hoặc nơi. Khi who làm chủ ngữ, không lặp lại đại từ chỉ người đó.",
+          "topic": "Mệnh đề quan hệ cơ bản",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "who",
+            "where"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-16-q3",
+          "lessonId": "folio-vn-a2-16",
+          "type": "choice",
+          "prompt": "I use a tool ____ saves time.",
+          "answer": "which",
+          "explanation": "I use a tool which saves time. — Bổ sung thông tin để xác định người, vật hoặc nơi. Khi who làm chủ ngữ, không lặp lại đại từ chỉ người đó.",
+          "topic": "Mệnh đề quan hệ cơ bản",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "who",
+            "which"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-16-q4",
+          "lessonId": "folio-vn-a2-16",
+          "type": "order",
+          "prompt": "This / helps / app / which / is / the / me / study",
+          "answer": "This is the app which helps me study.",
+          "explanation": "Đây là ứng dụng giúp tôi học. — người + who + V • vật + which + V • nơi + where + mệnh đề",
+          "topic": "Mệnh đề quan hệ cơ bản",
+          "level": "A2",
+          "instruction": "Sắp xếp các từ thành câu đúng."
+        },
+        {
+          "id": "folio-vn-a2-16-q5",
+          "lessonId": "folio-vn-a2-16",
+          "type": "translation",
+          "prompt": "Tôi biết một lập trình viên nói tiếng Nhật.",
+          "answer": "I know a developer who speaks Japanese.",
+          "explanation": "Bổ sung thông tin để xác định người, vật hoặc nơi. Khi who làm chủ ngữ, không lặp lại đại từ chỉ người đó. Đối chiếu ý nghĩa và cấu trúc, chấp nhận cách diễn đạt tương đương.",
+          "topic": "Mệnh đề quan hệ cơ bản",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ],
+      "final": [
+        {
+          "id": "folio-vn-a2-16-q6",
+          "lessonId": "folio-vn-a2-16",
+          "type": "choice",
+          "prompt": "The man ____ helped me is a doctor.",
+          "answer": "who",
+          "explanation": "The man who helped me is a doctor. — Bổ sung thông tin để xác định người, vật hoặc nơi. Khi who làm chủ ngữ, không lặp lại đại từ chỉ người đó.",
+          "topic": "Mệnh đề quan hệ cơ bản",
+          "level": "A2",
+          "instruction": "Chọn phương án đúng.",
+          "options": [
+            "who",
+            "where"
+          ]
+        },
+        {
+          "id": "folio-vn-a2-16-q7",
+          "lessonId": "folio-vn-a2-16",
+          "type": "translation",
+          "prompt": "Đây là quán cà phê nơi chúng tôi gặp nhau.",
+          "answer": "This is the café where we met.",
+          "explanation": "người + who + V • vật + which + V • nơi + where + mệnh đề. Tự kiểm tra ý nghĩa, chủ ngữ và dạng động từ. Có thể có cách dịch khác.",
+          "topic": "Mệnh đề quan hệ cơ bản",
+          "level": "A2",
+          "instruction": "Dịch sang tiếng Anh rồi đối chiếu với câu mẫu."
+        }
+      ]
+    }
+  ]
+}
