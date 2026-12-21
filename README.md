@@ -23,6 +23,15 @@ Bản build dùng đường dẫn gốc `/folio-v2/` và HashRouter để cho ph
 - Một từ được tính vào số đã học sau khi có câu trả lời hoặc tự đánh giá. Trạng thái ghi nhớ và lịch ôn dùng riêng kết quả tự đánh giá. Ở phần ngữ pháp, xem năm bước nội dung và làm hai phần bài tập để hoàn thành. Không có ngưỡng điểm hoặc khóa bài.
 - Trên trang ví dụ, chạm từ có gạch chân để lưu. Trong Sổ tay, tìm cả từ, nghĩa và nội dung ghi chú. Ghi chú dài trên thẻ có thể đọc đầy đủ ở **Chi tiết**.
 
+## Học kết hợp
+
+Ở **Từ vựng**, chọn **Chọn nhiều chủ đề**, chạm các thẻ chủ đề rồi nhấn **Bắt đầu học**. Dùng Escape để rời chế độ chọn. **Học tất cả** mở thẳng phần thiết lập với toàn bộ thư viện.
+
+- Chọn phạm vi từ, chế độ, số từ và thứ tự. Số từ áp dụng cho cả lượt. Ví dụ, chọn ba chủ đề và 30 từ sẽ cho 10 từ mỗi chủ đề khi cả ba đều còn đủ từ. Mặc định, Folio luân phiên các chủ đề và trộn thẻ trong mỗi lượt. Phần thiếu được chuyển cho chủ đề còn từ.
+- Danh sách từ phù hợp được chốt khi bắt đầu buổi. **Học tiếp nhóm từ mới** lấy phần tiếp theo của danh sách, kể cả khi bạn vừa luyện lại từ sai. Mở thiết lập và bắt đầu buổi mới để tính lại bộ lọc theo tiến độ hiện tại.
+- Trong buổi học, bấm số chủ đề để xem hoặc sửa danh sách. Đổi chế độ ở đầu trang để giữ cùng nhóm từ và quay lại vị trí của từng chế độ. Chế độ **Điền từ** cần câu ví dụ chứa từ đích cho toàn bộ phạm vi luyện.
+- Thư viện giữ một buổi kết hợp đang dở, độc lập với các buổi học từng chủ đề. Hủy hoặc bắt đầu buổi mới chỉ thay thế trạng thái buổi kết hợp. Ghi chú, từ đã lưu, lịch sử và lịch ôn vẫn gắn với từ gốc.
+
 ## Nội dung và dữ liệu cá nhân
 
 Ba tệp gốc nằm ở thư mục gốc của kho. Adapter trong `src/services/content.js` kiểm tra dữ liệu, giữ thứ tự và ID bài, ID câu hỏi. ID từ ghép cấp độ với nguyên cụm từ tiếng Anh đã chuẩn hóa. Thay nghĩa, chú giải, thứ tự và nhóm học không đổi ID. Nếu cần đổi chính tả của khóa tiếng Anh hoặc xóa một mục, hãy lập bảng chuyển ID trước khi cập nhật để giữ liên kết.

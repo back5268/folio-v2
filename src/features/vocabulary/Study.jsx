@@ -7,6 +7,8 @@ import { useFolio, onFailure, cue } from '../../stores/useFolio'
 import { createSession, writeSession, undo, rate, answer } from '../../database/study'
 import { groups } from '../../services/practice'
 import { grades } from '../../services/scheduler'
+import { CombinedHeading, CombinedResults, CombinedList } from './CombinedStudy'
+import { CombinedSetup } from './CombinedSetup'
 import { modes } from './launch'
 import Flashcards from './Flashcards'
 import Exercises from './Exercises'
@@ -29,7 +31,7 @@ export default function Study() {
     [topicId, mode, state?.run],
   )
   if (saved === undefined) return <Loading />
-  if (!Object.hasOwn(modes, mode) || (!saved && !topic))
+  if ((!saved?.plan && !Object.hasOwn(modes, mode)) || (!saved && !topic))
     return (
       <Empty title="Chưa có nhóm học">
         <Link to={back}>Chọn nhóm</Link>
@@ -37,18 +39,18 @@ export default function Study() {
     )
   return (
     <Session
-      key={state?.run ?? 'direct'}
+      key={saved?.plan ? saved.run : (state?.run ?? 'direct')}
       {...{ catalog, topic, mode, title, back, saved, size: preferences.size }}
     />
   )
 }
-function Session({ catalog, topic, mode, title, back, saved, size }) {
+function Session({ catalog, topic, mode: initialMode, title, back, saved, size }) {
   const [session, setSession] = useState(
     () =>
       saved ??
       createSession(
         topic.id,
-        mode,
+        initialMode,
         groups(
           catalog.words.filter((w) => w.topicId === topic.id),
           size,
@@ -65,13 +67,17 @@ function Session({ catalog, topic, mode, title, back, saved, size }) {
   const lock = useRef(false)
   const [busy, setBusy] = useState(false)
   const [limit, show] = useState(40)
-  const { ids, index, answers, ratings, done } = session
+  const [setup, configure] = useState(null)
+  const { ids, index, answers, ratings, done, mode, plan } = session
   const words = ids.map((id) => catalog.byId[id])
   const word = words[index]
   const cards = mode === 'flashcards'
-  const wrong = words.filter((w) =>
-    cards ? ratings[w.id] < 3 : answers.some((a) => a.wordId === w.id && !a.correct),
-  )
+  const wrong =
+    !done || plan
+      ? []
+      : words.filter((w) =>
+          cards ? ratings[w.id] < 3 : answers.some((a) => a.wordId === w.id && !a.correct),
+        )
   const nextGroup =
     topic && session.group != null
       ? groups(
@@ -93,7 +99,9 @@ function Session({ catalog, topic, mode, title, back, saved, size }) {
         if (!(await answer(next, payload))) return
         if (mode !== 'test') cue(payload.correct ? 'correct' : 'incorrect')
       } else await writeSession(next)
-      setSession(next)
+      // A new combined run is mounted once by the live query above. Rendering it
+      // here first would reset a just-flipped card or typed response on remount.
+      if (!plan || next.run === session.run) setSession(next)
     } catch (e) {
       onFailure(e)
     } finally {
@@ -111,47 +119,72 @@ function Session({ catalog, topic, mode, title, back, saved, size }) {
     </button>
   )
   const data = { session, words, word, catalog, update, busy }
+  function change(next) {
+    update(next, 'new')
+    window.scrollTo(0, 0)
+  }
+  const combined = { ...data, change, configure }
   return (
     <div className="study-page">
-      <div className="between study-heading">
-        <BackLink to={back}>{title}</BackLink>
-        <div className="row">
-          {undoButton}
-          <b>{modes[mode]}</b>
+      {setup && (
+        <CombinedSetup
+          session={session}
+          topicIds={plan.topicIds}
+          editTopics={setup === 'topics'}
+          onClose={() => configure(null)}
+        />
+      )}
+      {plan ? (
+        <CombinedHeading {...combined} undoButton={undoButton} />
+      ) : (
+        <div className="between study-heading">
+          <BackLink to={back}>{title}</BackLink>
+          <div className="row">
+            {undoButton}
+            <b>{modes[mode]}</b>
+          </div>
         </div>
-      </div>
+      )}
       {done ? (
         <section className="paper panel results">
-          <span className="eyebrow">Kết quả · {modes[mode]}</span>
-          <h1>
-            {cards
-              ? 'Đã đánh giá ' + Object.keys(ratings).length + '/' + ids.length + ' từ'
-              : 'Đúng ' + answers.filter((a) => a.correct).length + '/' + ids.length + ' câu'}
-          </h1>
-          <div className="row">
-            {!!wrong.length && (
-              <button className="btn" onClick={() => restart(wrong, { root: session.root })}>
-                {cards ? 'Ôn từ chưa nhớ' : 'Làm lại câu sai'} ({wrong.length})
-              </button>
-            )}
-            {nextGroup && (
-              <button
-                className="btn"
-                onClick={() => restart(nextGroup, { group: session.group + 1, size: session.size })}
-              >
-                Nhóm tiếp theo
-              </button>
-            )}
-            <button
-              className="btn secondary"
-              onClick={() => restart(words, { group: session.group, size: session.size })}
-            >
-              Học lại
-            </button>
-            <Link className="text-link" to={back}>
-              Quay lại
-            </Link>
-          </div>
+          {plan ? (
+            <CombinedResults {...combined} />
+          ) : (
+            <>
+              <span className="eyebrow">Kết quả · {modes[mode]}</span>
+              <h1>
+                {cards
+                  ? 'Đã đánh giá ' + Object.keys(ratings).length + '/' + ids.length + ' từ'
+                  : 'Đúng ' + answers.filter((a) => a.correct).length + '/' + ids.length + ' câu'}
+              </h1>
+              <div className="row">
+                {!!wrong.length && (
+                  <button className="btn" onClick={() => restart(wrong, { root: session.root })}>
+                    {cards ? 'Ôn từ chưa nhớ' : 'Làm lại câu sai'} ({wrong.length})
+                  </button>
+                )}
+                {nextGroup && (
+                  <button
+                    className="btn"
+                    onClick={() =>
+                      restart(nextGroup, { group: session.group + 1, size: session.size })
+                    }
+                  >
+                    Nhóm tiếp theo
+                  </button>
+                )}
+                <button
+                  className="btn secondary"
+                  onClick={() => restart(words, { group: session.group, size: session.size })}
+                >
+                  Học lại
+                </button>
+                <Link className="text-link" to={back}>
+                  Quay lại
+                </Link>
+              </div>
+            </>
+          )}
           {words.slice(0, limit).map((w) => {
             const a = answers.find((a) => a.wordId === w.id)
             return (
@@ -161,9 +194,11 @@ function Session({ catalog, topic, mode, title, back, saved, size }) {
                   <p className={a && !a.correct ? 'error' : ''}>
                     {cards
                       ? (grades[ratings[w.id] - 1] ?? 'Chưa đánh giá')
-                      : a?.correct
-                        ? 'Đúng'
-                        : 'Bạn đã trả lời “' + a?.value + '”'}
+                      : !a
+                        ? 'Chưa trả lời'
+                        : a.correct
+                          ? 'Đúng'
+                          : 'Bạn đã trả lời “' + a?.value + '”'}
                   </p>
                 </div>
                 <div className="flex">
@@ -179,6 +214,8 @@ function Session({ catalog, topic, mode, title, back, saved, size }) {
             </button>
           )}
         </section>
+      ) : mode === 'list' ? (
+        <CombinedList {...data} />
       ) : cards ? (
         <Flashcards key={session.run} {...data} />
       ) : (

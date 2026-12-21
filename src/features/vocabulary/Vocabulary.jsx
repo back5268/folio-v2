@@ -1,10 +1,22 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowRight, BookOpen, LayoutGrid, List, RotateCcw, Layers } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpen,
+  LayoutGrid,
+  List,
+  RotateCcw,
+  Layers,
+  ListChecks,
+  Check,
+  X,
+} from 'lucide-react'
 import { Loading, Empty, Search, IconButton, BackLink, Progress } from '../../components/UI'
 import { useLibrary } from '../../hooks/useLibrary'
 import { useFolio } from '../../stores/useFolio'
 import { fold, groups, shuffle } from '../../services/practice'
+import { CombinedSetup, CombinedNotice } from './CombinedSetup'
+import './combined.css'
 import { Artwork } from './Artwork'
 import { WordList, PracticeBar } from './WordList'
 import { useStart, route, modes } from './launch'
@@ -34,7 +46,7 @@ export function Due({ words, lib, topic = 'due' }) {
     </button>
   ) : null
 }
-function Cover({ topic, words, lib }) {
+function Cover({ topic, words, lib, onToggle, selected }) {
   const start = useStart()
   const done = words.filter((w) => lib.status(w.id).studied).length
   const session = lib.sessions.find((s) => s.topicId === topic.id)
@@ -55,46 +67,65 @@ function Cover({ topic, words, lib }) {
     </>
   )
   return (
-    <article className="paper topic">
+    <article
+      className={'paper topic' + (onToggle ? ' selectable' : '') + (selected ? ' selected' : '')}
+    >
+      {onToggle && (
+        <label className="topic-pick">
+          <input
+            type="checkbox"
+            checked={selected}
+            onChange={onToggle}
+            aria-label={'Chọn ' + topic.title}
+          />
+          <span>
+            <Check size={17} />
+          </span>
+        </label>
+      )}
       <div className="cover-image">
         <Artwork number={topic.number} />
       </div>
       <div className="topic-body">
-        <h3>
-          <Link to={href}>{topic.title}</Link>
-        </h3>
+        <h3>{onToggle ? topic.title : <Link to={href}>{topic.title}</Link>}</h3>
         <div className="topic-info">
           <span>{words.length} từ</span>
           <span>{done === words.length ? 'Đã học hết' : done ? 'Đã học ' + done : 'Chưa học'}</span>
         </div>
         <Progress value={done} total={words.length} label={'Tiến độ ' + topic.title} />
-        <div className="between">
-          {session ? (
-            <Link className="text-link" to={route(session)}>
-              {action}
-            </Link>
-          ) : (
-            <button
-              className="text-link"
-              onClick={() =>
-                start(topic.id, next ?? groups(words, size)[0], 'flashcards', {
-                  size,
-                  group: Math.floor(words.indexOf(next?.[0] ?? words[0]) / (size || words.length)),
-                })
-              }
+        {onToggle ? (
+          <div className="between pick-caption">{selected ? 'Đã chọn' : 'Chọn chủ đề'}</div>
+        ) : (
+          <div className="between">
+            {session ? (
+              <Link className="text-link" to={route(session)}>
+                {action}
+              </Link>
+            ) : (
+              <button
+                className="text-link"
+                onClick={() =>
+                  start(topic.id, next ?? groups(words, size)[0], 'flashcards', {
+                    size,
+                    group: Math.floor(
+                      words.indexOf(next?.[0] ?? words[0]) / (size || words.length),
+                    ),
+                  })
+                }
+              >
+                {action}
+              </button>
+            )}
+            <Link
+              className="icon-btn"
+              title="Danh sách từ và chế độ học"
+              aria-label={'Danh sách từ và chế độ học · ' + topic.title}
+              to={href}
             >
-              {action}
-            </button>
-          )}
-          <Link
-            className="icon-btn"
-            title="Danh sách từ và chế độ học"
-            aria-label={'Danh sách từ và chế độ học · ' + topic.title}
-            to={href}
-          >
-            <List />
-          </Link>
-        </div>
+              <List />
+            </Link>
+          </div>
+        )}
       </div>
     </article>
   )
@@ -111,7 +142,24 @@ function Library({ lib }) {
   const q = fold(query)
   const visible = topics.filter((t) => fold(t.title).includes(q) || t.number === q)
   const matches = q ? words.filter((w) => fold(w.en + ' ' + w.meaning).includes(q)) : []
-  const last = lib.sessions[0]
+  const [selection, select] = useState(null)
+  const [setup, setSetup] = useState(null)
+  const last = lib.sessions.find((s) => !s.plan)
+  const combined = lib.sessions.find((s) => s.plan)
+  const selecting = selection !== null
+  const total = selecting
+    ? lib.topics.reduce((n, t) => n + (selection.includes(t.id) ? t.count : 0), 0)
+    : 0
+  const allIds = lib.topics.map((t) => t.id)
+  const cancel = () => select(null)
+  useEffect(() => {
+    if (!selecting || setup) return
+    function escape(e) {
+      if (e.key === 'Escape' && !document.querySelector('dialog[open]')) select(null)
+    }
+    window.addEventListener('keydown', escape)
+    return () => window.removeEventListener('keydown', escape)
+  }, [selecting, setup])
   return (
     <>
       <section className="surface deck">
@@ -142,17 +190,60 @@ function Library({ lib }) {
           </div>
         </div>
       </section>
-      {(last || words.some((w) => lib.status(w.id).due)) && (
+      {combined && !selecting && (
+        <CombinedNotice session={combined} onNew={() => setSetup(combined.plan.topicIds)} />
+      )}
+      {!selecting && (last || words.some((w) => lib.status(w.id).due)) && (
         <div className="paper notice between">
           <Resume session={last} lib={lib} />
           <Due words={words} lib={lib} />
         </div>
       )}
-      <div className="toolbar">
+      <div className="toolbar library-tools">
         <h2>
           {q ? 'Kết quả tìm kiếm' : 'Chủ đề'} {!q && <span className="count">{topics.length}</span>}
         </h2>
-        <Search value={query} setValue={setQuery} placeholder="Tìm chủ đề, từ hoặc nghĩa…" />
+        <div className="topic-actions">
+          {selecting ? (
+            <>
+              <button
+                className="text-link"
+                disabled={selection.length === allIds.length}
+                onClick={() => select(allIds)}
+              >
+                Chọn tất cả
+              </button>
+              <button className="text-link" disabled={!selection.length} onClick={() => select([])}>
+                Bỏ chọn tất cả
+              </button>
+              <IconButton label="Thoát chế độ chọn" onClick={cancel}>
+                <X />
+              </IconButton>
+            </>
+          ) : (
+            <>
+              <button
+                className="btn secondary"
+                onClick={() => {
+                  select([])
+                  setQuery('')
+                }}
+              >
+                <ListChecks />
+                Chọn nhiều chủ đề
+              </button>
+              <button className="btn" onClick={() => setSetup(allIds)}>
+                <Layers />
+                Học tất cả
+              </button>
+            </>
+          )}
+        </div>
+        <Search
+          value={query}
+          setValue={setQuery}
+          placeholder={selecting ? 'Tìm chủ đề…' : 'Tìm chủ đề, từ hoặc nghĩa…'}
+        />
         <div className="segments">
           {[
             ['grid', LayoutGrid, 'Dạng lưới'],
@@ -172,18 +263,52 @@ function Library({ lib }) {
       {visible.length > 0 && (
         <section className={'covers ' + view} aria-label="Chủ đề">
           {visible.map((t) => (
-            <Cover key={t.id} topic={t} words={words.filter((w) => w.topicId === t.id)} lib={lib} />
+            <Cover
+              key={t.id}
+              topic={t}
+              words={words.filter((w) => w.topicId === t.id)}
+              lib={lib}
+              selected={!!selection?.includes(t.id)}
+              onToggle={
+                selecting
+                  ? () =>
+                      select((prev) =>
+                        prev.includes(t.id) ? prev.filter((id) => id !== t.id) : [...prev, t.id],
+                      )
+                  : null
+              }
+            />
           ))}
         </section>
       )}
-      {matches.length > 0 && (
+      {setup && <CombinedSetup topicIds={setup} onClose={() => setSetup(null)} />}
+      <div
+        className={'selection-bar paper' + (total ? ' active' : '')}
+        inert={!total}
+        aria-hidden={!total}
+      >
+        <div aria-live="polite">
+          <strong>Đã chọn {selection?.length ?? 0} chủ đề</strong>
+          <span> · </span>
+          {total} từ
+        </div>
+        <div className="row">
+          <button className="text-link" onClick={cancel}>
+            Hủy
+          </button>
+          <button className="btn" onClick={() => setSetup(selection)}>
+            Bắt đầu học <ArrowRight />
+          </button>
+        </div>
+      </div>
+      {!selecting && matches.length > 0 && (
         <>
           <h3 className="my-4">{matches.length} từ phù hợp</h3>
           <WordList words={matches} lib={lib} />
         </>
       )}
-      {!visible.length && !matches.length && (
-        <Empty title="Không tìm thấy chủ đề hoặc từ">
+      {!visible.length && (selecting || !matches.length) && (
+        <Empty title={selecting ? 'Không tìm thấy chủ đề' : 'Không tìm thấy chủ đề hoặc từ'}>
           <button className="text-link" onClick={() => setQuery('')}>
             Xóa tìm kiếm
           </button>

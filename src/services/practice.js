@@ -116,8 +116,8 @@ export function checkWord(w, value, pool) {
     )
   )
 }
-export function makeMatches(words, pool) {
-  const remaining = new Set(shuffle(words))
+export function makeMatches(words, pool, keepOrder = false) {
+  const remaining = new Set(keepOrder ? words : shuffle(words))
   const batches = []
   while (remaining.size) {
     const group = []

@@ -1,10 +1,11 @@
 import { db, uid } from './db'
+import { combinedId, planWords } from '../services/combined'
 import { makeQuestions, makeMatches } from '../services/practice'
 
 export function createSession(topicId, mode, words, catalog, opts = {}) {
   const run = uid()
   const ordered = [...words]
-  if (mode === 'learn') {
+  if (mode === 'learn' && topicId !== 'combined') {
     const score = (w) =>
       Number(!!opts.status?.(w.id).weak) * 1000 + (opts.entries?.[w.id]?.wrong || 0)
     ordered.sort((a, b) => score(b) - score(a))
@@ -12,7 +13,7 @@ export function createSession(topicId, mode, words, catalog, opts = {}) {
   const ids = ordered.map((w) => w.id)
   const pool = words.length < 4 ? catalog.words : words
   const session = {
-    id: topicId + '/' + mode,
+    id: topicId === 'combined' ? combinedId : topicId + '/' + mode,
     mode,
     topicId,
     run,
@@ -27,10 +28,60 @@ export function createSession(topicId, mode, words, catalog, opts = {}) {
     group: opts.group ?? null,
     size: opts.size ?? words.length,
   }
-  if (mode === 'matching') session.matches = makeMatches(ordered, catalog.words)
-  else if (mode !== 'flashcards') session.questions = makeQuestions(ordered, mode, pool)
+  if (mode === 'matching')
+    session.matches = makeMatches(ordered, catalog.words, topicId === 'combined')
+  else if (!['flashcards', 'list'].includes(mode))
+    session.questions = makeQuestions(ordered, mode === 'blank' ? 'writing' : mode, pool)
   return session
 }
+// One replaceable session holds the remaining queue and the current batch.
+// Switching modes parks the previous exercise, including its run ID and answers.
+export function beginCombined(lib, words, { topicIds, size, order, filter, mode }) {
+  const remaining = planWords(words, { size, order }, lib).map((w) => w.id)
+  return nextCombined(lib, {
+    mode,
+    size,
+    plan: { topicIds, order, filter, remaining, createdAt: Date.now() },
+  })
+}
+
+export function nextCombined(catalog, { plan, mode, size }) {
+  const n = size || plan.remaining.length
+  const words = plan.remaining.slice(0, n).map((id) => catalog.byId[id])
+  return {
+    ...createSession('combined', mode, words, catalog, { size }),
+    plan: { ...plan, remaining: plan.remaining.slice(n) },
+    views: {},
+  }
+}
+
+export function repeatCombined(catalog, session, words, mode = session.mode) {
+  return {
+    ...createSession('combined', mode, words, catalog, { size: session.size, root: session.root }),
+    plan: session.plan,
+    views: {},
+  }
+}
+
+export function switchCombined(catalog, session, mode) {
+  const { plan, views, ...current } = session
+  const saved = { ...views, [current.mode]: current }
+  const next =
+    saved[mode] ??
+    createSession(
+      'combined',
+      mode,
+      current.ids.map((id) => catalog.byId[id]),
+      catalog,
+      {
+        size: current.size,
+        root: current.root,
+      },
+    )
+  delete saved[mode]
+  return { ...next, plan, views: saved }
+}
+
 export function writeSession(session) {
   return db.sessions.put({ ...session, updated: Date.now() })
 }

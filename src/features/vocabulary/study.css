@@ -470,3 +470,116 @@ kbd {
     min-height: 295px;
   }
 }
+.combined-heading,
+.combined-tools,
+.combined-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.combined-heading {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.combined-heading .back-link {
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 1rem;
+}
+.combined-heading .back-link::after {
+  content: '·';
+  color: var(--muted);
+}
+.combined-heading > .text-link {
+  order: 1;
+  margin-left: auto;
+}
+.combined-tools {
+  order: 2;
+}
+.combined-tools select {
+  background: transparent;
+  color: var(--brand);
+  border-color: color-mix(in srgb, var(--brand) 21%, transparent);
+  font-weight: 550;
+  font-size: 0.87rem;
+  padding: 8px 12px;
+  border-radius: 24px;
+}
+.word-topic {
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.word-topic::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex: none;
+}
+.round-totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 18px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-align: center;
+}
+.round-totals b {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--brand);
+}
+@media (max-width: 740px) {
+  .combined-heading {
+    gap: 4px;
+  }
+  .combined-heading .back-link {
+    font-size: 0.87rem;
+  }
+  .combined-title .text-link,
+  .combined-heading > .text-link {
+    font-size: 0.8rem;
+    min-height: 36px;
+  }
+  .combined-tools {
+    order: 0;
+    margin-left: auto;
+  }
+  .combined-tools select {
+    padding: 5px 8px;
+    min-height: 35px;
+    font-size: 0.79rem;
+  }
+  .combined-tools .icon-btn {
+    width: 34px;
+    height: 36px;
+  }
+}
+@media (max-width: 510px) {
+  .combined-heading .combined-title {
+    flex: 1 0 100%;
+    justify-content: space-between;
+  }
+  .combined-heading .back-link::after {
+    content: none;
+  }
+  .combined-tools {
+    margin: 0;
+  }
+  .round-totals {
+    grid-template-columns: 1fr 1fr;
+    padding: 14px;
+  }
+  .round-actions .btn {
+    width: 100%;
+  }
+}

@@ -189,9 +189,9 @@ export function WordDetails({ word, onClose }) {
     </Dialog>
   )
 }
-export function WordList({ words, lib, selected, select }) {
+export function WordList({ words, lib, selected, select, offset = 0, onMore }) {
   const [detail, set] = useState(null)
-  const [limit, more] = useState(40)
+  const [limit, more] = useState(offset + 40)
   if (!words.length) return <Empty title="Chưa có từ phù hợp" />
   return (
     <div className="paper word-list">
@@ -235,7 +235,13 @@ export function WordList({ words, lib, selected, select }) {
         )
       })}
       {limit < words.length && (
-        <button className="text-link my-2" onClick={() => more(limit + 40)}>
+        <button
+          className="text-link my-2"
+          onClick={() => {
+            more(limit + 40)
+            onMore?.(limit)
+          }}
+        >
           Xem thêm ({words.length - limit})
         </button>
       )}

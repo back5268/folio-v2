@@ -29,7 +29,7 @@ export function useLibrary() {
     return {
       entries: Object.fromEntries(entries.map((e) => [e.id, e])),
       cards: Object.fromEntries(cards.map((c) => [c.id, c])),
-      sessions: sessions.filter((s) => !s.done),
+      sessions: sessions.filter((s) => !s.done || s.plan?.remaining.length),
     }
   }, [])
   if (!snapshot) return null

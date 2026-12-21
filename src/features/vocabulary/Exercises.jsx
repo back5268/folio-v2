@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AudioButton, Progress } from '../../components/UI'
 import { useShortcuts } from '../../hooks/useShortcuts'
+import { blankPrompt } from '../../services/combined'
 import { checkWord } from '../../services/practice'
 import { SaveButton } from './WordList'
 
@@ -89,11 +90,13 @@ function Question({ session, word, catalog, update, busy }) {
     <>
       <div className="between">
         <h3>
-          {writing
-            ? 'Viết từ tiếng Anh'
-            : english
-              ? 'Chọn nghĩa tiếng Việt đúng'
-              : 'Chọn từ tiếng Anh đúng'}
+          {mode === 'blank'
+            ? 'Điền từ còn thiếu'
+            : writing
+              ? 'Viết từ tiếng Anh'
+              : english
+                ? 'Chọn nghĩa tiếng Việt đúng'
+                : 'Chọn từ tiếng Anh đúng'}
         </h3>
         {!test && (
           <div className="flex">
@@ -102,7 +105,9 @@ function Question({ session, word, catalog, update, busy }) {
           </div>
         )}
       </div>
-      <div className="prompt">{english ? word.en : word.meaning}</div>
+      <div className="prompt">
+        {mode === 'blank' ? blankPrompt(word) : english ? word.en : word.meaning}
+      </div>
       {writing && mode !== 'learn' && <p className="text-center mb-4">{word.part}</p>}
       {mode === 'learn' && !result && (
         <p className="tip mb-4">

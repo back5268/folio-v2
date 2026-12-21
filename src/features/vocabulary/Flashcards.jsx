@@ -16,6 +16,7 @@ import { useShortcuts } from '../../hooks/useShortcuts'
 import { useNow } from '../../hooks/useLibrary'
 import { hasInteracted } from '../../services/feedback'
 import { speak, stopSpeech } from '../../services/speech'
+import { mixRemaining } from '../../services/combined'
 import { shuffle } from '../../services/practice'
 import { grades, preview } from '../../services/scheduler'
 import { AudioButton, Dialog, IconButton, Progress } from '../../components/UI'
@@ -45,7 +46,7 @@ function Ratings({ id, busy, onRate }) {
     </div>
   )
 }
-function FlashFace({ word, back, flipped, reverse, accent, flip, details, note }) {
+function FlashFace({ word, back, flipped, reverse, accent, flip, details, note, topicName }) {
   const showEnglish = reverse === back
   return (
     <div
@@ -73,6 +74,7 @@ function FlashFace({ word, back, flipped, reverse, accent, flip, details, note }
         >
           {showEnglish ? word.en : word.meaning}
         </h1>
+        {topicName && <small className="word-topic">{topicName}</small>}
         {showEnglish && word.ipa?.[accent] && <p className="ipa">{word.ipa[accent]}</p>}
         {back && (
           <>
@@ -108,7 +110,7 @@ function FlashFace({ word, back, flipped, reverse, accent, flip, details, note }
     </div>
   )
 }
-export default function Flashcards({ session, word, busy, update }) {
+export default function Flashcards({ session, word, busy, update, catalog, words }) {
   const { axis, reverse, accent, autoSpeak } = useFolio((s) => s.preferences)
   const configure = useFolio((s) => s.configure)
   const { ids, index, ratings } = session
@@ -138,10 +140,16 @@ export default function Flashcards({ session, word, busy, update }) {
   function flip() {
     if (Date.now() > skip.current) reveal(flipped ? null : word.id + reverse)
   }
-  function mix() {
+  function mix(event) {
+    // Pointer clicks should leave Space available to flip the new card.
+    if (event.detail) event.currentTarget.blur()
+    reveal(null)
+    if (session.plan) {
+      update({ ids: mixRemaining(session, words), mixed: !session.mixed })
+      return
+    }
     const order = session.mixed ? session.original : shuffle(ids)
     if (!session.mixed && order[0] === word.id) order.push(order.shift())
-    reveal(null)
     update({ ids: order, index: 0, mixed: !session.mixed })
   }
   useShortcuts((key) => {
@@ -182,6 +190,9 @@ export default function Flashcards({ session, word, busy, update }) {
                 <FlashFace
                   key={String(back)}
                   {...{ word, back, flipped, reverse, accent, flip }}
+                  topicName={
+                    session.plan && catalog.topics.find((t) => t.id === word.topicId)?.title
+                  }
                   note={entry?.id === word.id ? entry.note : null}
                   details={() => setModal('detail')}
                 />
@@ -194,7 +205,7 @@ export default function Flashcards({ session, word, busy, update }) {
             className="flash-tool"
             onClick={mix}
             aria-label="Trộn thẻ"
-            disabled={ids.length < 2}
+            disabled={ids.length < 2 || (session.plan && last)}
             aria-pressed={!!session.mixed}
           >
             <Shuffle size={18} />

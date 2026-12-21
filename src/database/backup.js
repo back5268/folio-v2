@@ -1,11 +1,12 @@
 import { z } from 'zod'
+import { combinedId, filters, orders } from '../services/combined'
 import { db, personal } from './db'
 const id = z.string().min(1),
   num = z.number(),
   int = z.int().nonnegative(),
   bool = z.boolean(),
   grade = int.min(1).max(4)
-const mode = z.enum(['flashcards', 'learn', 'quiz', 'writing', 'matching', 'test'])
+const mode = z.enum(['flashcards', 'learn', 'quiz', 'writing', 'matching', 'test', 'list', 'blank'])
 const card = z.looseObject({
   id,
   cardId: id,
@@ -31,6 +32,37 @@ const ids = z
   .array(id)
   .min(1)
   .refine((v) => new Set(v).size === v.length)
+const filter = z.enum(Object.keys(filters))
+const order = z.enum(Object.keys(orders))
+const view = z.object({
+  id,
+  topicId: id,
+  mode,
+  run: id,
+  root: id,
+  ids,
+  original: ids,
+  group: int.nullable(),
+  size: int.optional(),
+  index: int,
+  updated: num,
+  done: bool,
+  ratings: z.record(id, grade),
+  lastRated: id.nullable().optional(),
+  mixed: bool.optional(),
+  answers: z.array(answer),
+  feedback: answer.optional(),
+  matches: z.array(z.object({ ids, right: ids })).optional(),
+  questions: z
+    .array(
+      z.object({
+        wordId: id,
+        type: z.enum(['write', 'english', 'meaning']),
+        options: z.array(id),
+      }),
+    )
+    .optional(),
+})
 const schemas = {
   entries: z.object({
     id,
@@ -70,38 +102,22 @@ const schemas = {
       z.object({ type: z.enum(['test', 'practice']), at: num, rows: z.array(response) }),
     ),
   }),
-  sessions: z.object({
-    id,
-    topicId: id,
-    mode,
-    run: id,
-    root: id,
-    ids,
-    original: ids,
-    group: int.nullable(),
-    size: int.optional(),
-    index: int,
-    updated: num,
-    done: bool,
-    ratings: z.record(id, grade),
-    lastRated: id.nullable().optional(),
-    mixed: bool.optional(),
-    answers: z.array(answer),
-    feedback: answer.optional(),
-    matches: z.array(z.object({ ids, right: ids })).optional(),
-    questions: z
-      .array(
-        z.object({
-          wordId: id,
-          type: z.enum(['write', 'english', 'meaning']),
-          options: z.array(id),
-        }),
-      )
+  sessions: view.extend({
+    plan: z
+      .object({
+        topicIds: ids,
+        remaining: z.array(id),
+        createdAt: num,
+        order,
+        filter,
+      })
       .optional(),
+    views: z.record(id, view).optional(),
   }),
   settings: z.object({
     id: z.literal('preferences'),
     value: z.object({
+      combined: z.object({ size: int, order, filter, mode }).optional(),
       theme: z.enum(['pine', 'iris', 'clay', 'mist']),
       view: z.enum(['grid', 'list']),
       size: int,
@@ -141,7 +157,7 @@ export async function inspectBackup(payload) {
     tables[name] = parsed.data
   }
   requireValid(tables.settings.length === 1)
-  const words = new Set(await db.words.toCollection().primaryKeys())
+  const words = new Map((await db.words.toArray()).map((w) => [w.id, w.topicId]))
   const topics = new Set([...(await db.topics.toCollection().primaryKeys()), 'due', 'notebook'])
   const lessons = new Map((await db.lessons.toArray()).map((l) => [l.id, l]))
   const known = (id) => words.has(id)
@@ -168,11 +184,9 @@ export async function inspectBackup(payload) {
         p.wrong.every((id) => [...l.questions, ...l.final].some((q) => q.id === id)),
     )
   }
-  for (const s of tables.sessions) {
+  function checkView(s) {
     requireValid(
-      topics.has(s.topicId) &&
-        s.id === s.topicId + '/' + s.mode &&
-        s.ids.every(known) &&
+      s.ids.every(known) &&
         s.original.length === s.ids.length &&
         s.original.every((id) => s.ids.includes(id)) &&
         s.answers.every((a) => s.ids.includes(a.wordId)) &&
@@ -193,7 +207,7 @@ export async function inspectBackup(payload) {
       )
     else {
       requireValid(s.ids[s.index])
-      if (s.mode !== 'flashcards')
+      if (!['flashcards', 'list'].includes(s.mode))
         requireValid(
           s.questions?.length === s.ids.length &&
             s.questions.every(
@@ -207,6 +221,41 @@ export async function inspectBackup(payload) {
                     new Set(q.options).size === q.options.length),
             ),
         )
+    }
+  }
+  for (const s of tables.sessions) {
+    checkView(s)
+    if (s.topicId !== 'combined') {
+      requireValid(
+        !s.plan &&
+          !s.views &&
+          topics.has(s.topicId) &&
+          s.id === s.topicId + '/' + s.mode &&
+          !['list', 'blank'].includes(s.mode),
+      )
+      continue
+    }
+    requireValid(s.id === combinedId && s.plan && s.views && s.size != null)
+    const selected = new Set(s.plan.topicIds)
+    const all = [...s.ids, ...s.plan.remaining]
+    const batch = new Set(s.ids)
+    requireValid(
+      s.plan.topicIds.every((t) => topics.has(t) && !['due', 'notebook'].includes(t)) &&
+        new Set(all).size === all.length &&
+        all.every((id) => selected.has(words.get(id))),
+    )
+    for (const [key, v] of Object.entries(s.views)) {
+      requireValid(
+        key === v.mode &&
+          key !== s.mode &&
+          v.id === combinedId &&
+          v.topicId === s.topicId &&
+          v.root === s.root &&
+          v.size === s.size &&
+          v.ids.length === batch.size &&
+          v.ids.every((id) => batch.has(id)),
+      )
+      checkView(v)
     }
   }
   return tables
