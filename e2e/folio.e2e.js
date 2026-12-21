@@ -45,6 +45,32 @@ test('library and set sizes, direct route and quiz', async ({ page: p }) => {
   await expect(p.locator('.prompt')).toHaveText('above')
   await expect(p.locator('.eyebrow')).toContainText('1 / 2')
 })
+test('save shortcut works as soon as each flashcard appears', async ({ page: p }) => {
+  await go(p)
+  // Send one key in the first DOM update for each card, before a later effect
+  // or a Playwright round trip can hide a missing or stale shortcut listener.
+  await p.evaluate(() => {
+    const pending = new Set(['a', 'about'])
+    const observer = new MutationObserver(() => {
+      const word = document.querySelector('.flash-face[aria-hidden=false] h1')?.textContent
+      if (!pending.delete(word)) return
+      if (!pending.size) observer.disconnect()
+      document.body.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 's', bubbles: true, cancelable: true }),
+      )
+    })
+    observer.observe(document.querySelector('main'), { childList: true, subtree: true })
+  })
+  await text(p, 'Học ngay').click()
+  await expect(button(p, 'Bỏ lưu · a')).toBeVisible()
+  await p.keyboard.press('ArrowRight')
+  await expect(button(p, 'Bỏ lưu · about')).toBeVisible()
+  await p.reload()
+  await expect(button(p, 'Bỏ lưu · about')).toBeVisible()
+  await p.keyboard.press('ArrowLeft')
+  await expect(button(p, 'Bỏ lưu · a')).toBeVisible()
+})
+
 test('flashcards, shortcuts, reverse, shuffle, undo, reload, note and saved words', async ({
   page: p,
 }) => {

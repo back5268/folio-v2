@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 
 export function useShortcuts(handler) {
-  useEffect(() => {
+  // The visible card and its shortcut handler must change in the same commit.
+  useLayoutEffect(() => {
     function onKey(event) {
       if (
         event.defaultPrevented ||
