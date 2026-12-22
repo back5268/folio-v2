@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import {
   Bookmark,
+  TextCursorInput,
   NotebookPen,
   Layers,
   SpellCheck,
@@ -13,6 +14,8 @@ import {
 import { IconButton, AudioButton, Dialog, Empty } from '../../components/UI'
 import { db, editEntry } from '../../database/db'
 import { useFolio, onFailure, notify } from '../../stores/useFolio'
+import { kinds } from '../../services/library'
+import { blankPrompt } from '../../services/combined'
 import { stats } from '../../services/practice'
 import { modes, useStart } from './launch'
 
@@ -23,23 +26,33 @@ const icons = {
   writing: SpellCheck,
   matching: Grid2x2,
   test: ClipboardCheck,
+  blank: TextCursorInput,
 }
 export function PracticeBar({ words, lib, topic = 'notebook', group = null, size }) {
   const start = useStart()
+  const blanks = words.filter(blankPrompt)
   return (
     <div className="row modes">
       {Object.entries(modes).map(([id, title]) => {
         const Icon = icons[id]
+        const blank = id === 'blank'
+        if (blank && !blanks.length) return null
         return (
           <button
             className={'btn ' + (id === 'flashcards' ? '' : 'secondary')}
             key={id}
             onClick={() =>
-              start(topic, words, id, { group, size, status: lib.status, entries: lib.entries })
+              start(topic, blank ? blanks : words, id, {
+                group: blank ? null : group,
+                size,
+                status: lib.status,
+                entries: lib.entries,
+              })
             }
           >
             <Icon />
             {title}
+            {blank && ' (' + blanks.length + ')'}
           </button>
         )
       })}
@@ -105,6 +118,14 @@ export function NoteEditor({ id, initial = '', onClose }) {
     </form>
   )
 }
+function ItemInfo({ word }) {
+  return (
+    <small className="item-info">
+      {word.level} · {kinds[word.contentType]}
+      {word.contentType === 'word' ? ' · ' + word.part : ''} · {word.topic.replace(/^\d+\.\s*/, '')}
+    </small>
+  )
+}
 export function WordDetails({ word, onClose }) {
   const id = word.id
   const data = useLiveQuery(
@@ -126,7 +147,7 @@ export function WordDetails({ word, onClose }) {
     <Dialog title={word.en} onClose={onClose}>
       <div className="between">
         <span>
-          {word.part} {word.ipa?.[accent] || ''}
+          <ItemInfo word={word} /> {word.ipa?.[accent] || ''}
         </span>
         <div className="flex">
           <AudioButton text={word.en} />
@@ -136,6 +157,7 @@ export function WordDetails({ word, onClose }) {
       <h3 className="my-2">{word.meaning}</h3>
       {word.example && <p>{word.example}</p>}
       {word.translation && <p>{word.translation}</p>}
+      {word.notes && <small className="block my-2">{word.notes}</small>}
       <small>
         {status.label}
         {card && ' · Ôn lúc ' + new Date(card.due).toLocaleString('vi-VN')}
@@ -216,7 +238,7 @@ export function WordList({ words, lib, selected, select, offset = 0, onMore }) {
             <button className="word-info" onClick={() => set(w)}>
               <span>
                 <strong lang="en">{w.en}</strong>
-                <small>{w.part}</small>
+                <ItemInfo word={w} />
               </span>
               <span>
                 {w.meaning}

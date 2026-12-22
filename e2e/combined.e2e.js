@@ -14,6 +14,7 @@ test.beforeEach(async ({ page: p }) => {
   })
   await p.goto('./#/vocabulary')
   await expect(p.locator('.topic').first()).toBeVisible()
+  await btn(p, 'Từ vựng (900)').click()
 })
 test.afterEach(({ page }) => expect(errors.get(page)).toEqual([]))
 

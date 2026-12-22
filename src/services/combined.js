@@ -1,6 +1,10 @@
+import { scopeOf, scopeSuffix, selectedTopics } from './library'
 import { groups, shuffle } from './practice'
 
 export const combinedId = 'combined/study'
+export function combinedKey(topics, ids) {
+  return combinedId + scopeSuffix(scopeOf(selectedTopics(topics, ids)))
+}
 export const filters = {
   all: 'Tất cả từ',
   new: 'Chưa học',
@@ -95,12 +99,20 @@ export function planWords(words, { size, order }, lib) {
   if (order === 'balanced') {
     // Keep the rotation across round boundaries, even for rounds smaller than
     // the number of topics. Empty topics drop out without consuming a slot.
-    const queue = buckets(words)
+    const byType = new Map()
+    for (const bucket of buckets(words)) {
+      const type = bucket[0].contentType
+      if (!byType.has(type)) byType.set(type, [])
+      byType.get(type).push(bucket)
+    }
+    const types = shuffle([...byType.values()])
     ordered = []
-    while (queue.length) {
+    while (types.length) {
+      const queue = types.shift()
       const bucket = queue.shift()
       ordered.push(bucket.pop())
       if (bucket.length) queue.push(bucket)
+      if (queue.length) types.push(queue)
     }
   } else ordered = shuffle(words)
   const result = []
@@ -117,7 +129,7 @@ export function blankPrompt(word) {
     new RegExp('(?<![\\p{L}\\p{N}])' + token + '(?![\\p{L}\\p{N}])', 'giu'),
     '_____',
   )
-  return prompt === word.example ? '' : prompt
+  return prompt === word.example || !/[a-z]/i.test(prompt) ? '' : prompt
 }
 
 export function roundStats(session, words) {

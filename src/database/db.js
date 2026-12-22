@@ -18,23 +18,73 @@ db.version(1).stores({
   ...userSchema,
 })
 export const uid = () => crypto.randomUUID()
-export async function seed(data, version) {
-  const { words, topics, lessons } = data
-  return db.transaction('rw', db.meta, db.words, db.topics, db.lessons, async () => {
-    const stored = await db.meta.get('dataset')
-    const sizes = async () =>
-      (await db.words.count()) === words.length &&
-      (await db.topics.count()) === topics.length &&
-      (await db.lessons.count()) === lessons.length
-    if (stored?.version === version && (await sizes())) return false
-    // Content is an immutable snapshot. A failed refresh rolls back the entire snapshot.
-    for (const name of ['words', 'topics', 'lessons']) {
-      await db[name].clear()
-      await db[name].bulkAdd(data[name])
+const contentTables = ['words', 'topics', 'lessons']
+
+// Hash only a source's own records, outside the IndexedDB transaction.
+async function releases(data) {
+  const sets = new Map()
+  for (const name of contentTables) {
+    for (const row of data[name]) {
+      const source = name === 'lessons' ? 'grammar-' + row.level.toLowerCase() : row.sourceDataset
+      if (!sets.has(source)) sets.set(source, {})
+      const tables = sets.get(source)
+      ;(tables[name] ??= []).push(row)
     }
-    if (!(await sizes())) throw Error('Không khớp số lượng dữ liệu.')
-    await db.meta.put({ id: 'dataset', version, updated: Date.now() })
-    return true
+  }
+  return Promise.all(
+    [...sets].map(async ([source, tables]) => {
+      const bytes = new TextEncoder().encode(JSON.stringify(tables))
+      const digest = await crypto.subtle.digest('SHA-256', bytes)
+      const version = Array.from(new Uint8Array(digest), (b) =>
+        b.toString(16).padStart(2, '0'),
+      ).join('')
+      return { id: 'dataset:' + source, version, tables }
+    }),
+  )
+}
+
+export async function seed(data) {
+  const datasets = await releases(data)
+  // V2's key paths and indexes are unchanged. An old snapshot may have only
+  // the legacy "dataset" metadata row. Personal tables never enter this transaction.
+  return db.transaction('rw', db.meta, db.words, db.topics, db.lessons, async () => {
+    const changes = []
+    const keys = {}
+    for (const name of contentTables) {
+      keys[name] = new Set(await db[name].toCollection().primaryKeys())
+    }
+    for (const { id, version, tables } of datasets) {
+      const stored = await db.meta.get(id)
+      const counts = {}
+      let changed = stored?.version !== version
+      for (const [name, rows] of Object.entries(tables)) {
+        counts[name] = rows.length
+        const missing = rows.some((row) => !keys[name].has(row.id))
+        if (!missing && stored?.version === version && stored.counts?.[name] === rows.length)
+          continue
+        const table = db[name]
+        const previous = keys[name].size ? await table.bulkGet(rows.map((row) => row.id)) : []
+        const updates = []
+        rows.forEach((row, i) => {
+          const old = previous[i]
+          if (
+            old &&
+            Object.keys(row).every((key) => JSON.stringify(old[key]) === JSON.stringify(row[key]))
+          )
+            return
+          updates.push({ ...old, ...row })
+        })
+        if (updates.length) await table.bulkPut(updates)
+        changed = true
+      }
+      if (changed) changes.push({ id, version, counts, updated: Date.now() })
+    }
+    for (const name of contentTables) {
+      if ((await db[name].count()) !== data[name].length)
+        throw Error('Không khớp số bản ghi trong ' + name + '.')
+    }
+    if (changes.length) await db.meta.bulkPut(changes)
+    return changes.length > 0
   })
 }
 export async function editEntry(id, patch) {

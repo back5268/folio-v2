@@ -1,5 +1,6 @@
 import { db, uid } from './db'
-import { combinedId, planWords } from '../services/combined'
+import { combinedId, combinedKey, planWords } from '../services/combined'
+import { scopeOf, scopeSuffix } from '../services/library'
 import { makeQuestions, makeMatches } from '../services/practice'
 
 export function createSession(topicId, mode, words, catalog, opts = {}) {
@@ -11,7 +12,7 @@ export function createSession(topicId, mode, words, catalog, opts = {}) {
     ordered.sort((a, b) => score(b) - score(a))
   }
   const ids = ordered.map((w) => w.id)
-  const pool = words.length < 4 ? catalog.words : words
+  if (topicId === 'notebook' || topicId === 'due') topicId += scopeSuffix(scopeOf(words))
   const session = {
     id: topicId === 'combined' ? combinedId : topicId + '/' + mode,
     mode,
@@ -31,7 +32,12 @@ export function createSession(topicId, mode, words, catalog, opts = {}) {
   if (mode === 'matching')
     session.matches = makeMatches(ordered, catalog.words, topicId === 'combined')
   else if (!['flashcards', 'list'].includes(mode))
-    session.questions = makeQuestions(ordered, mode === 'blank' ? 'writing' : mode, pool)
+    session.questions = makeQuestions(
+      ordered,
+      mode === 'blank' ? 'writing' : mode,
+      words,
+      catalog.words,
+    )
   return session
 }
 // One replaceable session holds the remaining queue and the current batch.
@@ -45,11 +51,12 @@ export function beginCombined(lib, words, { topicIds, size, order, filter, mode 
   })
 }
 
-export function nextCombined(catalog, { plan, mode, size }) {
+export function nextCombined(catalog, { id, plan, mode, size }) {
   const n = size || plan.remaining.length
   const words = plan.remaining.slice(0, n).map((id) => catalog.byId[id])
   return {
     ...createSession('combined', mode, words, catalog, { size }),
+    id: id ?? combinedKey(catalog.topics, plan.topicIds),
     plan: { ...plan, remaining: plan.remaining.slice(n) },
     views: {},
   }
@@ -58,6 +65,7 @@ export function nextCombined(catalog, { plan, mode, size }) {
 export function repeatCombined(catalog, session, words, mode = session.mode) {
   return {
     ...createSession('combined', mode, words, catalog, { size: session.size, root: session.root }),
+    id: session.id,
     plan: session.plan,
     views: {},
   }
@@ -79,7 +87,7 @@ export function switchCombined(catalog, session, mode) {
       },
     )
   delete saved[mode]
-  return { ...next, plan, views: saved }
+  return { ...next, id: session.id, plan, views: saved }
 }
 
 export function writeSession(session) {

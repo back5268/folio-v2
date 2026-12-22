@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BookOpen, Bookmark } from 'lucide-react'
 import { useLibrary } from '../../hooks/useLibrary'
+import { inScope, matchesQuery, scopeOf, sessionFits, unit } from '../../services/library'
+import { ScopeFilters } from '../vocabulary/ScopeFilters'
 import { fold } from '../../services/practice'
 import { Search, Loading, Empty } from '../../components/UI'
 import { WordList, PracticeBar } from '../vocabulary/WordList'
@@ -13,30 +15,34 @@ export default function Notebook() {
   const [tab, setTab] = useState(0)
   const [query, setQuery] = useState('')
   const [selected, select] = useState([])
+  const [scope, filter] = useState({ level: 'all', contentType: 'all' })
+  const q = fold(query)
   if (!lib) return <Loading />
   const words = lib.words.filter((w) => {
+    if (!inScope(w, scope)) return false
     const e = lib.entries[w.id] || {}
     const { forgotten, incorrect } = lib.status(w.id)
     const flags = [e.saved, incorrect, forgotten, e.note]
-    return (
-      (tab ? flags[tab - 1] : flags.some(Boolean)) &&
-      fold([w.en, w.meaning, e.note].join(' ')).includes(fold(query))
-    )
+    return (tab ? flags[tab - 1] : flags.some(Boolean)) && matchesQuery(w, q, e.note)
   })
   const lessons = lib.lessons.filter(
     (l) =>
+      scope.contentType === 'all' &&
+      (scope.level === 'all' || scope.level === l.level) &&
       [0, 4].includes(tab) &&
       lib.entries[l.id]?.note &&
       fold(l.title + ' ' + lib.entries[l.id].note).includes(fold(query)),
   )
   const list = selected.length ? words.filter((w) => selected.includes(w.id)) : words
-  const session = lib.sessions.find((s) => s.topicId === 'notebook')
+  const session = lib.sessions.find(
+    (s) => s.topicId.startsWith('notebook') && sessionFits(s, lib, scope),
+  )
   return (
     <>
       <div className="page-heading">
         <div>
           <h1>Sổ tay</h1>
-          <p>Từ đã lưu, từ cần ôn và ghi chú cá nhân.</p>
+          <p>Từ vựng, cụm từ cần ôn và ghi chú cá nhân.</p>
         </div>
         <Search
           value={query}
@@ -61,6 +67,13 @@ export default function Notebook() {
           </button>
         ))}
       </div>
+      <ScopeFilters
+        value={scope}
+        onChange={(next) => {
+          select([])
+          filter(next)
+        }}
+      />
       {session && (
         <div className="paper notice mb-4">
           <Resume session={session} lib={lib} />
@@ -71,7 +84,8 @@ export default function Notebook() {
           <div className="paper panel mb-5">
             <div className="between mb-4">
               <h2>
-                {selected.length ? 'Đã chọn' : 'Luyện'} {list.length} từ
+                {selected.length ? 'Đã chọn' : 'Luyện'} {list.length}{' '}
+                {unit(scopeOf(list).contentType)}
               </h2>
               {selected.length > 0 && (
                 <button className="text-link" onClick={() => select([])}>
@@ -99,7 +113,13 @@ export default function Notebook() {
         </div>
       )}
       {!words.length && !lessons.length && (
-        <Empty title={tab || query ? 'Chưa có mục phù hợp' : 'Sổ tay của bạn đang trống'}>
+        <Empty
+          title={
+            tab || query || scope.level !== 'all' || scope.contentType !== 'all'
+              ? 'Chưa có mục phù hợp'
+              : 'Sổ tay của bạn đang trống'
+          }
+        >
           <Bookmark size={35} />
           <p>
             {query

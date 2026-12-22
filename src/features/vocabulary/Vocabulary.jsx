@@ -15,6 +15,17 @@ import { Loading, Empty, Search, IconButton, BackLink, Progress } from '../../co
 import { useLibrary } from '../../hooks/useLibrary'
 import { useFolio } from '../../stores/useFolio'
 import { fold, groups, shuffle } from '../../services/practice'
+import {
+  inScope,
+  kinds,
+  matchesQuery,
+  scopeOf,
+  selectedTopics,
+  sessionFits,
+  sessionScope,
+  totals,
+  unit,
+} from '../../services/library'
 import { CombinedSetup, CombinedNotice } from './CombinedSetup'
 import './combined.css'
 import { Artwork } from './Artwork'
@@ -30,7 +41,7 @@ export function Resume({ session, lib }) {
         Tiếp tục học <ArrowRight size={17} />
       </b>
       <span>
-        {topic?.title ?? (session.topicId === 'notebook' ? 'Sổ tay' : 'Ôn từ đến hạn')} ·{' '}
+        {topic?.title ?? (session.topicId.startsWith('notebook') ? 'Sổ tay' : 'Ôn từ đến hạn')} ·{' '}
         {modes[session.mode]}
       </span>
     </Link>
@@ -42,7 +53,7 @@ export function Due({ words, lib, topic = 'due' }) {
   return due.length ? (
     <button className="btn secondary" onClick={() => start(topic, due)}>
       <RotateCcw />
-      Ôn {due.length} từ đến hạn
+      Ôn {due.length} {unit(scopeOf(due).contentType)} đến hạn
     </button>
   ) : null
 }
@@ -84,12 +95,14 @@ function Cover({ topic, words, lib, onToggle, selected }) {
         </label>
       )}
       <div className="cover-image">
-        <Artwork number={topic.number} />
+        <Artwork topic={topic} />
       </div>
       <div className="topic-body">
         <h3>{onToggle ? topic.title : <Link to={href}>{topic.title}</Link>}</h3>
         <div className="topic-info">
-          <span>{words.length} từ</span>
+          <span>
+            {words.length} {unit(topic.contentType)}
+          </span>
           <span>{done === words.length ? 'Đã học hết' : done ? 'Đã học ' + done : 'Chưa học'}</span>
         </div>
         <Progress value={done} total={words.length} label={'Tiến độ ' + topic.title} />
@@ -118,8 +131,10 @@ function Cover({ topic, words, lib, onToggle, selected }) {
             )}
             <Link
               className="icon-btn"
-              title="Danh sách từ và chế độ học"
-              aria-label={'Danh sách từ và chế độ học · ' + topic.title}
+              title={'Danh sách ' + unit(topic.contentType) + ' và chế độ học'}
+              aria-label={
+                'Danh sách ' + unit(topic.contentType) + ' và chế độ học · ' + topic.title
+              }
               to={href}
             >
               <List />
@@ -132,25 +147,33 @@ function Cover({ topic, words, lib, onToggle, selected }) {
 }
 function Library({ lib }) {
   const [query, setQuery] = useState('')
-  const [level, setLevel] = useState('A1')
-  const view = useFolio((s) => s.preferences.view)
+  const {
+    libraryLevel: level = 'A1',
+    libraryType: contentType = 'all',
+    view,
+  } = useFolio((s) => s.preferences)
   const configure = useFolio((s) => s.configure)
-  const levels = [...new Set(lib.topics.map((t) => t.level))]
-  const words = lib.words.filter((w) => w.level === level)
-  const done = words.filter((w) => lib.status(w.id).studied).length
-  const topics = lib.topics.filter((t) => t.level === level)
-  const q = fold(query)
-  const visible = topics.filter((t) => fold(t.title).includes(q) || t.number === q)
-  const matches = q ? words.filter((w) => fold(w.en + ' ' + w.meaning).includes(q)) : []
   const [selection, select] = useState(null)
   const [setup, setSetup] = useState(null)
-  const last = lib.sessions.find((s) => !s.plan)
-  const combined = lib.sessions.find((s) => s.plan)
+  const scope = { level, contentType }
+  const levelWords = lib.words.filter((w) => w.level === level)
+  const words = levelWords.filter((w) => inScope(w, scope))
+  const topics = lib.topics.filter((t) => inScope(t, scope))
+  const done = words.filter((w) => lib.status(w.id).studied).length
+  const q = fold(query)
+  const visible = topics.filter((t) => fold(t.title).includes(q) || t.number === q)
+  const matches = q ? words.filter((w) => matchesQuery(w, q)) : []
+  const sessions = lib.sessions.filter((s) => sessionFits(s, lib, scope))
+  const last = sessions.find((s) => !s.plan)
+  const combined = sessions.filter((s) => s.plan)
   const selecting = selection !== null
-  const total = selecting
-    ? lib.topics.reduce((n, t) => n + (selection.includes(t.id) ? t.count : 0), 0)
-    : 0
-  const allIds = lib.topics.map((t) => t.id)
+  const picked = selectedTopics(topics, selection ?? [])
+  const total = picked.length
+  const allIds = topics.map((t) => t.id)
+  function changeFilter(change) {
+    select(null)
+    configure(change)
+  }
   const cancel = () => select(null)
   useEffect(() => {
     if (!selecting || setup) return
@@ -165,34 +188,53 @@ function Library({ lib }) {
       <section className="surface deck">
         <div className="scenery" />
         <div className="deck-content">
-          <h1>Từ vựng</h1>
+          <div className="deck-heading">
+            <h1>Từ vựng</h1>
+            <div className="tabs library-level" role="group" aria-label="Trình độ">
+              {['A1', 'A2'].map((l) => (
+                <button
+                  key={l}
+                  aria-pressed={l === level}
+                  onClick={() => changeFilter({ libraryLevel: l })}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="deck-name">
             <BookOpen size={18} />
-            {levels.length === 1 ? (
-              topics[0].deck
-            ) : (
-              <select aria-label="Bộ từ" value={level} onChange={(e) => setLevel(e.target.value)}>
-                {levels.map((l) => (
-                  <option key={l} value={l}>
-                    {lib.topics.find((t) => t.level === l).deck}
-                  </option>
-                ))}
-              </select>
-            )}
-            <i className="dot" />
-            {words.length} từ
+            {totals(topics)}
           </div>
           <div className="deck-progress">
             <Progress value={done} total={words.length} label="Tiến độ bộ từ" />
             <span>
-              Đã học {done}/{words.length} từ
+              Đã học {done}/{words.length} {unit(contentType)}
             </span>
           </div>
         </div>
       </section>
-      {combined && !selecting && (
-        <CombinedNotice session={combined} onNew={() => setSetup(combined.plan.topicIds)} />
-      )}
+      <div className="type-switch" role="group" aria-label="Loại nội dung">
+        {Object.entries(kinds).map(([key, name]) => (
+          <button
+            key={key}
+            aria-pressed={key === contentType}
+            onClick={() => changeFilter({ libraryType: key })}
+          >
+            {name}{' '}
+            <span>({levelWords.filter((w) => key === 'all' || w.contentType === key).length})</span>
+          </button>
+        ))}
+      </div>
+      {!selecting &&
+        combined.map((s) => (
+          <CombinedNotice
+            key={s.id}
+            session={s}
+            scope={sessionScope(s, lib)}
+            onNew={() => setSetup(s.plan.topicIds)}
+          />
+        ))}
       {!selecting && (last || words.some((w) => lib.status(w.id).due)) && (
         <div className="paper notice between">
           <Resume session={last} lib={lib} />
@@ -260,27 +302,41 @@ function Library({ lib }) {
           ))}
         </div>
       </div>
-      {visible.length > 0 && (
-        <section className={'covers ' + view} aria-label="Chủ đề">
-          {visible.map((t) => (
-            <Cover
-              key={t.id}
-              topic={t}
-              words={words.filter((w) => w.topicId === t.id)}
-              lib={lib}
-              selected={!!selection?.includes(t.id)}
-              onToggle={
-                selecting
-                  ? () =>
-                      select((prev) =>
-                        prev.includes(t.id) ? prev.filter((id) => id !== t.id) : [...prev, t.id],
-                      )
-                  : null
-              }
-            />
-          ))}
-        </section>
-      )}
+      {['word', 'phrase'].map((kind) => {
+        const group = visible.filter((t) => t.contentType === kind)
+        return (
+          group.length > 0 && (
+            <section className="topic-group" key={kind} aria-label={kinds[kind]}>
+              {contentType === 'all' && (
+                <h2>
+                  {kinds[kind]} <span>{group.length} chủ đề</span>
+                </h2>
+              )}
+              <div className={'covers ' + view}>
+                {group.map((t) => (
+                  <Cover
+                    key={t.id}
+                    topic={t}
+                    words={words.filter((w) => w.topicId === t.id)}
+                    lib={lib}
+                    selected={!!selection?.includes(t.id)}
+                    onToggle={
+                      selecting
+                        ? () =>
+                            select((prev) =>
+                              prev.includes(t.id)
+                                ? prev.filter((id) => id !== t.id)
+                                : [...prev, t.id],
+                            )
+                        : null
+                    }
+                  />
+                ))}
+              </div>
+            </section>
+          )
+        )
+      })}
       {setup && <CombinedSetup topicIds={setup} onClose={() => setSetup(null)} />}
       <div
         className={'selection-bar paper' + (total ? ' active' : '')}
@@ -290,7 +346,7 @@ function Library({ lib }) {
         <div aria-live="polite">
           <strong>Đã chọn {selection?.length ?? 0} chủ đề</strong>
           <span> · </span>
-          {total} từ
+          {totals(picked)}
         </div>
         <div className="row">
           <button className="text-link" onClick={cancel}>
@@ -303,7 +359,9 @@ function Library({ lib }) {
       </div>
       {!selecting && matches.length > 0 && (
         <>
-          <h3 className="my-4">{matches.length} từ phù hợp</h3>
+          <h3 className="my-4">
+            {matches.length} {unit(scopeOf(matches).contentType)} phù hợp
+          </h3>
           <WordList words={matches} lib={lib} />
         </>
       )}
@@ -341,18 +399,20 @@ function Topic({ lib, topic }) {
   const session = lib.sessions.find((s) => s.topicId === topic.id)
   const picked = words.filter((w) => selected.includes(w.id))
   const group = picked.length ? picked : sets[index] || []
-  const list = words.filter((w) => fold(w.en + ' ' + w.meaning).includes(fold(query)))
+  const q = fold(query)
+  const list = words.filter((w) => matchesQuery(w, q))
+  const noun = unit(topic.contentType)
   const done = words.filter((w) => lib.status(w.id).studied).length
   return (
     <>
       <BackLink to="/vocabulary">Từ vựng</BackLink>
       <div className="topic-title">
-        <Artwork number={topic.number} />
+        <Artwork topic={topic} />
         <div>
           <span className="eyebrow">{topic.deck}</span>
           <h1>{topic.title}</h1>
           <p>
-            Đã học {done}/{words.length} từ
+            Đã học {done}/{words.length} {unit(topic.contentType)}
           </p>
         </div>
       </div>
@@ -381,12 +441,12 @@ function Topic({ lib, topic }) {
           >
             <option value="all">Theo thứ tự</option>
             <option value="random">Ngẫu nhiên</option>
-            <option value="new">Từ chưa học</option>
-            <option value="weak">Từ chưa nhớ</option>
-            <option value="due">Từ đến hạn</option>
+            <option value="new">Chưa học</option>
+            <option value="weak">Chưa nhớ</option>
+            <option value="due">Đến hạn ôn</option>
           </select>
           <select
-            aria-label="Số từ mỗi nhóm"
+            aria-label={'Số ' + noun + ' mỗi nhóm'}
             value={custom ? 'custom' : size}
             onChange={(e) => {
               const c = e.target.value === 'custom'
@@ -398,7 +458,7 @@ function Topic({ lib, topic }) {
           >
             {[5, 10, 15, 20, 0].map((n) => (
               <option key={n} value={n}>
-                {n ? n + ' từ' : 'Tất cả'}
+                {n ? n + ' ' + noun : 'Tất cả'}
               </option>
             ))}
             <option value="custom">Tùy chỉnh</option>
@@ -432,7 +492,7 @@ function Topic({ lib, topic }) {
             >
               {sets.map((g, i) => (
                 <option key={i} value={i}>
-                  Nhóm {i + 1}/{sets.length} · {g.length} từ
+                  Nhóm {i + 1}/{sets.length} · {g.length} {noun}
                 </option>
               ))}
             </select>
@@ -445,7 +505,7 @@ function Topic({ lib, topic }) {
           <>
             <p className="mb-4">
               {picked.length
-                ? 'Đã chọn ' + picked.length + ' từ'
+                ? 'Đã chọn ' + picked.length + ' ' + noun
                 : group
                     .slice(0, 6)
                     .map((w) => w.en)
@@ -460,17 +520,21 @@ function Topic({ lib, topic }) {
             />
           </>
         ) : (
-          <p>{size === '' ? 'Nhập số từ mỗi nhóm.' : 'Chưa có từ phù hợp với bộ lọc.'}</p>
+          <p>
+            {size === ''
+              ? 'Nhập số ' + noun + ' mỗi nhóm.'
+              : 'Chưa có ' + noun + ' phù hợp với bộ lọc.'}
+          </p>
         )}
       </section>
       <div className="toolbar">
-        <h2>Danh sách từ</h2>
+        <h2>Danh sách {noun}</h2>
         {picked.length > 0 && (
           <button className="text-link" onClick={() => select([])}>
             Bỏ chọn ({picked.length})
           </button>
         )}
-        <Search value={query} setValue={setQuery} placeholder="Tìm từ hoặc nghĩa…" />
+        <Search value={query} setValue={setQuery} placeholder={'Tìm ' + noun + ' hoặc nghĩa…'} />
       </div>
       <WordList {...{ lib, selected, select }} words={list} />
     </>
@@ -483,7 +547,7 @@ export default function Vocabulary() {
   if (!topicId) return <Library lib={lib} />
   const topic = lib.topics.find((t) => t.id === topicId)
   return topic ? (
-    <Topic topic={topic} lib={lib} />
+    <Topic key={topic.id} topic={topic} lib={lib} />
   ) : (
     <Empty title="Không tìm thấy chủ đề">
       <Link to="/vocabulary">Về Từ vựng</Link>

@@ -21,7 +21,7 @@ for (const [width, height] of sizes) {
     p.on('pageerror', (e) => errors.push(e.message))
     await p.setViewportSize({ width, height })
     await p.goto('./')
-    await expect(p.locator('.topic')).toHaveCount(16)
+    await expect(p.locator('.topic')).toHaveCount(28)
     await expect(p.getByRole('navigation').getByRole('link')).toHaveCount(3)
     const mobile = width < 741
     const nav = await p.locator('nav').boundingBox()
@@ -96,7 +96,7 @@ test('due review, time, repeated click, swipe and feedback', async ({ page: p })
     })
   await expect(face.locator('h1')).toHaveText('above')
   await p.locator('nav').getByText('Từ vựng').click()
-  await expect(p.locator('.deck-progress')).toContainText('1/900')
+  await expect(p.locator('.deck-progress')).toContainText('1/1150')
   await p.clock.fastForward(71000)
   await p.getByText('Ôn 1 từ đến hạn').click()
   await expect(face.locator('h1')).toHaveText('about')
@@ -106,3 +106,74 @@ test('due review, time, repeated click, swipe and feedback', async ({ page: p })
   await p.getByText('Hoàn tác đánh giá').click()
   await expect(face.locator('h1')).toHaveText('about')
 })
+
+for (const [width, height] of sizes) {
+  test(
+    'long phrases, multiple topics, matching and notebook at ' + width + '×' + height,
+    async ({ page: p }) => {
+      await p.setViewportSize({ width, height })
+      await p.goto('./#/vocabulary')
+      const click = (name) => p.getByRole('button', { name, exact: true }).click()
+      const fit = async (selector) => {
+        await layout(p)
+        const nodes = p.locator(selector)
+        await expect(nodes.first()).toBeVisible()
+        expect(
+          await nodes.evaluateAll((nodes) =>
+            nodes
+              .filter(
+                (el) =>
+                  el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1,
+              )
+              .map((el) => el.textContent),
+          ),
+        ).toEqual([])
+      }
+      await click('A2')
+      await click('Cụm từ (286)')
+      await fit('.topic h3, .library-level button, .type-switch button')
+      await click('Chọn nhiều chủ đề')
+      for (const index of [6, 7]) await p.locator('.topic').nth(index).click()
+      await expect(p.locator('.selection-bar')).toContainText('2 chủ đề')
+      const bounds = await p.locator('.selection-bar').boundingBox()
+      const limit = width < 741 ? (await p.locator('nav').boundingBox()).y : height
+      expect(bounds.y + bounds.height).toBeLessThanOrEqual(limit)
+      await click('Bắt đầu học')
+      await expect(p.locator('dialog')).toContainText('2 chủ đề · 56 cụm từ')
+      await fit('.scope-toggle,.size-choices button,.setup-end .btn')
+      await p.keyboard.press('Escape')
+      await click('Thoát chế độ chọn')
+      await p.locator('.topic h3').nth(6).click()
+      const long = 'have difficulty doing something'
+      await p.getByLabel('Chọn ' + long, { exact: true }).check()
+      await click('Flashcard')
+      const front = p.locator('.flash-face[aria-hidden=false]')
+      await expect(front.locator('h1')).toHaveText(long)
+      await expect(front.locator('.kind')).toContainText('Cụm từ')
+      await fit('.flash-face[aria-hidden=false] h1')
+      await p.keyboard.press('s')
+      await expect(front.locator('.save')).toHaveAttribute('aria-pressed', 'true')
+      await p.keyboard.press('Space')
+      await expect(front.locator('.example-line')).toContainText(
+        'I have difficulty remembering words.',
+      )
+      await fit('.flash-face[aria-hidden=false] h1, .example-line, .grades button')
+      const grades = await p.locator('.grades').boundingBox()
+      expect(grades.y + grades.height).toBeLessThanOrEqual(limit)
+      await p.locator('nav a[href="#/notebook"]').click()
+      await p.getByRole('combobox', { name: 'Trình độ' }).selectOption('A2')
+      await p.getByRole('combobox', { name: 'Loại nội dung' }).selectOption('phrase')
+      await fit('.word-row,.item-info,.tabs button')
+      await click('Ghép thẻ')
+      await fit('.pairs button')
+      await p.locator('.pairs button').first().click()
+      await p.locator('.pairs button').filter({ hasText: 'gặp khó khăn khi làm việc gì' }).click()
+      await expect(p.locator('.results h1')).toHaveText('Đúng 1/1 câu')
+      await p.locator('nav a[href="#/notebook"]').click()
+      await click('Trắc nghiệm')
+      await fit('.options button,.prompt')
+      await p.locator('.options button').filter({ hasText: 'gặp khó khăn khi làm việc gì' }).click()
+      await expect(p.locator('.feedback')).toContainText('Chính xác')
+    },
+  )
+}

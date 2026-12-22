@@ -4,7 +4,8 @@ import { BackLink, IconButton, Loading } from '../../components/UI'
 import { useFolio } from '../../stores/useFolio'
 import { useLibrary } from '../../hooks/useLibrary'
 import { nextCombined, repeatCombined, switchCombined } from '../../database/study'
-import { roundStats } from '../../services/combined'
+import { scopeOf, unit, sessionScope } from '../../services/library'
+import { blankPrompt, roundStats } from '../../services/combined'
 import { WordList } from './WordList'
 import { ModeSelect } from './CombinedSetup'
 import { combinedModes } from './launch'
@@ -17,7 +18,8 @@ export function CombinedHeading({ session, words, catalog, change, configure, bu
     remember({ combined: { mode, order, filter, size: session.size } })
   }
   // A cloze round needs a usable example on every card, including later batches.
-  const scope = words.concat(remaining.map((id) => catalog.byId[id]))
+  const allowBlank =
+    words.every(blankPrompt) && remaining.every((id) => blankPrompt(catalog.byId[id]))
   return (
     <div className="study-heading combined-heading">
       <div className="combined-title">
@@ -27,7 +29,12 @@ export function CombinedHeading({ session, words, catalog, change, configure, bu
         </button>
       </div>
       <div className="combined-tools">
-        <ModeSelect words={scope} mode={session.mode} disabled={busy} onChange={switchMode} />
+        <ModeSelect
+          allowBlank={allowBlank}
+          mode={session.mode}
+          disabled={busy}
+          onChange={switchMode}
+        />
         <IconButton label="Thiết lập buổi học" onClick={() => configure('setup')} disabled={busy}>
           <Settings2 />
         </IconButton>
@@ -43,7 +50,9 @@ export function CombinedList({ words, update, busy, session }) {
   return (
     <>
       <div className="between mb-4">
-        <h2>Danh sách từ vựng · {words.length} từ</h2>
+        <h2>
+          Danh sách từ vựng · {words.length} {unit(scopeOf(words).contentType)}
+        </h2>
         <button className="btn" disabled={busy} onClick={() => update({ done: true })}>
           Kết thúc lượt
         </button>
@@ -60,6 +69,7 @@ export function CombinedList({ words, update, busy, session }) {
 
 export function CombinedResults({ session, words, catalog, change, configure, busy }) {
   const { studied, remembered, weak, wrong } = roundStats(session, words)
+  const noun = unit(sessionScope(session, catalog).contentType)
   const left = session.plan.remaining.length
   const again = (group, mode) => change(repeatCombined(catalog, session, group, mode))
   const retryMode = ['flashcards', 'list'].includes(session.mode)
@@ -68,7 +78,9 @@ export function CombinedResults({ session, words, catalog, change, configure, bu
   return (
     <>
       <span className="eyebrow">Kết quả · {combinedModes[session.mode]}</span>
-      <h1>Hoàn thành lượt {words.length} từ</h1>
+      <h1>
+        Hoàn thành lượt {words.length} {noun}
+      </h1>
       <div className="round-totals">
         <div>
           <b>{studied}</b>Đã học
@@ -84,9 +96,11 @@ export function CombinedResults({ session, words, catalog, change, configure, bu
         </div>
       </div>
       <p className="mb-4">
-        {left ? 'Còn ' + left + ' từ trong phạm vi đã chọn.' : 'Đã hết từ trong phạm vi đã chọn.'}
+        {left
+          ? 'Còn ' + left + ' ' + noun + ' trong phạm vi đã chọn.'
+          : 'Đã hết ' + noun + ' trong phạm vi đã chọn.'}
         {studied < words.length &&
-          ' Có ' + (words.length - studied) + ' từ chưa đánh giá hoặc trả lời.'}
+          ' Có ' + (words.length - studied) + ' ' + noun + ' chưa đánh giá hoặc trả lời.'}
       </p>
       <div className="row round-actions">
         {left > 0 && (
@@ -95,7 +109,7 @@ export function CombinedResults({ session, words, catalog, change, configure, bu
             disabled={busy}
             onClick={() => change(nextCombined(catalog, session))}
           >
-            Học tiếp nhóm từ mới <ArrowRight />
+            {noun === 'mục' ? 'Học tiếp nhóm mới' : 'Học tiếp nhóm ' + noun + ' mới'} <ArrowRight />
           </button>
         )}
         {!!weak.length && (
@@ -104,12 +118,12 @@ export function CombinedResults({ session, words, catalog, change, configure, bu
             disabled={busy}
             onClick={() => again(weak, 'flashcards')}
           >
-            Ôn lại từ chưa nhớ ({weak.length})
+            Ôn lại {unit(scopeOf(weak).contentType)} chưa nhớ ({weak.length})
           </button>
         )}
         {!!wrong.length && (
           <button className="btn secondary" disabled={busy} onClick={() => again(wrong, retryMode)}>
-            Luyện lại từ sai ({wrong.length})
+            Luyện lại {unit(scopeOf(wrong).contentType)} sai ({wrong.length})
           </button>
         )}
         <button className="btn secondary" disabled={busy} onClick={() => again(words)}>

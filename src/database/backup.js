@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { combinedId, filters, orders } from '../services/combined'
+import { blankPrompt, combinedId, combinedKey, filters, orders } from '../services/combined'
 import { db, personal } from './db'
 const id = z.string().min(1),
   num = z.number(),
@@ -117,6 +117,8 @@ const schemas = {
   settings: z.object({
     id: z.literal('preferences'),
     value: z.object({
+      libraryLevel: z.enum(['A1', 'A2']).optional(),
+      libraryType: z.enum(['all', 'word', 'phrase']).optional(),
       combined: z.object({ size: int, order, filter, mode }).optional(),
       theme: z.enum(['pine', 'iris', 'clay', 'mist']),
       view: z.enum(['grid', 'list']),
@@ -158,8 +160,9 @@ export async function inspectBackup(payload) {
     tables[name] = parsed.data
   }
   requireValid(tables.settings.length === 1)
-  const words = new Map((await db.words.toArray()).map((w) => [w.id, w.topicId]))
-  const topics = new Set([...(await db.topics.toCollection().primaryKeys()), 'due', 'notebook'])
+  const words = new Map((await db.words.toArray()).map((w) => [w.id, w]))
+  const topics = await db.topics.toArray()
+  const topicIds = new Set(topics.map((t) => t.id))
   const lessons = new Map((await db.lessons.toArray()).map((l) => [l.id, l]))
   const known = (id) => words.has(id)
   for (const e of tables.entries) requireValid(known(e.id) || lessons.has(e.id))
@@ -196,6 +199,7 @@ export async function inspectBackup(payload) {
         (!s.lastRated || s.ratings[s.lastRated]) &&
         (!s.feedback || s.ids.includes(s.feedback.wordId)),
     )
+    if (s.mode === 'blank') requireValid(s.ids.every((id) => blankPrompt(words.get(id))))
     if (s.mode === 'matching')
       requireValid(
         s.matches?.[s.index] &&
@@ -230,26 +234,33 @@ export async function inspectBackup(payload) {
       requireValid(
         !s.plan &&
           !s.views &&
-          topics.has(s.topicId) &&
+          (topicIds.has(s.topicId) ||
+            /^(due|notebook)(-(A1|A2|all)-(word|phrase|all))?$/.test(s.topicId)) &&
           s.id === s.topicId + '/' + s.mode &&
-          !['list', 'blank'].includes(s.mode),
+          s.mode !== 'list',
       )
       continue
     }
-    requireValid(s.id === combinedId && s.plan && s.views && s.size != null)
+    requireValid(
+      s.plan &&
+        s.views &&
+        s.size != null &&
+        (s.id === combinedId || s.id === combinedKey(topics, s.plan.topicIds)),
+    )
     const selected = new Set(s.plan.topicIds)
     const all = [...s.ids, ...s.plan.remaining]
     const batch = new Set(s.ids)
     requireValid(
-      s.plan.topicIds.every((t) => topics.has(t) && !['due', 'notebook'].includes(t)) &&
+      s.plan.topicIds.every((t) => topicIds.has(t)) &&
         new Set(all).size === all.length &&
-        all.every((id) => selected.has(words.get(id))),
+        all.every((id) => selected.has(words.get(id)?.topicId)) &&
+        (s.mode !== 'blank' || all.every((id) => blankPrompt(words.get(id)))),
     )
     for (const [key, v] of Object.entries(s.views)) {
       requireValid(
         key === v.mode &&
           key !== s.mode &&
-          v.id === combinedId &&
+          v.id === s.id &&
           v.topicId === s.topicId &&
           v.root === s.root &&
           v.size === s.size &&

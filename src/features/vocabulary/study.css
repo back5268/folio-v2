@@ -583,3 +583,58 @@ kbd {
     width: 100%;
   }
 }
+
+.flash-body h1.word.phrase {
+  padding-bottom: 0.07em;
+  line-height: 1.22;
+  font-size: clamp(2rem, 4.7vw, 3.8rem);
+  max-width: 20ch;
+  overflow-wrap: normal;
+}
+.flash-body h1.word.phrase.extended {
+  font-size: clamp(1.8rem, 3.7vw, 3.1rem);
+}
+.flash-body.answer-face h1.word.phrase {
+  font-size: clamp(1.65rem, 3vw, 2.6rem);
+}
+.pairs.phrase-pairs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.phrase-pairs button {
+  min-height: 56px;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+.correction {
+  width: 100%;
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.correction mark {
+  border-radius: 4px;
+  background: var(--soft);
+  color: var(--brand);
+  padding: 2px 4px;
+  font-weight: 630;
+}
+.correction div + div mark {
+  color: var(--error);
+  background: #db725222;
+}
+@media (max-width: 580px) {
+  .flash-body h1.word.phrase {
+    font-size: clamp(1.8rem, 8vw, 2.45rem);
+  }
+  .flash-body h1.word.phrase.extended {
+    font-size: clamp(1.6rem, 7.3vw, 2rem);
+  }
+  .pairs.phrase-pairs {
+    gap: 8px;
+  }
+  .phrase-pairs button {
+    padding: 10px 6px;
+    font-size: 0.88rem;
+  }
+}

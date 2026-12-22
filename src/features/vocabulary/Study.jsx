@@ -5,13 +5,14 @@ import { BackLink, Loading, Empty, AudioButton } from '../../components/UI'
 import { db } from '../../database/db'
 import { useFolio, onFailure, cue } from '../../stores/useFolio'
 import { createSession, writeSession, undo, rate, answer } from '../../database/study'
+import { scopeOf, unit } from '../../services/library'
 import { groups } from '../../services/practice'
 import { grades } from '../../services/scheduler'
 import { CombinedHeading, CombinedResults, CombinedList } from './CombinedStudy'
 import { CombinedSetup } from './CombinedSetup'
 import { modes } from './launch'
 import Flashcards from './Flashcards'
-import Exercises from './Exercises'
+import Exercises, { PhraseCorrection } from './Exercises'
 import { SaveButton } from './WordList'
 import './study.css'
 
@@ -22,16 +23,16 @@ export default function Study() {
   const topic = catalog.topics.find((t) => t.id === topicId)
   const back = topic
     ? '/vocabulary/' + topicId
-    : topicId === 'notebook'
+    : topicId.startsWith('notebook')
       ? '/notebook'
       : '/vocabulary'
-  const title = topic?.title ?? (topicId === 'notebook' ? 'Sổ tay' : 'Ôn từ đến hạn')
+  const title = topic?.title ?? (topicId.startsWith('notebook') ? 'Sổ tay' : 'Ôn từ đến hạn')
   const saved = useLiveQuery(
     async () => (await db.sessions.get(topicId + '/' + mode)) ?? null,
     [topicId, mode, state?.run],
   )
   if (saved === undefined) return <Loading />
-  if ((!saved?.plan && !Object.hasOwn(modes, mode)) || (!saved && !topic))
+  if ((!saved?.plan && !Object.hasOwn(modes, mode)) || (!saved && (!topic || mode === 'blank')))
     return (
       <Empty title="Chưa có nhóm học">
         <Link to={back}>Chọn nhóm</Link>
@@ -155,13 +156,21 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
               <span className="eyebrow">Kết quả · {modes[mode]}</span>
               <h1>
                 {cards
-                  ? 'Đã đánh giá ' + Object.keys(ratings).length + '/' + ids.length + ' từ'
+                  ? 'Đã đánh giá ' +
+                    Object.keys(ratings).length +
+                    '/' +
+                    ids.length +
+                    ' ' +
+                    unit(scopeOf(words).contentType)
                   : 'Đúng ' + answers.filter((a) => a.correct).length + '/' + ids.length + ' câu'}
               </h1>
               <div className="row">
                 {!!wrong.length && (
                   <button className="btn" onClick={() => restart(wrong, { root: session.root })}>
-                    {cards ? 'Ôn từ chưa nhớ' : 'Làm lại câu sai'} ({wrong.length})
+                    {cards
+                      ? 'Ôn ' + unit(scopeOf(wrong).contentType) + ' chưa nhớ'
+                      : 'Làm lại câu sai'}{' '}
+                    ({wrong.length})
                   </button>
                 )}
                 {nextGroup && (
@@ -186,7 +195,7 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
               </div>
             </>
           )}
-          {words.slice(0, limit).map((w) => {
+          {words.slice(0, limit).map((w, i) => {
             const a = answers.find((a) => a.wordId === w.id)
             return (
               <div className="result-row" key={w.id}>
@@ -201,6 +210,9 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
                           ? 'Đúng'
                           : 'Bạn đã trả lời “' + a?.value + '”'}
                   </p>
+                  {session.questions?.[i]?.type === 'write' && (
+                    <PhraseCorrection word={w} answer={a} />
+                  )}
                 </div>
                 <div className="flex">
                   <AudioButton text={w.en} />

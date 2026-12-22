@@ -48,6 +48,12 @@ function Ratings({ id, busy, onRate }) {
 }
 function FlashFace({ word, back, flipped, reverse, accent, flip, details, note, topicName }) {
   const showEnglish = reverse === back
+  const phrase = word.contentType === 'phrase'
+  const style = phrase
+    ? 'word phrase' + (word.en.length > 18 ? ' extended' : '')
+    : word.en.length > 9
+      ? 'word long'
+      : 'word'
   return (
     <div
       className={'paper card-face flash-face ' + (back ? 'back' : '')}
@@ -59,7 +65,7 @@ function FlashFace({ word, back, flipped, reverse, accent, flip, details, note, 
         {word.part && (
           <span className="kind">
             <i className="dot" />
-            {word.part}
+            {phrase ? 'Cụm từ' : word.part}
           </span>
         )}
         <div className="ml-auto flex">
@@ -68,13 +74,14 @@ function FlashFace({ word, back, flipped, reverse, accent, flip, details, note, 
         </div>
       </div>
       <div className={'flash-body ' + (back ? 'answer-face' : '')}>
-        <h1
-          lang={showEnglish ? 'en' : 'vi'}
-          className={showEnglish ? (word.en.length > 9 ? 'word long' : 'word') : 'meaning'}
-        >
+        <h1 lang={showEnglish ? 'en' : 'vi'} className={showEnglish ? style : 'meaning'}>
           {showEnglish ? word.en : word.meaning}
         </h1>
-        {topicName && <small className="word-topic">{topicName}</small>}
+        {topicName && (
+          <small className="word-topic">
+            {word.level} · {topicName}
+          </small>
+        )}
         {showEnglish && word.ipa?.[accent] && <p className="ipa">{word.ipa[accent]}</p>}
         {back && (
           <>

@@ -80,8 +80,21 @@ export function distinct(a, b) {
     )
   )
 }
-export function makeQuestions(words, mode, pool = words) {
-  const choices = shuffle(pool)
+export function makeQuestions(words, mode, pool = words, catalog = pool) {
+  // Prefer the selected material, then draw from the same deck for small
+  // or mixed rounds. Never give away a phrase among single-word choices.
+  const decks = new Map()
+  function choicesFor(w) {
+    const key = w.level + '/' + w.contentType
+    if (!decks.has(key)) {
+      const same = (v) => v.level === w.level && v.contentType === w.contentType
+      decks.set(key, [
+        shuffle(pool.filter(same)),
+        ...(catalog !== pool ? [shuffle(catalog.filter(same))] : []),
+      ])
+    }
+    return decks.get(key)
+  }
   return words.map((w, i) => {
     let type =
       mode === 'writing'
@@ -91,9 +104,12 @@ export function makeQuestions(words, mode, pool = words) {
           : ['meaning', 'english'][i % 2]
     const options = [w]
     if (type !== 'write') {
-      for (let j = 0; j < choices.length && options.length < 4; j++) {
-        const v = choices[(i + j) % choices.length]
-        if (options.every((x) => distinct(x, v))) options.push(v)
+      for (const choices of choicesFor(w)) {
+        for (let j = 0; j < choices.length && options.length < 4; j++) {
+          const v = choices[(i + j) % choices.length]
+          if (options.every((x) => distinct(x, v))) options.push(v)
+        }
+        if (options.length === 4) break
       }
       if (options.length < 2) type = 'write'
     }
@@ -104,12 +120,39 @@ export function makeQuestions(words, mode, pool = words) {
     }
   })
 }
+export function phraseText(value) {
+  return spelling(value)
+    .replace(/[.,?!;:…“”"]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+// Preserve the common beginning and end so insertions don't mark every later word.
+export function phraseDiff(expected, given) {
+  const parts = (text) => phraseText(text).split(' ').filter(Boolean)
+  const a = parts(expected),
+    b = parts(given)
+  let start = 0,
+    tail = 0
+  const n = Math.min(a.length, b.length)
+  while (start < n && a[start] === b[start]) start++
+  while (start + tail < n && a.at(-1 - tail) === b.at(-1 - tail)) tail++
+  return [a, b].map((row) =>
+    [row.slice(0, start), row.slice(start, row.length - tail), row.slice(row.length - tail)].map(
+      (tokens) => tokens.join(' '),
+    ),
+  )
+}
+
 export function checkWord(w, value, pool) {
+  if (w.contentType === 'phrase') return phraseText(w.en) === phraseText(value)
   const v = spelling(value)
   return (
     spelling(w.en) === v ||
     pool.some(
       (other) =>
+        other.level === w.level &&
+        other.contentType === w.contentType &&
         spelling(other.en) === v &&
         normalize(other.part) === normalize(w.part) &&
         normalize(other.meaning) === normalize(w.meaning),
@@ -129,7 +172,14 @@ export function makeMatches(words, pool, keepOrder = false) {
       if (group.length === 5) break
     }
     const ids = group.map((w) => w.id)
-    const helper = ids.length === 1 && pool.find((x) => distinct(x, group[0]))
+    const helper =
+      ids.length === 1 &&
+      pool.find(
+        (x) =>
+          x.level === group[0].level &&
+          x.contentType === group[0].contentType &&
+          distinct(x, group[0]),
+      )
     const right = shuffle(helper ? [...ids, helper.id] : ids)
     batches.push({ ids, right })
   }

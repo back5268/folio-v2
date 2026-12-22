@@ -4,7 +4,9 @@ import { ArrowRight, Layers, ChevronDown, X } from 'lucide-react'
 import { Dialog, IconButton, Loading } from '../../components/UI'
 import { useLibrary } from '../../hooks/useLibrary'
 import { onFailure, useFolio, notify } from '../../stores/useFolio'
-import { blankPrompt, filters, orders, scopes } from '../../services/combined'
+import { scopeOf, selectedTopics, inScope, totals, unit, kinds } from '../../services/library'
+import { ScopeFilters } from './ScopeFilters'
+import { blankPrompt, combinedKey, filters, orders, scopes } from '../../services/combined'
 import { beginCombined, switchCombined, writeSession } from '../../database/study'
 import { db } from '../../database/db'
 import { combinedModes, route } from './launch'
@@ -12,8 +14,7 @@ import { combinedModes, route } from './launch'
 const sizes = [5, 10, 20, 30, 50, 100, 0]
 const defaults = { filter: 'all', mode: 'flashcards', size: 10, order: 'balanced' }
 
-export function ModeSelect({ mode, onChange, words, disabled }) {
-  const blanks = words.length > 0 && words.every(blankPrompt)
+export function ModeSelect({ mode, onChange, allowBlank, disabled }) {
   return (
     <select
       aria-label="Chế độ học"
@@ -22,7 +23,7 @@ export function ModeSelect({ mode, onChange, words, disabled }) {
       disabled={disabled}
     >
       {Object.entries(combinedModes).map(([key, label]) =>
-        key !== 'blank' || blanks ? (
+        key !== 'blank' || allowBlank ? (
           <option key={key} value={key}>
             {label}
           </option>
@@ -32,7 +33,8 @@ export function ModeSelect({ mode, onChange, words, disabled }) {
   )
 }
 
-export function CombinedNotice({ session, onNew }) {
+export function CombinedNotice({ session, onNew, scope }) {
+  const noun = unit(scope.contentType)
   const [confirm, setConfirm] = useState(false)
   async function discard() {
     try {
@@ -48,15 +50,17 @@ export function CombinedNotice({ session, onNew }) {
         <div>
           <h3>Học kết hợp · {session.plan.topicIds.length} chủ đề</h3>
           <small>
+            {scope.level === 'all' ? 'A1 + A2' : scope.level} ·{' '}
+            {scope.contentType === 'all' ? 'Từ và cụm từ' : kinds[scope.contentType]} ·{' '}
             {combinedModes[session.mode]} ·{' '}
             {session.done
               ? 'Đã xong lượt'
               : session.mode === 'list'
-                ? session.ids.length + ' từ'
+                ? session.ids.length + ' ' + noun
                 : session.mode === 'flashcards'
                   ? 'Thẻ ' + (session.index + 1) + '/' + session.ids.length
                   : 'Đã làm ' + session.answers.length + '/' + session.ids.length}
-            {session.done && ' · Còn ' + session.plan.remaining.length + ' từ'}
+            {session.done && ' · Còn ' + session.plan.remaining.length + ' ' + noun}
           </small>
         </div>
         <div className="row">
@@ -96,6 +100,8 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
   const navigate = useNavigate()
   const preferences = useFolio((s) => s.preferences.combined) ?? defaults
   const configure = useFolio((s) => s.configure)
+  const topics = useFolio((s) => s.catalog.topics)
+  const [scope, setScope] = useState(() => scopeOf(selectedTopics(topics, topicIds)))
   const [selected, select] = useState(topicIds)
   const [filter, setFilter] = useState(session?.plan.filter ?? preferences.filter)
   const [order, setOrder] = useState(session?.plan.order ?? preferences.order)
@@ -106,13 +112,18 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
   const [expanded, expand] = useState(!!editTopics)
   if (!lib) return <Loading />
   const options = scopes(lib, selected)
-  const eligible = options[filter]
+  const available = topics.filter((t) => inScope(t, scope))
+  const picked = selectedTopics(available, selected)
+  const noun = unit(scopeOf(picked).contentType)
+  const blanks = options[filter].filter(blankPrompt)
+  const mode = choice === 'blank' && !blanks.length ? 'flashcards' : choice
+  const eligible = mode === 'blank' ? blanks : options[filter]
   const count = size === 0 ? eligible.length : Math.min(Number(size), eligible.length)
-  const mode =
-    choice === 'blank' && (!eligible.length || !eligible.every(blankPrompt)) ? 'flashcards' : choice
   const switching =
     session &&
     mode !== session.mode &&
+    (mode !== 'blank' ||
+      [...session.ids, ...session.plan.remaining].every((id) => blankPrompt(lib.byId[id]))) &&
     Number(size) === session.size &&
     session.plan.order === order &&
     session.plan.filter === filter &&
@@ -121,7 +132,18 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
   const valid =
     switching ||
     (count > 0 && (!custom || (Number.isSafeInteger(Number(size)) && Number(size) > 0)))
-  const existing = lib.sessions.some((s) => s.plan)
+  const key = combinedKey(topics, selected)
+  const existing = lib.sessions.some((s) => s.id === key)
+  function changeScope(next) {
+    const ids = topics.filter((t) => inScope(t, next)).map((t) => t.id)
+    // A change of scope expands "all" but keeps a manual subset explicit.
+    if (selected.length === available.length) select(ids)
+    else {
+      select(selected.filter((id) => ids.includes(id)))
+      expand(true)
+    }
+    setScope(next)
+  }
   async function start(e) {
     e.preventDefault()
     if (!valid || busy) return
@@ -144,6 +166,7 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
   return (
     <Dialog title="Học kết hợp" onClose={onClose} className="combined-setup">
       <form onSubmit={start}>
+        <ScopeFilters combined value={scope} onChange={changeScope} />
         <div className="scope-box">
           <button
             type="button"
@@ -152,7 +175,12 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
             onClick={() => expand(!expanded)}
           >
             <Layers size={18} />
-            {selected.length} chủ đề · {options.all.length} từ
+            <span>
+              {selected.length} chủ đề · {totals(picked)}
+              {noun === 'mục' && !!selected.length && (
+                <small className="block">Tổng cộng {options.all.length} mục</small>
+              )}
+            </span>
             <ChevronDown size={17} />
           </button>
           {expanded && (
@@ -161,7 +189,7 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
                 <button
                   type="button"
                   className="text-link"
-                  onClick={() => select(lib.topics.map((t) => t.id))}
+                  onClick={() => select(available.map((t) => t.id))}
                 >
                   Chọn tất cả
                 </button>
@@ -170,7 +198,7 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
                 </button>
               </div>
               <div className="scope-list">
-                {lib.topics.map((t) => (
+                {available.map((t) => (
                   <label key={t.id}>
                     <input
                       type="checkbox"
@@ -184,7 +212,7 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
                       }
                     />
                     <span>
-                      {t.level} · {t.title}
+                      {t.level} · {kinds[t.contentType]} · {t.title}
                     </span>
                     <small>{t.count}</small>
                   </label>
@@ -203,18 +231,24 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
             >
               {Object.entries(filters).map(([k, label]) => (
                 <option key={k} value={k}>
-                  {label} ({options[k].length})
+                  {k === 'all' && noun !== 'từ' ? 'Tất cả nội dung' : label} ({options[k].length})
                 </option>
               ))}
             </select>
           </label>
           <label>
             Chế độ học
-            <ModeSelect mode={mode} onChange={setMode} words={eligible} />
+            <ModeSelect mode={mode} onChange={setMode} allowBlank={!!blanks.length} />
           </label>
         </div>
+        {mode === 'blank' && (
+          <small>
+            {eligible.length} câu ví dụ có nguyên cụm từ trong {options[filter].length} {noun} đã
+            lọc.
+          </small>
+        )}
         <fieldset>
-          <legend>Số từ mỗi lượt</legend>
+          <legend>Số {noun === 'từ' ? 'từ' : 'mục'} mỗi lượt</legend>
           <div className="size-choices">
             {sizes.map((n) => (
               <button
@@ -226,7 +260,7 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
                   setCustom(false)
                 }}
               >
-                {n ? n + ' từ' : 'Tất cả'}
+                {n ? n + ' ' + (noun === 'từ' ? 'từ' : 'mục') : 'Tất cả'}
               </button>
             ))}
             <button
@@ -265,20 +299,23 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
           </select>
         </label>
         {existing && !switching && (
-          <small>Buổi mới sẽ thay thế buổi đang dở. Kết quả đã ghi vẫn được giữ.</small>
+          <small>
+            Buổi mới sẽ thay thế buổi đang dở cùng cấp độ và loại nội dung. Kết quả đã ghi vẫn được
+            giữ.
+          </small>
         )}
         <div className="between setup-end">
           <div role="status">
             {switching ? (
-              'Giữ nguyên ' + session.ids.length + ' từ trong lượt này.'
+              'Giữ nguyên ' + session.ids.length + ' ' + noun + ' trong lượt này.'
             ) : valid ? (
               <>
-                Lượt này <strong>{count}</strong> / {eligible.length} từ
+                Lượt này <strong>{count}</strong> / {eligible.length} {noun}
               </>
             ) : !selected.length ? (
               'Hãy chọn chủ đề.'
             ) : !eligible.length ? (
-              'Chưa có từ phù hợp với bộ lọc.'
+              'Chưa có ' + noun + ' phù hợp với bộ lọc.'
             ) : (
               'Nhập số nguyên lớn hơn 0.'
             )}
