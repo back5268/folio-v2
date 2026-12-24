@@ -531,3 +531,110 @@
     text-wrap: balance;
   }
 }
+
+.pattern-source {
+  display: block;
+  margin-top: 12px;
+}
+.popup.item-details {
+  width: min(530px, 94vw);
+}
+.item-details,
+.usage-example {
+  overflow-wrap: anywhere;
+}
+.item-details .popup-inner > .flex:first-child {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding-block: 12px;
+  margin-block: -12px 8px;
+  z-index: 1;
+}
+.usage {
+  display: grid;
+  gap: 12px;
+  line-height: 1.6;
+  font-size: 0.92rem;
+}
+.usage:not(:empty) {
+  margin: 14px 0;
+}
+.usage-rule {
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--brand);
+  font-weight: 600;
+  padding: 11px 14px;
+  margin-block: 6px;
+}
+.usage-example {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.usage-example [lang='en'],
+.usage-example > span {
+  font: 520 1.1rem/1.5 var(--display);
+}
+.usage-example small,
+.related small {
+  display: block;
+  line-height: 1.5;
+}
+.usage section {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.usage section b {
+  display: block;
+  margin-bottom: 5px;
+}
+.usage section p + p {
+  margin-top: 4px;
+}
+.usage .related {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 8px 0;
+  color: var(--brand);
+}
+.related span {
+  float: right;
+  font-size: 1.25rem;
+}
+.related:hover strong {
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .type-switch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+  }
+  .type-switch button {
+    font-size: 0.82rem;
+    min-height: 42px;
+    padding: 7px 2px;
+    line-height: 1.4;
+  }
+  .type-switch button span {
+    white-space: nowrap;
+  }
+  .deck-name {
+    max-width: 235px;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  .scope-filters {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.2fr);
+  }
+  .scope-filters select {
+    padding-inline: 4px;
+  }
+  .combined-setup .scope-filters select {
+    padding-inline: 4px;
+    font-size: 0.8rem;
+  }
+}

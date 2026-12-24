@@ -1,6 +1,11 @@
 import { fold } from './practice'
 
-export const kinds = { all: 'Tất cả', word: 'Từ vựng', phrase: 'Cụm từ' }
+export const kinds = {
+  all: 'Tất cả',
+  word: 'Từ vựng',
+  phrase: 'Cụm từ',
+  pattern: 'Cấu trúc vận dụng',
+}
 
 export function inScope(item, { level, contentType }) {
   return (
@@ -10,9 +15,11 @@ export function inScope(item, { level, contentType }) {
 }
 
 export function matchesQuery(item, query, note = '') {
-  return (
-    !query || [item.en, item.meaning, item.topic, note].some((value) => fold(value).includes(query))
-  )
+  if (!query) return true
+  const fields = [item.en, item.meaning, item.topic, ...(item.wordFamily ?? []), note]
+  if (fields.some((value) => fold(value).includes(query))) return true
+  const formula = (value) => fold(value).replace(/\s*\+\s*/g, ' ')
+  return !!item.formula && formula(item.formula).includes(formula(query))
 }
 
 export function scopeOf(items) {
@@ -49,14 +56,23 @@ export function scopeSuffix({ level, contentType }) {
   return level === 'A1' && contentType === 'word' ? '' : '-' + level + '-' + contentType
 }
 export function unit(type) {
-  return type === 'word' ? 'từ' : type === 'phrase' ? 'cụm từ' : 'mục'
+  return type === 'word'
+    ? 'từ'
+    : type === 'phrase'
+      ? 'cụm từ'
+      : type === 'pattern'
+        ? 'cấu trúc'
+        : 'mục'
 }
 
 export function totals(topics) {
   const count = (type) => topics.reduce((n, t) => n + (t.contentType === type ? t.count : 0), 0)
   const words = count('word'),
-    phrases = count('phrase')
+    phrases = count('phrase'),
+    patterns = count('pattern')
   return (
-    [words && words + ' từ', phrases && phrases + ' cụm từ'].filter(Boolean).join(' · ') || '0 mục'
+    [words && words + ' từ', phrases && phrases + ' cụm từ', patterns && patterns + ' cấu trúc']
+      .filter(Boolean)
+      .join(' · ') || '0 mục'
   )
 }

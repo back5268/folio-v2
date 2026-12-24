@@ -13,7 +13,7 @@ import {
 } from '../../components/UI'
 import { fold, spelling } from '../../services/practice'
 import { db } from '../../database/db'
-import { onFailure, useFolio } from '../../stores/useFolio'
+import { cue, onFailure, useFolio } from '../../stores/useFolio'
 import { NoteEditor, toggleSave } from '../vocabulary/WordList'
 import Practice from './Practice'
 import './grammar.css'
@@ -51,6 +51,7 @@ function Library({ level, lessons }) {
           l.examples.flat().join(' '),
           l.mistake.join(' '),
           l.summary,
+          ...(l.extension?.comparisonRows.flat() ?? []),
           ...[...l.questions, ...l.final].flatMap((q) => [q.prompt, q.answer, q.explanation]),
         ].join(' '),
       ).includes(fold(query)),
@@ -201,7 +202,82 @@ function Analysis({ l }) {
     </>
   )
 }
-function Reading({ step, l, entries }) {
+function Comparison({ extension, progress, save }) {
+  const { comparisonRows, checks } = extension
+  const solved = progress.checks ?? {}
+  const current = checks.find((q) => !solved[q.id])
+  const last = checks.filter((q) => solved[q.id]).at(-1)
+  function choose(value) {
+    cue(value === current.answer ? 'correct' : 'incorrect')
+    save({ checks: { ...solved, [current.id]: value } })
+  }
+  return (
+    <>
+      <h3>So sánh cách dùng</h3>
+      <table className="usage-table">
+        <thead>
+          <tr>
+            <th>Mẫu</th>
+            <th>Khi nào dùng?</th>
+            <th>Ví dụ</th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparisonRows.map(([label, rule, examples]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td>{rule}</td>
+              <td lang="en">
+                {examples.split(' / ').map((line) => (
+                  <div key={line}>{line}</div>
+                ))}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="tip quick-check">
+        <div className="between">
+          <h3>Thử phân biệt</h3>
+          <small>
+            {checks.filter((q) => solved[q.id]).length}/{checks.length} câu
+          </small>
+        </div>
+        {last && (
+          <div role="status" key={last.id}>
+            <p className={solved[last.id] === last.answer ? 'success' : 'error'}>
+              {solved[last.id] === last.answer ? 'Chính xác' : 'Bạn chọn “' + solved[last.id] + '”'}{' '}
+              · {last.prompt.replace('___', last.answer)}
+            </p>
+            <p>{last.explanation}</p>
+          </div>
+        )}
+        {current ? (
+          <div key={current.id}>
+            <p lang="en">{current.prompt}</p>
+            <div className="row">
+              {current.options.map((option) => (
+                <button className="btn secondary" key={option} onClick={() => choose(option)}>
+                  {option}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="between">
+            <strong>
+              Đúng {checks.filter((q) => q.answer === solved[q.id]).length}/{checks.length} câu
+            </strong>
+            <button className="text-link" onClick={() => save({ checks: {} })}>
+              Thử lại
+            </button>
+          </div>
+        )}
+      </div>
+    </>
+  )
+}
+function Reading({ step, l, entries, progress, save }) {
   if (step === 0)
     return (
       <>
@@ -224,6 +300,7 @@ function Reading({ step, l, entries }) {
           .map((v) => (
             <p key={v}>{v}</p>
           ))}
+        {l.extension && <Comparison extension={l.extension} progress={progress} save={save} />}
       </>
     )
   if (step === 2)
@@ -245,6 +322,11 @@ function Reading({ step, l, entries }) {
         <b>Đúng</b> {l.mistake[1]}
       </p>
       <p>{l.mistake[2]}</p>
+      {l.extension?.pitfalls.map(([wrong, right]) => (
+        <div className="mistake" key={wrong}>
+          <s className="error">{wrong}</s> → <span className="success">{right}</span>
+        </div>
+      ))}
     </>
   )
 }
@@ -323,7 +405,7 @@ function Lesson({ l, stored }) {
           <span className="eyebrow">Bước {step + 1} / 7</span>
           <h2>{steps[step]}</h2>
           {step < 5 ? (
-            <Reading {...{ step, l, entries }} />
+            <Reading {...{ step, l, entries, progress, save }} />
           ) : (
             <Practice {...{ l, progress, save, back }} test={step === 6} />
           )}

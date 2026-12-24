@@ -43,7 +43,12 @@ const phraseArt = {
   'Liên kết và ngữ pháp theo cụm': 1,
 }
 export function Artwork({ topic: { number, contentType, title } }) {
-  const illustration = contentType === 'phrase' ? phraseArt[title] : Number(number)
+  const illustration =
+    contentType === 'pattern'
+      ? [16, 7, 1, 14, 9, 3][Number(number) - 1]
+      : contentType === 'phrase'
+        ? phraseArt[title]
+        : Number(number)
   const name = covers[illustration - 1] ?? 'office'
   const sprite = typeof name === 'number'
   const url = assets['../../assets/' + (sprite ? 'topics' : name) + '.webp']

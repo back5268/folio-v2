@@ -21,7 +21,7 @@ for (const [width, height] of sizes) {
     p.on('pageerror', (e) => errors.push(e.message))
     await p.setViewportSize({ width, height })
     await p.goto('./')
-    await expect(p.locator('.topic')).toHaveCount(28)
+    await expect(p.locator('.topic')).toHaveCount(34)
     await expect(p.getByRole('navigation').getByRole('link')).toHaveCount(3)
     const mobile = width < 741
     const nav = await p.locator('nav').boundingBox()
@@ -96,7 +96,7 @@ test('due review, time, repeated click, swipe and feedback', async ({ page: p })
     })
   await expect(face.locator('h1')).toHaveText('above')
   await p.locator('nav').getByText('Từ vựng').click()
-  await expect(p.locator('.deck-progress')).toContainText('1/1150')
+  await expect(p.locator('.deck-progress')).toContainText('1/1215')
   await p.clock.fastForward(71000)
   await p.getByText('Ôn 1 từ đến hạn').click()
   await expect(face.locator('h1')).toHaveText('about')
@@ -174,6 +174,38 @@ for (const [width, height] of sizes) {
       await fit('.options button,.prompt')
       await p.locator('.options button').filter({ hasText: 'gặp khó khăn khi làm việc gì' }).click()
       await expect(p.locator('.feedback')).toContainText('Chính xác')
+    },
+  )
+}
+
+for (const [width, height] of sizes) {
+  test(
+    'pattern study, details and comparison tables at ' + width + '×' + height,
+    async ({ page: p }) => {
+      await p.setViewportSize({ width, height })
+      await p.goto('./#/vocabulary')
+      await p.getByRole('button', { name: 'Cấu trúc vận dụng (65)' }).click()
+      await expect(p.locator('.topic')).toHaveCount(6)
+      await layout(p)
+      await p.goto('./#/vocabulary/a2-pattern-05/flashcards')
+      const face = p.locator('.flash-face[aria-hidden=false]')
+      await expect(face.locator('h1')).toContainText('How long')
+      await p.keyboard.press('Space')
+      await expect(face.locator('.card-formula')).toBeVisible()
+      await layout(p)
+      await p.getByRole('button', { name: 'Chi tiết', exact: true }).click()
+      const modal = p.getByRole('dialog')
+      await expect(modal.locator('.usage-example')).toHaveCount(2)
+      expect(await modal.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0)
+      await p.keyboard.press('Escape')
+      await p.goto('./#/vocabulary/a2-pattern-05/usage')
+      await p.getByLabel('Dạng bài vận dụng').selectOption('order')
+      await expect(p.locator('.bank')).toBeVisible()
+      await layout(p)
+      await p.goto('./#/grammar/A2/folio-vn-a2-13')
+      await p.locator('.step-list button').nth(1).click()
+      await expect(p.locator('.usage-table')).toBeVisible()
+      await layout(p)
     },
   )
 }

@@ -23,8 +23,8 @@ test('khởi tạo đúng kho riêng và cập nhật nội dung giữ dữ li�
   await editEntry(word.id, { note: 'vẫn còn', saved: true })
   await loadCatalog()
   await loadCatalog()
-  expect(await db.words.count()).toBe(2303)
-  expect(await db.topics.count()).toBe(55)
+  expect(await db.words.count()).toBe(2453)
+  expect(await db.topics.count()).toBe(67)
   expect(await db.lessons.count()).toBe(32)
   const changed = structuredClone(catalog)
   changed.words[0].meaning = 'Đã sửa'

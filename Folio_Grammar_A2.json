@@ -491,6 +491,33 @@
     },
     {
       "id": "folio-vn-a2-04",
+      "extension": {
+        "comparisonRows": [
+          [
+            "What happened?",
+            "Khi what là chủ ngữ, dùng thẳng động từ quá khứ. Khi hỏi về tân ngữ, dùng did và động từ nguyên mẫu.",
+            "What happened? / What did you see?"
+          ]
+        ],
+        "pitfalls": [
+          [
+            "What did happened?",
+            "What happened?"
+          ]
+        ],
+        "checks": [
+          {
+            "id": "a2-04-subject",
+            "prompt": "What ___ to your phone?",
+            "options": [
+              "happened",
+              "did happened"
+            ],
+            "answer": "happened",
+            "explanation": "What là chủ ngữ của happened."
+          }
+        ]
+      },
       "title": "A2 · 04 — Câu hỏi và phủ định quá khứ",
       "subtitle": "Did + chủ ngữ + V … ? • didn't + V",
       "group": "A2 · Ngữ pháp nền tảng",
@@ -1923,6 +1950,158 @@
     },
     {
       "id": "folio-vn-a2-13",
+      "extension": {
+        "comparisonRows": [
+          [
+            "Verb + noun",
+            "Danh từ làm tân ngữ, cho biết bạn cần hay chuẩn bị thứ gì.",
+            "I need a map. / She is preparing dinner."
+          ],
+          [
+            "Verb + to + verb",
+            "Sau need, want, hope, plan hoặc decide, dùng to trước việc cần hoặc muốn làm.",
+            "I need to check the map. / She is preparing to leave."
+          ],
+          [
+            "Verb + V-ing",
+            "Enjoy, finish và keep đi với hoạt động ở dạng V-ing.",
+            "I enjoy cooking. / We finished packing."
+          ],
+          [
+            "Verb + preposition + noun/V-ing",
+            "Sau giới từ có thể dùng danh từ hoặc V-ing. Trong look forward to, to là giới từ.",
+            "I’m preparing for an interview. / I look forward to meeting you."
+          ],
+          [
+            "Verb + object + to + verb",
+            "Ask, tell và want có thể dẫn vào việc người khác làm. Đặt người đó trước to.",
+            "I asked her to wait. / He wants me to help."
+          ],
+          [
+            "help + object + (to) + verb",
+            "Sau help có thể giữ hoặc bỏ to. Không áp dụng điều này cho tell.",
+            "She helped me cook. / She helped me to cook."
+          ],
+          [
+            "stop doing / stop to do",
+            "V-ing chỉ việc ngừng hẳn. To chỉ việc mới khiến bạn tạm dừng việc đang làm.",
+            "I stopped working. / I stopped to drink some water."
+          ],
+          [
+            "remember doing / remember to do",
+            "V-ing gợi lại ký ức. To chỉ nhiệm vụ cần nhớ.",
+            "I remember locking the door. / Remember to lock the door."
+          ]
+        ],
+        "pitfalls": [
+          [
+            "prepare for leave",
+            "prepare to leave"
+          ],
+          [
+            "I need buy milk.",
+            "I need to buy milk."
+          ],
+          [
+            "She told me wait.",
+            "She told me to wait."
+          ],
+          [
+            "look forward to meet you",
+            "look forward to meeting you"
+          ]
+        ],
+        "checks": [
+          {
+            "id": "a2-13-need-object",
+            "prompt": "I need ___ to open the door.",
+            "options": [
+              "a key",
+              "to a key",
+              "for a key"
+            ],
+            "answer": "a key",
+            "explanation": "Danh từ a key nêu vật cần có, đặt ngay sau need."
+          },
+          {
+            "id": "a2-13-need-action",
+            "prompt": "We need ___ before six.",
+            "options": [
+              "leave",
+              "to leave",
+              "to leaving"
+            ],
+            "answer": "to leave",
+            "explanation": "Nêu việc cần làm bằng need to + động từ nguyên mẫu."
+          },
+          {
+            "id": "a2-13-event",
+            "prompt": "I'm preparing ___ an interview.",
+            "options": [
+              "to",
+              "for",
+              "at"
+            ],
+            "answer": "for",
+            "explanation": "Interview là sự kiện mà người nói sắp tham gia."
+          },
+          {
+            "id": "a2-13-action",
+            "prompt": "She is preparing ___ leave.",
+            "options": [
+              "for",
+              "to",
+              "at"
+            ],
+            "answer": "to",
+            "explanation": "Leave là động từ chỉ hành động sắp làm."
+          },
+          {
+            "id": "a2-13-ing",
+            "prompt": "They enjoy ___ together.",
+            "options": [
+              "cook",
+              "to cook",
+              "cooking"
+            ],
+            "answer": "cooking",
+            "explanation": "Sau enjoy dùng V-ing."
+          },
+          {
+            "id": "a2-13-preposition",
+            "prompt": "I look forward to ___ you.",
+            "options": [
+              "meet",
+              "meeting",
+              "met"
+            ],
+            "answer": "meeting",
+            "explanation": "To trong look forward to là giới từ."
+          },
+          {
+            "id": "a2-13-person",
+            "prompt": "My teacher asked ___ outside.",
+            "options": [
+              "me to wait",
+              "I to wait",
+              "me wait"
+            ],
+            "answer": "me to wait",
+            "explanation": "Dùng tân ngữ me rồi đến to wait."
+          },
+          {
+            "id": "a2-13-stop",
+            "prompt": "We stopped ___ some water, then continued walking.",
+            "options": [
+              "to buy",
+              "buy",
+              "for buy"
+            ],
+            "answer": "to buy",
+            "explanation": "Mua nước là mục đích của việc tạm dừng đi bộ."
+          }
+        ]
+      },
       "title": "A2 · 13 — Động từ theo sau bằng to hoặc -ing",
       "subtitle": "want/plan/hope + to V • enjoy/finish + V-ing",
       "group": "A2 · Ngữ pháp nền tảng",
@@ -2079,6 +2258,38 @@
     },
     {
       "id": "folio-vn-a2-14",
+      "extension": {
+        "comparisonRows": [
+          [
+            "because / because of",
+            "Because dẫn vào mệnh đề. Because of đứng trước danh từ hoặc cụm danh từ.",
+            "We stayed in because it rained. / We stayed in because of the rain."
+          ],
+          [
+            "instead of",
+            "Sau of dùng một danh từ hoặc V-ing để nêu phương án được thay thế.",
+            "We took a bus instead of walking."
+          ]
+        ],
+        "pitfalls": [
+          [
+            "because of I was ill",
+            "because I was ill"
+          ]
+        ],
+        "checks": [
+          {
+            "id": "a2-14-reason",
+            "prompt": "We were late ___ the traffic.",
+            "options": [
+              "because",
+              "because of"
+            ],
+            "answer": "because of",
+            "explanation": "The traffic là cụm danh từ."
+          }
+        ]
+      },
       "title": "A2 · 14 — Nối ý bằng liên từ",
       "subtitle": "mệnh đề + because/but/so + mệnh đề",
       "group": "A2 · Ngữ pháp nền tảng",

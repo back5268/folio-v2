@@ -1,3 +1,4 @@
+import { activities, activityFor } from '../services/application'
 import { z } from 'zod'
 import { blankPrompt, combinedId, combinedKey, filters, orders } from '../services/combined'
 import { db, personal } from './db'
@@ -6,7 +7,17 @@ const id = z.string().min(1),
   int = z.int().nonnegative(),
   bool = z.boolean(),
   grade = int.min(1).max(4)
-const mode = z.enum(['flashcards', 'learn', 'quiz', 'writing', 'matching', 'test', 'list', 'blank'])
+const mode = z.enum([
+  'flashcards',
+  'learn',
+  'quiz',
+  'writing',
+  'matching',
+  'test',
+  'list',
+  'blank',
+  'usage',
+])
 const card = z.looseObject({
   id,
   cardId: id,
@@ -26,7 +37,8 @@ const card = z.looseObject({
   declines: int,
   recovered: int,
 })
-const answer = z.object({ wordId: id, value: z.string(), correct: bool })
+const activity = z.enum(Object.keys(activities)).optional()
+const answer = z.object({ wordId: id, value: z.string(), correct: bool, activity })
 const response = z.object({ id, value: id, correct: bool.nullable() })
 const ids = z
   .array(id)
@@ -52,6 +64,8 @@ const view = z.object({
   mixed: bool.optional(),
   answers: z.array(answer),
   feedback: answer.optional(),
+  activity,
+  pending: id.optional(),
   matches: z.array(z.object({ ids, right: ids })).optional(),
   questions: z
     .array(
@@ -92,6 +106,7 @@ const schemas = {
   grammar: z.object({
     id,
     step: int.max(6),
+    checks: z.record(id, id).optional(),
     seen: z.array(int.max(4)),
     wrong: z.array(id),
     completed: bool,
@@ -118,7 +133,7 @@ const schemas = {
     id: z.literal('preferences'),
     value: z.object({
       libraryLevel: z.enum(['A1', 'A2']).optional(),
-      libraryType: z.enum(['all', 'word', 'phrase']).optional(),
+      libraryType: z.enum(['all', 'word', 'phrase', 'pattern']).optional(),
       combined: z.object({ size: int, order, filter, mode }).optional(),
       theme: z.enum(['pine', 'iris', 'clay', 'mist']),
       view: z.enum(['grid', 'list']),
@@ -176,6 +191,9 @@ export async function inspectBackup(payload) {
     const l = lessons.get(p.id)
     requireValid(
       l &&
+        Object.entries(p.checks ?? {}).every(([id, value]) =>
+          l.extension?.checks.some((q) => q.id === id && q.options.includes(value)),
+        ) &&
         p.practice.every((a, i) => a.id === l.questions[i].id) &&
         p.test.every((a, i) => a.id === l.final[i].id) &&
         p.history.every((h) => {
@@ -199,6 +217,11 @@ export async function inspectBackup(payload) {
         (!s.lastRated || s.ratings[s.lastRated]) &&
         (!s.feedback || s.ids.includes(s.feedback.wordId)),
     )
+    if (s.mode === 'usage') requireValid(s.ids.every((id) => words.get(id).practice))
+    if (s.pending)
+      requireValid(
+        s.mode === 'usage' && activityFor(s) === 'translation' && !s.done && !s.answers[s.index],
+      )
     if (s.mode === 'blank') requireValid(s.ids.every((id) => blankPrompt(words.get(id))))
     if (s.mode === 'matching')
       requireValid(
@@ -235,7 +258,7 @@ export async function inspectBackup(payload) {
         !s.plan &&
           !s.views &&
           (topicIds.has(s.topicId) ||
-            /^(due|notebook)(-(A1|A2|all)-(word|phrase|all))?$/.test(s.topicId)) &&
+            /^(due|notebook)(-(A1|A2|all)-(word|phrase|pattern|all))?$/.test(s.topicId)) &&
           s.id === s.topicId + '/' + s.mode &&
           s.mode !== 'list',
       )
@@ -254,7 +277,8 @@ export async function inspectBackup(payload) {
       s.plan.topicIds.every((t) => topicIds.has(t)) &&
         new Set(all).size === all.length &&
         all.every((id) => selected.has(words.get(id)?.topicId)) &&
-        (s.mode !== 'blank' || all.every((id) => blankPrompt(words.get(id)))),
+        (s.mode !== 'blank' || all.every((id) => blankPrompt(words.get(id)))) &&
+        (s.mode !== 'usage' || all.every((id) => words.get(id).practice)),
     )
     for (const [key, v] of Object.entries(s.views)) {
       requireValid(

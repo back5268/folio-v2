@@ -10,6 +10,7 @@ export const modes = {
   matching: 'Ghép thẻ',
   test: 'Kiểm tra',
   blank: 'Điền từ',
+  usage: 'Vận dụng',
 }
 export const combinedModes = { ...modes, list: 'Danh sách từ vựng' }
 export const route = (s) => '/vocabulary/' + s.id

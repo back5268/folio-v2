@@ -4,17 +4,18 @@ import { useShortcuts } from '../../hooks/useShortcuts'
 import { grade } from '../../services/practice'
 import { cue } from '../../stores/useFolio'
 
-function Verdict({ q, result, assess }) {
+export function Verdict({ q, result, assess, audio }) {
   return (
     <div className="verdict">
-      <h3>{q.prompt}</h3>
+      {(q.type !== 'order' || q.lessonId) && <h3>{q.prompt}</h3>}
       <p className={result.correct == null ? '' : result.correct ? 'success' : 'error'}>
         Bạn trả lời · {result.value}
       </p>
-      <p>
+      <p className={audio ? 'usage-example' : undefined}>
         <b>
           {q.type === 'translation' ? 'Câu tham khảo' : 'Đáp án'} · {q.answer}
         </b>
+        {audio}
       </p>
       <p>{q.explanation}</p>
       {result.correct == null && (
@@ -30,7 +31,7 @@ function Verdict({ q, result, assess }) {
     </div>
   )
 }
-function Question({ q, index, count, submit, test }) {
+export function Question({ q, index, count, submit, test }) {
   const [value, set] = useState('')
   const [order, arrange] = useState([])
   const tokens = q.prompt.split(/\s*\/\s*/)
@@ -50,7 +51,12 @@ function Question({ q, index, count, submit, test }) {
   return (
     <div>
       <p>
-        Câu {index + 1}/{count} · {q.instruction}
+        {count && (
+          <>
+            Câu {index + 1}/{count} ·{' '}
+          </>
+        )}
+        {q.instruction}
       </p>
       {!sort && <div className="prompt">{q.prompt}</div>}
       {choice ? (
@@ -92,8 +98,14 @@ function Question({ q, index, count, submit, test }) {
         >
           <input
             className="w-full"
-            aria-label="Bản dịch tiếng Anh"
-            placeholder="Nhập câu tiếng Anh…"
+            aria-label={
+              q.type === 'translation'
+                ? 'Bản dịch tiếng Anh'
+                : q.type === 'fix'
+                  ? 'Câu đã sửa'
+                  : 'Phần còn thiếu'
+            }
+            placeholder={q.type === 'gap' ? 'Nhập phần còn thiếu…' : 'Nhập câu tiếng Anh…'}
             autoComplete="off"
             value={value}
             onChange={(e) => set(e.target.value)}

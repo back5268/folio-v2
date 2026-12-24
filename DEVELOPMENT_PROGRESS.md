@@ -65,3 +65,37 @@ Giữ nguyên cả bốn TSV. Số chủ đề được tính riêng theo bộ v
 - `npm run validate`, `npm run lint`, `npm run format:check` và `npm run build` đạt. Vitest đạt 50/50. Playwright Chromium đạt 68/68 trên Vite preview, gồm cả kiểm tra phím S ngay khi hiện flashcard.
 - Đã thử bố cục ở 1920×1080, 1440×900, 1366×768, 1280×720, 768×1024, 390×844 và 360×800.
 - `node scripts/check-pages.js` đạt. Trên bản preview tại `/folio-v2/`, tải đủ 45 tệp với HTTP 200 và đối chiếu từng byte với bản build. Chưa triển khai GitHub Pages.
+
+## 7 · Cách dùng từ và luyện đặt câu ngày 24/12/2026
+
+Thư viện tăng từ 2.303 lên 2.453 mục và từ 55 lên 67 chủ đề. A1 tăng từ 1.150 lên 1.215 mục, A2 từ 1.153 lên 1.238 mục. Giữ nguyên 1.767 từ, 536 cụm từ và 32 bài ngữ pháp. Sau khi rà soát 536 cụm, số mục phân loại lại là **0**. Xem [các trường hợp dễ trùng](DUPLICATES.md#đối-chiếu-cấu-trúc-vận-dụng).
+
+| Nhóm cấu trúc | A1 | A2 | Tổng |
+|---|---:|---:|---:|
+| Cấu trúc động từ | 12 | 18 | 30 |
+| Giới từ đi kèm | 10 | 14 | 24 |
+| Cách kết hợp từ | 12 | 17 | 29 |
+| Cấu trúc tính từ | 9 | 12 | 21 |
+| Mẫu câu thông dụng | 12 | 14 | 26 |
+| Cụm giới từ | 10 | 10 | 20 |
+| **Tổng** | **65** | **85** | **150** |
+
+Folio tự biên soạn 150 cấu trúc và 300 ví dụ có bản dịch. A1 và A2 là mức đề xuất. Có 169 mục cũ được bổ sung liên kết hoặc chú giải, trong đó 20 mục có nội dung biên soạn riêng. Người học có thể mở chi tiết từ `prepare` để so sánh ba cách dùng hoặc tìm công thức `prepare + to + verb`.
+
+### Phạm vi thay đổi
+
+- `Folio_Patterns_A1.tsv`, `Folio_Patterns_A2.tsv`, `src/content/{patterns,usage}.js` và `src/services/{patterns,content}.js` cung cấp dữ liệu, kiểm tra trùng, tham chiếu hai chiều và công thức.
+- `src/features/vocabulary/` thêm `Application.jsx`, cập nhật thư viện, chi tiết từ, Flashcard, bài luyện và học kết hợp. `src/services/{application,library,combined}.js` xử lý năm dạng bài, tìm kiếm và lọc. Các trang dùng chung bộ lọc và Sổ tay cũ.
+- `Folio_Grammar_A1.json`, `Folio_Grammar_A2.json` và `src/features/grammar/` thêm bảng so sánh, lỗi thường gặp và 25 câu phân biệt. A1 · 13 có 11 câu về lượng từ và danh từ không đếm được. A2 · 13 có 8 câu về bổ ngữ của động từ, gồm các cặp với need và prepare. A1 · 04, 08, 10, 14 và A2 · 04, 14 bổ sung từ loại, tân ngữ, câu hỏi, giới từ và nối ý. Giữ đủ 160 câu luyện tập và 64 câu cuối bài cùng điều kiện hoàn thành cũ.
+- `src/database/{catalog,study,backup}.js` nạp danh mục, giữ dạng bài, câu dịch chờ đối chiếu và kết quả phân biệt khi sao lưu. `scripts/validate-content.js`, `src/tests/` và `e2e/` kiểm tra dữ liệu, nâng cấp, các chế độ và giao diện. Hướng dẫn nằm trong `README.md`, `DEPLOYMENT.md` và `DUPLICATES.md`.
+
+### Bảo toàn dữ liệu và kiểm thử
+
+- Giữ `folio-v2-db` ở Dexie v1 và định dạng sao lưu v1. Tám nguồn nội dung có mã SHA-256 riêng. Giao dịch cập nhật danh mục chỉ mở bốn bảng nội dung và phiên bản. Các trường bổ sung là tùy chọn. Giữ nguyên ID cũ và thuật toán FSRS.
+- Dùng hồ sơ Chromium cách ly, mở bản production 2.303 mục, tạo ghi chú, lưu thẻ, tự đánh giá, làm bài, đổi âm lượng và xuất bản sao lưu. Mở bản mới tại cùng địa chỉ. Bảy bảng cá nhân khớp hoàn toàn, bao gồm ba phiên học. Toàn bộ ID và trường cũ của mục, chủ đề, bài học được giữ nguyên. Tải lại lần hai không ghi trùng. Khôi phục bản sao lưu cũ thành công.
+- Lint, Prettier, kiểm tra dữ liệu và build đạt. Vitest đạt 54/54 và Playwright Chromium đạt 85/85 trên Vite preview, gồm bảy kích thước từ 360×800 đến 1920×1080. Đã kiểm tra cả bảy chế độ cũ, năm dạng vận dụng, tìm kiếm, nhiều chủ đề, Sổ tay, lịch ôn, tải lại và liên kết sâu.
+- `node scripts/check-pages.js` đạt. Cả 46 tệp dưới `/folio-v2/` trả HTTP 200 và khớp từng byte với `dist/`. Chưa push hoặc triển khai GitHub Pages.
+
+### Giới hạn
+
+Các câu điền và sửa lỗi dùng đáp án mẫu cùng biến thể đã khai báo. Bài sắp xếp dùng trật tự câu mẫu. Bài dịch do người học tự đối chiếu trước khi ghi điểm. Kiểm thử trình duyệt tự động chạy trên Chromium, chưa kiểm tra thiết bị Safari hoặc Firefox thực tế.

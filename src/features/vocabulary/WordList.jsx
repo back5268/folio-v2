@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import {
   Bookmark,
   TextCursorInput,
+  PenLine,
   NotebookPen,
   Layers,
   SpellCheck,
@@ -16,6 +17,7 @@ import { db, editEntry } from '../../database/db'
 import { useFolio, onFailure, notify } from '../../stores/useFolio'
 import { kinds } from '../../services/library'
 import { blankPrompt } from '../../services/combined'
+import { activities } from '../../services/application'
 import { stats } from '../../services/practice'
 import { modes, useStart } from './launch'
 
@@ -27,23 +29,25 @@ const icons = {
   matching: Grid2x2,
   test: ClipboardCheck,
   blank: TextCursorInput,
+  usage: PenLine,
 }
 export function PracticeBar({ words, lib, topic = 'notebook', group = null, size }) {
   const start = useStart()
   const blanks = words.filter(blankPrompt)
+  const patterns = words.filter((w) => w.practice)
   return (
     <div className="row modes">
       {Object.entries(modes).map(([id, title]) => {
         const Icon = icons[id]
-        const blank = id === 'blank'
-        if (blank && !blanks.length) return null
+        const subset = id === 'blank' ? blanks : id === 'usage' ? patterns : null
+        if (subset && !subset.length) return null
         return (
           <button
             className={'btn ' + (id === 'flashcards' ? '' : 'secondary')}
             key={id}
             onClick={() =>
-              start(topic, blank ? blanks : words, id, {
-                group: blank ? null : group,
+              start(topic, subset ?? words, id, {
+                group: subset && (id === 'blank' || subset.length !== words.length) ? null : group,
                 size,
                 status: lib.status,
                 entries: lib.entries,
@@ -52,7 +56,7 @@ export function PracticeBar({ words, lib, topic = 'notebook', group = null, size
           >
             <Icon />
             {title}
-            {blank && ' (' + blanks.length + ')'}
+            {subset && ' (' + subset.length + ')'}
           </button>
         )
       })}
@@ -60,7 +64,7 @@ export function PracticeBar({ words, lib, topic = 'notebook', group = null, size
   )
 }
 export const toggleSave = (id) => editEntry(id, (row) => ({ saved: !row.saved })).catch(onFailure)
-export function SaveButton({ word, active }) {
+export function SaveButton({ word, active, conceal = false }) {
   const saved = useLiveQuery(
     () => (active == null ? db.entries.get(word.id).then((row) => !!row?.saved) : active),
     [word.id, active],
@@ -68,7 +72,7 @@ export function SaveButton({ word, active }) {
   const pressed = !!(active ?? saved)
   return (
     <IconButton
-      label={(pressed ? 'Bỏ lưu' : 'Lưu vào Sổ tay') + ' · ' + word.en}
+      label={(pressed ? 'Bỏ lưu' : 'Lưu vào Sổ tay') + (conceal ? '' : ' · ' + word.en)}
       className="save"
       aria-pressed={pressed}
       onClick={() => toggleSave(word.id)}
@@ -127,6 +131,77 @@ function ItemInfo({ word }) {
   )
 }
 export function WordDetails({ word, onClose }) {
+  const [path, visit] = useState([word])
+  const active = path.at(-1)
+  return (
+    <Details
+      key={active.id}
+      word={active}
+      onClose={onClose}
+      follow={(item) => visit([...path, item])}
+      previous={path.length > 1 ? () => visit(path.slice(0, -1)) : null}
+    />
+  )
+}
+
+function Usage({ word, follow }) {
+  const byId = useFolio((s) => s.catalog.byId)
+  const related = word.relatedItemIds?.map((id) => byId[id]) ?? []
+  const examples = [...(word.examples ?? [])]
+  if (word.example && !examples.some(([en]) => en === word.example))
+    examples.unshift([word.example, word.translation])
+  return (
+    <div className="usage">
+      {word.formula && <div className="usage-rule">{word.formula}</div>}
+      {word.usage && <p>{word.usage}</p>}
+      {examples.map(([en, vi]) => (
+        <div className="usage-example" key={en}>
+          <div>
+            <span lang="en">{en}</span>
+            {vi && <small>{vi}</small>}
+          </div>
+          <AudioButton text={en} sentence />
+        </div>
+      ))}
+      {word.wordFamily?.length > 0 && (
+        <section>
+          <b>Họ từ</b>
+          {word.wordFamily.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </section>
+      )}
+      {related.length > 0 && (
+        <section>
+          <b>{word.contentType === 'pattern' ? 'Mục liên quan' : 'Cách dùng và kết hợp từ'}</b>
+          {related.map((item) => (
+            <button type="button" key={item.id} className="related" onClick={() => follow(item)}>
+              <strong lang="en">{item.en}</strong> <span>›</span>
+              {item.formula && <small>{item.formula}</small>}
+              {word.contentType === 'word' && item.practice && (
+                <small lang="en">{item.example}</small>
+              )}
+            </button>
+          ))}
+        </section>
+      )}
+      {word.commonMistakes?.length > 0 && (
+        <section>
+          <b>Lỗi thường gặp</b>
+          {word.commonMistakes.map((line) => {
+            const [wrong, right] = line.split(' → ')
+            return (
+              <p key={line}>
+                <s className="error">{wrong}</s> → <span className="success">{right}</span>
+              </p>
+            )
+          })}
+        </section>
+      )}
+    </div>
+  )
+}
+function Details({ word, onClose, follow, previous }) {
   const id = word.id
   const data = useLiveQuery(
     async () => ({
@@ -144,7 +219,12 @@ export function WordDetails({ word, onClose }) {
   const status = stats(entry, card)
   const change = (patch) => editEntry(id, patch).catch(onFailure)
   return (
-    <Dialog title={word.en} onClose={onClose}>
+    <Dialog title={word.en} onClose={onClose} className="item-details">
+      {previous && (
+        <button className="text-link" onClick={previous}>
+          ← Quay lại mục trước
+        </button>
+      )}
       <div className="between">
         <span>
           <ItemInfo word={word} /> {word.ipa?.[accent] || ''}
@@ -155,8 +235,7 @@ export function WordDetails({ word, onClose }) {
         </div>
       </div>
       <h3 className="my-2">{word.meaning}</h3>
-      {word.example && <p>{word.example}</p>}
-      {word.translation && <p>{word.translation}</p>}
+      <Usage word={word} follow={follow} />
       {word.notes && <small className="block my-2">{word.notes}</small>}
       <small>
         {status.label}
@@ -199,6 +278,7 @@ export function WordDetails({ word, onClose }) {
             <p key={a.id}>
               <small>
                 {new Date(a.at).toLocaleString('vi-VN')} · {modes[a.mode]}
+                {a.activity && ' · ' + activities[a.activity]}
               </small>
               <br />
               <span className={a.correct ? 'success' : 'error'}>
@@ -242,6 +322,7 @@ export function WordList({ words, lib, selected, select, offset = 0, onMore }) {
               </span>
               <span>
                 {w.meaning}
+                {w.formula && <small>{w.formula}</small>}
                 {e.note && <small className="note-line">{e.note}</small>}
               </span>
               <small>{lib.status(w.id).label}</small>

@@ -123,6 +123,7 @@ export function planWords(words, { size, order }, lib) {
 }
 
 export function blankPrompt(word) {
+  if (word.practice) return word.practice.before + '_____' + word.practice.after
   if (!word.example) return ''
   const token = word.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   const prompt = word.example.replace(

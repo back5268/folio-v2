@@ -49,11 +49,13 @@ function Ratings({ id, busy, onRate }) {
 function FlashFace({ word, back, flipped, reverse, accent, flip, details, note, topicName }) {
   const showEnglish = reverse === back
   const phrase = word.contentType === 'phrase'
-  const style = phrase
-    ? 'word phrase' + (word.en.length > 18 ? ' extended' : '')
-    : word.en.length > 9
-      ? 'word long'
-      : 'word'
+  const pattern = word.contentType === 'pattern'
+  const style =
+    phrase || pattern
+      ? 'word phrase' + (word.en.length > 18 ? ' extended' : '')
+      : word.en.length > 9
+        ? 'word long'
+        : 'word'
   return (
     <div
       className={'paper card-face flash-face ' + (back ? 'back' : '')}
@@ -69,8 +71,8 @@ function FlashFace({ word, back, flipped, reverse, accent, flip, details, note, 
           </span>
         )}
         <div className="ml-auto flex">
-          <AudioButton text={word.en} />
-          <SaveButton word={word} />
+          {(showEnglish || back) && <AudioButton text={word.en} />}
+          <SaveButton word={word} conceal={!showEnglish && !back} />
         </div>
       </div>
       <div className={'flash-body ' + (back ? 'answer-face' : '')}>
@@ -85,6 +87,7 @@ function FlashFace({ word, back, flipped, reverse, accent, flip, details, note, 
         {showEnglish && word.ipa?.[accent] && <p className="ipa">{word.ipa[accent]}</p>}
         {back && (
           <>
+            {word.formula && <div className="card-formula">{word.formula}</div>}
             {word.example && (
               <div className="example-line">
                 <span lang="en">{word.example}</span>

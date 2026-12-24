@@ -470,6 +470,38 @@
     },
     {
       "id": "folio-vn-a1-04",
+      "extension": {
+        "comparisonRows": [
+          [
+            "a/an + adjective + noun",
+            "Chọn mạo từ theo âm mở đầu của từ ngay sau nó. Tính từ đứng trước danh từ.",
+            "a useful book / an interesting book"
+          ],
+          [
+            "Danh từ bổ nghĩa",
+            "Trong communication skills, communication là danh từ bổ nghĩa cho skills. Dùng communicate khi cần một động từ.",
+            "We communicate well. / We need good communication skills."
+          ]
+        ],
+        "pitfalls": [
+          [
+            "communicate skills",
+            "communication skills"
+          ]
+        ],
+        "checks": [
+          {
+            "id": "a1-04-noun",
+            "prompt": "We need good ___ skills.",
+            "options": [
+              "communicate",
+              "communication"
+            ],
+            "answer": "communication",
+            "explanation": "Dùng danh từ để gọi tên loại kỹ năng."
+          }
+        ]
+      },
       "title": "A1 · 04 — Mạo từ",
       "subtitle": "a/an + danh từ đếm được số ít • the + danh từ xác định",
       "group": "A1 · Ngữ pháp nền tảng",
@@ -1094,6 +1126,39 @@
     },
     {
       "id": "folio-vn-a1-08",
+      "extension": {
+        "comparisonRows": [
+          [
+            "S + V + object",
+            "Một số động từ nhận tân ngữ trực tiếp. Với she, he hoặc it, chú ý đuôi của động từ.",
+            "She needs a ticket. / I need a ticket."
+          ],
+          [
+            "S + V + person + thing",
+            "Sau give, có thể đặt người nhận trước vật được trao hoặc đặt vật trước to.",
+            "He gives me a book. / He gives a book to me."
+          ]
+        ],
+        "pitfalls": [
+          [
+            "She need a map.",
+            "She needs a map."
+          ]
+        ],
+        "checks": [
+          {
+            "id": "a1-08-object",
+            "prompt": "She gives ___ a pen.",
+            "options": [
+              "I",
+              "me",
+              "my"
+            ],
+            "answer": "me",
+            "explanation": "Sau gives cần đại từ làm tân ngữ."
+          }
+        ]
+      },
       "title": "A1 · 08 — Hiện tại đơn",
       "subtitle": "I/you/we/they + V • he/she/it + V-s/es",
       "group": "A1 · Ngữ pháp nền tảng",
@@ -1420,6 +1485,39 @@
     },
     {
       "id": "folio-vn-a1-10",
+      "extension": {
+        "comparisonRows": [
+          [
+            "How often / How long / How far",
+            "Phân biệt tần suất, thời lượng và khoảng cách.",
+            "How often do you swim? / How long does it take? / How far is it?"
+          ],
+          [
+            "What ... like?",
+            "Hỏi đặc điểm bằng be và like. Để hỏi sở thích, dùng do và động từ like.",
+            "What is she like? / What does she like?"
+          ]
+        ],
+        "pitfalls": [
+          [
+            "How much does it costs?",
+            "How much does it cost?"
+          ]
+        ],
+        "checks": [
+          {
+            "id": "a1-10-frequency",
+            "prompt": "___ do you exercise? Twice a week.",
+            "options": [
+              "How far",
+              "How often",
+              "How long"
+            ],
+            "answer": "How often",
+            "explanation": "Twice a week nói về số lần trong tuần."
+          }
+        ]
+      },
       "title": "A1 · 10 — Câu hỏi có từ để hỏi",
       "subtitle": "Wh-word + be + chủ ngữ … ? • Wh-word + do/does + chủ ngữ + V … ?",
       "group": "A1 · Ngữ pháp nền tảng",
@@ -1909,6 +2007,188 @@
     },
     {
       "id": "folio-vn-a1-13",
+      "extension": {
+        "comparisonRows": [
+          [
+            "some / any",
+            "Với danh từ số nhiều hoặc không đếm được. Some thường dùng khi khẳng định, mời hoặc xin. Any thường dùng trong câu hỏi trung tính và câu phủ định.",
+            "Would you like some tea? / We don’t have any milk."
+          ],
+          [
+            "much / many",
+            "Much hỏi lượng không đếm được. Many hỏi số vật đếm được ở số nhiều. Cả hai cũng hay gặp trong câu phủ định.",
+            "How much water do we need? / How many cups do we need?"
+          ],
+          [
+            "a few / few",
+            "Đi với số nhiều. A few là có một vài, vẫn dùng được. Few nhấn mạnh số lượng ít hơn mong đợi.",
+            "I have a few friends here. / Few people came to the party."
+          ],
+          [
+            "a little / little",
+            "Đi với danh từ không đếm được. A little nhấn mạnh vẫn còn một ít, little nhấn mạnh hầu như không còn.",
+            "We have a little time for tea. / We have little time left."
+          ],
+          [
+            "a lot of",
+            "Dùng tự nhiên trong câu khẳng định với cả danh từ số nhiều và không đếm được. Động từ chia theo danh từ sau of.",
+            "A lot of students are here. / A lot of water is wasted."
+          ],
+          [
+            "enough",
+            "Đặt trước danh từ nhưng sau tính từ. Dùng not enough khi thiếu.",
+            "We have enough chairs. / The room isn’t big enough."
+          ],
+          [
+            "advice, information, furniture",
+            "Đây là danh từ không đếm được, thường đi với động từ số ít. Dùng piece hoặc pieces để đếm từng đơn vị.",
+            "This advice is helpful. / I need two pieces of information."
+          ],
+          [
+            "money, water",
+            "Đếm đơn vị tiền hay vật chứa thay cho money và water.",
+            "How much money is left? / We need three bottles of water."
+          ]
+        ],
+        "pitfalls": [
+          [
+            "a few advices",
+            "some advice"
+          ],
+          [
+            "many furniture",
+            "a lot of furniture"
+          ],
+          [
+            "informations",
+            "information"
+          ],
+          [
+            "enough warm",
+            "warm enough"
+          ]
+        ],
+        "checks": [
+          {
+            "id": "a1-13-offer",
+            "prompt": "Would you like ___ fruit?",
+            "options": [
+              "a few",
+              "some",
+              "many"
+            ],
+            "answer": "some",
+            "explanation": "Lời mời lịch sự thường dùng some. Fruit ở đây chỉ trái cây nói chung."
+          },
+          {
+            "id": "a1-13-any",
+            "prompt": "There isn’t ___ water in this bottle.",
+            "options": [
+              "many",
+              "any",
+              "a few"
+            ],
+            "answer": "any",
+            "explanation": "Câu phủ định với water dùng any để nói không còn chút nào."
+          },
+          {
+            "id": "a1-13-many",
+            "prompt": "How ___ chairs do we need?",
+            "options": [
+              "many",
+              "much"
+            ],
+            "answer": "many",
+            "explanation": "Chairs là danh từ đếm được số nhiều."
+          },
+          {
+            "id": "a1-13-much",
+            "prompt": "How ___ money do you have?",
+            "options": [
+              "many",
+              "much"
+            ],
+            "answer": "much",
+            "explanation": "Money chỉ lượng tiền, dù ta có thể đếm từng đồng."
+          },
+          {
+            "id": "a1-13-a-few",
+            "prompt": "We still have ___ eggs, so we can make an omelette.",
+            "options": [
+              "a little",
+              "a few",
+              "much"
+            ],
+            "answer": "a few",
+            "explanation": "Eggs đếm được và vẫn còn đủ để làm món ăn."
+          },
+          {
+            "id": "a1-13-few",
+            "prompt": "___ people came. We expected fifty, but only two arrived.",
+            "options": [
+              "Few",
+              "A little",
+              "Little"
+            ],
+            "answer": "Few",
+            "explanation": "Số người ít hơn mong đợi. Few đi với people."
+          },
+          {
+            "id": "a1-13-little",
+            "prompt": "There is very ___ time left. Hurry!",
+            "options": [
+              "few",
+              "little",
+              "a little"
+            ],
+            "answer": "little",
+            "explanation": "Very little chỉ lượng thời gian gần như không còn."
+          },
+          {
+            "id": "a1-13-a-little",
+            "prompt": "We have ___ milk left, just enough for your coffee.",
+            "options": [
+              "a little",
+              "a few",
+              "many"
+            ],
+            "answer": "a little",
+            "explanation": "Milk không đếm được và vẫn còn một ít để dùng."
+          },
+          {
+            "id": "a1-13-lot",
+            "prompt": "We bought ___ furniture for our flat.",
+            "options": [
+              "many",
+              "a lot of",
+              "a few"
+            ],
+            "answer": "a lot of",
+            "explanation": "A lot of dùng được với furniture. Không thêm s vào furniture."
+          },
+          {
+            "id": "a1-13-enough",
+            "prompt": "This bag is ___ for all my books.",
+            "options": [
+              "enough big",
+              "big enough"
+            ],
+            "answer": "big enough",
+            "explanation": "Enough đứng sau tính từ big nhưng đứng trước danh từ."
+          },
+          {
+            "id": "a1-13-advice",
+            "prompt": "Can I give you ___?",
+            "options": [
+              "an advice",
+              "a few advices",
+              "a piece of advice"
+            ],
+            "answer": "a piece of advice",
+            "explanation": "Đếm lời khuyên bằng piece, giữ nguyên advice."
+          }
+        ]
+      },
       "title": "A1 · 13 — Danh từ đếm được và lượng từ",
       "subtitle": "many + số nhiều • much + không đếm được • some/any + danh từ",
       "group": "A1 · Ngữ pháp nền tảng",
@@ -2072,6 +2352,39 @@
     },
     {
       "id": "folio-vn-a1-14",
+      "extension": {
+        "comparisonRows": [
+          [
+            "arrive at / arrive in",
+            "At dùng cho điểm cụ thể. In dùng khi đến một thành phố hoặc quốc gia.",
+            "arrive at the station / arrive in Canada"
+          ],
+          [
+            "get to / get home",
+            "Có to trước địa điểm, bỏ to trước home, here và there khi chúng chỉ hướng.",
+            "get to school / get home"
+          ]
+        ],
+        "pitfalls": [
+          [
+            "arrive to the station",
+            "arrive at the station"
+          ]
+        ],
+        "checks": [
+          {
+            "id": "a1-14-destination",
+            "prompt": "We arrived ___ Tokyo at noon.",
+            "options": [
+              "in",
+              "to",
+              "on"
+            ],
+            "answer": "in",
+            "explanation": "Tokyo là thành phố nên dùng in."
+          }
+        ]
+      },
       "title": "A1 · 14 — Giới từ thời gian và nơi chốn",
       "subtitle": "at + giờ • on + ngày • in + tháng/năm",
       "group": "A1 · Ngữ pháp nền tảng",

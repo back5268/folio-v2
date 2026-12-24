@@ -31,6 +31,9 @@ export function CombinedHeading({ session, words, catalog, change, configure, bu
       <div className="combined-tools">
         <ModeSelect
           allowBlank={allowBlank}
+          allowUsage={
+            words.every((w) => w.practice) && remaining.every((id) => catalog.byId[id].practice)
+          }
           mode={session.mode}
           disabled={busy}
           onChange={switchMode}

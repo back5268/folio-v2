@@ -32,7 +32,10 @@ export default function Study() {
     [topicId, mode, state?.run],
   )
   if (saved === undefined) return <Loading />
-  if ((!saved?.plan && !Object.hasOwn(modes, mode)) || (!saved && (!topic || mode === 'blank')))
+  if (
+    (!saved?.plan && !Object.hasOwn(modes, mode)) ||
+    (!saved && (!topic || (['usage', 'blank'].includes(mode) && topic.contentType !== 'pattern')))
+  )
     return (
       <Empty title="Chưa có nhóm học">
         <Link to={back}>Chọn nhóm</Link>
@@ -113,7 +116,10 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
   }
   function restart(list, opts = {}) {
     show(40)
-    update(createSession(session.topicId, mode, list, catalog, opts), 'new')
+    update(
+      { ...createSession(session.topicId, mode, list, catalog, opts), activity: session.activity },
+      'new',
+    )
   }
   const undoButton = session.lastRated && (
     <button className="text-link" disabled={busy} onClick={() => update({}, 'undo')}>
@@ -210,6 +216,12 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
                           ? 'Đúng'
                           : 'Bạn đã trả lời “' + a?.value + '”'}
                   </p>
+                  {a && w.practice && (
+                    <p className="result-usage">
+                      {['translation', 'order'].includes(a.activity) ? w.examples[1][0] : w.example}{' '}
+                      · {w.usage}
+                    </p>
+                  )}
                   {session.questions?.[i]?.type === 'write' && (
                     <PhraseCorrection word={w} answer={a} />
                   )}

@@ -59,8 +59,9 @@ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 
 Playwright tự khởi động preview riêng ở cổng 4188 khi không đặt `FOLIO_DEV` hoặc `FOLIO_BASE_URL`. Lệnh cuối mở [bản build ở cổng 4173](http://127.0.0.1:4173/folio-v2/). Dừng bằng Ctrl+C sau khi kiểm tra. Dùng `npm run dev` để phát triển ở đường dẫn gốc `/`.
 
-- Mở Từ vựng trên màn hình rộng và hẹp. Kiểm tra 16 tranh chủ đề, lật thẻ, lưu từ, ghi chú, tự đánh giá rồi tải lại. Kiểm tra lại Sổ tay và hạn ôn.
-- [catalog.js](src/database/catalog.js) nhập `Oxford_A1.tsv`, `Folio_Grammar_A1.json` và `Folio_Grammar_A2.json` khi build. Giữ UTF-8. Dữ liệu đi kèm JavaScript, không cần chép ba tệp vào `public/`. Đối chiếu 900 từ A1, 16 chủ đề, 16 bài A1, 16 bài A2 và 224 câu hỏi (160 luyện tập, 64 cuối bài).
+- Mở Từ vựng trên màn hình rộng và hẹp. Kiểm tra tranh chủ đề ở cả ba loại nội dung, lật thẻ, lưu từ, ghi chú, tự đánh giá rồi tải lại. Kiểm tra lại Sổ tay và hạn ôn.
+- [catalog.js](src/database/catalog.js) và [patterns.js](src/content/patterns.js) nhập sáu tệp TSV cùng hai tệp ngữ pháp JSON khi build. Giữ UTF-8. Vite đóng gói dữ liệu cùng JavaScript. Kiểm tra đủ 1.767 từ, 536 cụm từ và 150 cấu trúc trong 67 chủ đề. Có 32 bài ngữ pháp với 160 câu luyện tập, 64 câu cuối bài và 25 câu phân biệt bổ sung.
+- Tải lại trực tiếp `#/vocabulary/a2-pattern-01/usage` dưới đường dẫn gốc `/folio-v2/`. Mở **Dịch câu**, đối chiếu, tải lại và kiểm tra câu đã nhập trước khi tự đánh giá.
 - Xem **DevTools → Console** và **Network**. Kiểm tra JavaScript, CSS, phông chữ, biểu tượng và tranh. [check-pages.js](scripts/check-pages.js) kiểm tra đường dẫn HTML/CSS và chặn tệp ngoài danh sách xuất bản, kể cả bản sao JSON. Nếu chủ động thêm loại tài nguyên mới, kiểm tra nội dung trước khi mở rộng danh sách.
 
 ## Cập nhật repository

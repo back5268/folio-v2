@@ -226,6 +226,11 @@ function Library({ lib }) {
           </button>
         ))}
       </div>
+      {contentType === 'pattern' && (
+        <small className="pattern-source">
+          Folio biên soạn · {level} là mức gợi ý. Chọn một nhóm để luyện đặt câu.
+        </small>
+      )}
       {!selecting &&
         combined.map((s) => (
           <CombinedNotice
@@ -284,7 +289,7 @@ function Library({ lib }) {
         <Search
           value={query}
           setValue={setQuery}
-          placeholder={selecting ? 'Tìm chủ đề…' : 'Tìm chủ đề, từ hoặc nghĩa…'}
+          placeholder={selecting ? 'Tìm chủ đề…' : 'Tìm từ, nghĩa, chủ đề, công thức…'}
         />
         <div className="segments">
           {[
@@ -302,7 +307,7 @@ function Library({ lib }) {
           ))}
         </div>
       </div>
-      {['word', 'phrase'].map((kind) => {
+      {['word', 'phrase', 'pattern'].map((kind) => {
         const group = visible.filter((t) => t.contentType === kind)
         return (
           group.length > 0 && (

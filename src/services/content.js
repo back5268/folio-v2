@@ -1,3 +1,4 @@
+import { addPatterns } from './patterns.js'
 import { normalize, gradeText } from './practice.js'
 
 // Import guards for the supplied releases. The UI counts the actual records.
@@ -17,7 +18,7 @@ const valid = (value) =>
   !value.includes('\0') &&
   !/\uFFFD|Ã[\x80-\xbf]|áº|á»/.test(value)
 const tokens = (s) => gradeText(s).split(' ').sort().join(' ')
-export function readContent(sources, grammar, phrases = {}) {
+export function readContent(sources, grammar, phrases = {}, patterns) {
   const words = [],
     topics = [],
     lessons = [],
@@ -163,9 +164,34 @@ export function readContent(sources, grammar, phrases = {}) {
           check(tokens(q.prompt.split('/').join(' ')) === tokens(q.answer), q.id)
         types[q.type]++
       }
+      if (l.extension) {
+        const { comparisonRows, pitfalls, checks } = l.extension
+        check(
+          comparisonRows.length &&
+            comparisonRows.every((row) => row.length === 3 && row.every(valid)) &&
+            pitfalls.length &&
+            pitfalls.every((row) => row.length === 2 && row.every(valid)) &&
+            checks.length,
+          l.id,
+        )
+        for (const q of checks) {
+          unique(q.id)
+          check(
+            q.prompt.includes('___') &&
+              q.options.every(valid) &&
+              q.options.length >= 2 &&
+              new Set(q.options).size === q.options.length &&
+              q.options.includes(q.answer) &&
+              valid(q.explanation),
+            q.id,
+          )
+        }
+      }
       lessons.push(l)
     }
   }
   check(types.choice === 128 && types.order === 32 && types.translation === 64, '224 câu hỏi')
-  return { words, topics, lessons, types }
+  const catalog = { words, topics, lessons, types }
+  if (patterns) addPatterns(catalog, patterns, check)
+  return catalog
 }

@@ -638,3 +638,51 @@ kbd {
     font-size: 0.88rem;
   }
 }
+
+.card-formula {
+  font-size: 0.95rem;
+  color: var(--brand);
+  font-weight: 600;
+  margin-block: 4px;
+}
+.flash-body.answer-face:has(.card-formula) h1 {
+  font-size: clamp(1.4rem, 3vw, 2.25rem);
+}
+.application .prompt {
+  text-wrap: balance;
+}
+.application .usage-example {
+  margin-block: 14px;
+}
+.application-hint,
+.result-usage {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-block: 8px;
+}
+.exercise-usage {
+  width: 100%;
+  line-height: 1.65;
+}
+.application .verdict {
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.application select {
+  max-width: 100%;
+}
+@media (max-width: 580px) {
+  .flash-body:has(.card-formula) .example-line {
+    font-size: 1rem;
+  }
+  .flash-body .card-formula {
+    font-size: 0.83rem;
+  }
+  .flash-body:has(.card-formula) p {
+    font-size: 0.85rem;
+  }
+  .application select {
+    font-size: 0.86rem;
+    max-width: calc(100% - 58px);
+  }
+}

@@ -34,7 +34,7 @@ export function createSession(topicId, mode, words, catalog, opts = {}) {
   else if (!['flashcards', 'list'].includes(mode))
     session.questions = makeQuestions(
       ordered,
-      mode === 'blank' ? 'writing' : mode,
+      ['blank', 'usage'].includes(mode) ? 'writing' : mode,
       words,
       catalog.words,
     )
@@ -51,11 +51,12 @@ export function beginCombined(lib, words, { topicIds, size, order, filter, mode 
   })
 }
 
-export function nextCombined(catalog, { id, plan, mode, size }) {
+export function nextCombined(catalog, { id, plan, mode, size, activity }) {
   const n = size || plan.remaining.length
   const words = plan.remaining.slice(0, n).map((id) => catalog.byId[id])
   return {
     ...createSession('combined', mode, words, catalog, { size }),
+    activity,
     id: id ?? combinedKey(catalog.topics, plan.topicIds),
     plan: { ...plan, remaining: plan.remaining.slice(n) },
     views: {},
@@ -66,6 +67,7 @@ export function repeatCombined(catalog, session, words, mode = session.mode) {
   return {
     ...createSession('combined', mode, words, catalog, { size: session.size, root: session.root }),
     id: session.id,
+    activity: session.activity,
     plan: session.plan,
     views: {},
   }

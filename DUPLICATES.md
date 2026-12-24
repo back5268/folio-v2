@@ -1,6 +1,6 @@
 # Đối chiếu từ vựng và cụm từ Folio A1, A2
 
-Cả bốn tệp TSV dùng UTF-8 không BOM, xuống dòng LF và phân cột bằng tab. Dòng 1 là tên cột. Mỗi dòng sau đó là một mục học. Tất cả các dòng có đủ cột, không có ô trống. Các cột chung gồm `word`, `meaning`, `partOfSpeech`, `topic`, `level`, `deck`.
+Bốn tệp TSV từ vựng và cụm từ dưới đây dùng UTF-8 không BOM, xuống dòng LF và phân cột bằng tab. Dòng 1 là tên cột. Mỗi dòng sau đó là một mục học. Tất cả các dòng có đủ cột, không có ô trống. Các cột chung gồm `word`, `meaning`, `partOfSpeech`, `topic`, `level`, `deck`.
 
 | Tệp | Loại | Mục | Chủ đề | Cột bổ sung |
 |---|---|---:|---:|---|
@@ -9,7 +9,20 @@ Cả bốn tệp TSV dùng UTF-8 không BOM, xuống dòng LF và phân cột b�
 | Folio_Phrases_A1.tsv | Cụm từ | 250 | 12 | example, notes |
 | Folio_Phrases_A2.tsv | Cụm từ | 286 | 11 | example, notes |
 
-Hai bộ Oxford có cùng tên chủ đề theo thứ tự. Hai bộ cụm từ có cách phân nhóm riêng. Mỗi chủ đề được định danh theo bộ và cấp độ. Các mục Oxford gồm nhiều tiếng, như *ice cream* hay *according to*, tiếp tục thuộc bộ từ vựng. Tệp cụm từ ghi rõ cấp độ mang tính tham khảo. Không tệp nào cung cấp IPA hay bản dịch câu ví dụ.
+Hai bộ Oxford có cùng tên chủ đề theo thứ tự. Hai bộ cụm từ có cách phân nhóm riêng. Mỗi chủ đề được định danh theo bộ và cấp độ. Các mục Oxford gồm nhiều tiếng, như *ice cream* hay *according to*, tiếp tục thuộc bộ từ vựng. Tệp cụm từ ghi rõ cấp độ mang tính tham khảo. Bốn tệp trên không cung cấp IPA hay bản dịch câu ví dụ.
+
+## Đối chiếu cấu trúc vận dụng
+
+Đã rà soát 250 cụm A1 và 286 cụm A2. Giữ nguyên phân loại và ID của cả 536 cụm. Hai tệp `Folio_Patterns_*.tsv` bổ sung 150 cấu trúc có 300 ví dụ kèm bản dịch. Bộ đọc kiểm tra trùng cách viết với cả bốn tệp ở trên và giữa hai mức mới. Việc phân biệt hai cách dùng gần nhau còn dựa vào nghĩa, vị trí tân ngữ và ví dụ.
+
+| Mục có sẵn | Cách xử lý |
+|---|---|
+| `because of`, `instead of` | Giữ ID từ vựng cũ, thêm công thức, ví dụ và lỗi thường gặp. |
+| `need to`, `a piece of advice`, `be interested in`, `look forward to` | Bổ sung chi tiết trên ID cụm từ có sẵn. |
+| `stop doing something`, `try to do something` | Liên kết với `stop to do something`, `try doing something` để phân biệt ý nghĩa. |
+| `invite someone to`, `be ready for` | Giữ cụm chỉ sự kiện và thêm mẫu diễn đạt hành động theo sau bằng động từ. |
+| `explain to someone` | Liên kết mẫu nêu người nghe với công thức có đủ nội dung và người nhận, nhấn mạnh trật tự tân ngữ. |
+| `how much`, `what time`, `would like` | Giữ cụm ngắn và liên kết với mẫu câu hỏi hoàn chỉnh để luyện trợ động từ hoặc lời mời. |
 
 ## Trùng cách viết tiếng Anh
 
