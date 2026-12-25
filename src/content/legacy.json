@@ -1,0 +1,317 @@
+{
+  "lessons": {
+    "folio-vn-a1-01": {
+      "title": "A1 · 01 — Đại từ làm chủ ngữ"
+    },
+    "folio-vn-a1-02": {
+      "title": "A1 · 02 — Động từ be"
+    },
+    "folio-vn-a1-03": {
+      "title": "A1 · 03 — Câu hỏi và phủ định với be"
+    },
+    "folio-vn-a1-04": {
+      "title": "A1 · 04 — Mạo từ",
+      "checks": {
+        "a1-04-noun": ["communicate", "communication"]
+      }
+    },
+    "folio-vn-a1-05": {
+      "title": "A1 · 05 — Danh từ số nhiều"
+    },
+    "folio-vn-a1-06": {
+      "title": "A1 · 06 — Sở hữu"
+    },
+    "folio-vn-a1-07": {
+      "title": "A1 · 07 — Từ chỉ định"
+    },
+    "folio-vn-a1-08": {
+      "title": "A1 · 08 — Hiện tại đơn",
+      "checks": {
+        "a1-08-object": ["I", "me", "my"]
+      }
+    },
+    "folio-vn-a1-09": {
+      "title": "A1 · 09 — Do và does"
+    },
+    "folio-vn-a1-10": {
+      "title": "A1 · 10 — Câu hỏi có từ để hỏi",
+      "checks": {
+        "a1-10-frequency": ["How far", "How often", "How long"]
+      }
+    },
+    "folio-vn-a1-11": {
+      "title": "A1 · 11 — Trạng từ tần suất"
+    },
+    "folio-vn-a1-12": {
+      "title": "A1 · 12 — There is và there are"
+    },
+    "folio-vn-a1-13": {
+      "title": "A1 · 13 — Danh từ đếm được và lượng từ",
+      "checks": {
+        "a1-13-offer": ["a few", "some", "many"],
+        "a1-13-any": ["many", "any", "a few"],
+        "a1-13-many": ["many", "much"],
+        "a1-13-much": ["many", "much"],
+        "a1-13-a-few": ["a little", "a few", "much"],
+        "a1-13-few": ["Few", "A little", "Little"],
+        "a1-13-little": ["few", "little", "a little"],
+        "a1-13-a-little": ["a little", "a few", "many"],
+        "a1-13-lot": ["many", "a lot of", "a few"],
+        "a1-13-enough": ["enough big", "big enough"],
+        "a1-13-advice": ["an advice", "a few advices", "a piece of advice"]
+      }
+    },
+    "folio-vn-a1-14": {
+      "title": "A1 · 14 — Giới từ thời gian và nơi chốn",
+      "checks": {
+        "a1-14-destination": ["in", "to", "on"]
+      }
+    },
+    "folio-vn-a1-15": {
+      "title": "A1 · 15 — Can chỉ khả năng"
+    },
+    "folio-vn-a1-16": {
+      "title": "A1 · 16 — Hiện tại tiếp diễn"
+    },
+    "folio-vn-a2-01": {
+      "title": "A2 · 01 — Hiện tại đơn và tiếp diễn"
+    },
+    "folio-vn-a2-02": {
+      "title": "A2 · 02 — Quá khứ của be"
+    },
+    "folio-vn-a2-03": {
+      "title": "A2 · 03 — Quá khứ đơn"
+    },
+    "folio-vn-a2-04": {
+      "title": "A2 · 04 — Câu hỏi và phủ định quá khứ",
+      "checks": {
+        "a2-04-subject": ["happened", "did happened"]
+      }
+    },
+    "folio-vn-a2-05": {
+      "title": "A2 · 05 — Quá khứ tiếp diễn"
+    },
+    "folio-vn-a2-06": {
+      "title": "A2 · 06 — So sánh hơn"
+    },
+    "folio-vn-a2-07": {
+      "title": "A2 · 07 — So sánh nhất"
+    },
+    "folio-vn-a2-08": {
+      "title": "A2 · 08 — Dự định với going to"
+    },
+    "folio-vn-a2-09": {
+      "title": "A2 · 09 — Quyết định và lời hứa với will"
+    },
+    "folio-vn-a2-10": {
+      "title": "A2 · 10 — Hiện tại hoàn thành về trải nghiệm"
+    },
+    "folio-vn-a2-11": {
+      "title": "A2 · 11 — For và since"
+    },
+    "folio-vn-a2-12": {
+      "title": "A2 · 12 — Lời khuyên và nghĩa vụ"
+    },
+    "folio-vn-a2-13": {
+      "title": "A2 · 13 — Động từ theo sau bằng to hoặc -ing",
+      "checks": {
+        "a2-13-need-object": ["a key", "to a key", "for a key"],
+        "a2-13-need-action": ["leave", "to leave", "to leaving"],
+        "a2-13-event": ["to", "for", "at"],
+        "a2-13-action": ["for", "to", "at"],
+        "a2-13-ing": ["cook", "to cook", "cooking"],
+        "a2-13-preposition": ["meet", "meeting", "met"],
+        "a2-13-person": ["me to wait", "I to wait", "me wait"],
+        "a2-13-stop": ["to buy", "buy", "for buy"]
+      }
+    },
+    "folio-vn-a2-14": {
+      "title": "A2 · 14 — Nối ý bằng liên từ",
+      "checks": {
+        "a2-14-reason": ["because", "because of"]
+      }
+    },
+    "folio-vn-a2-15": {
+      "title": "A2 · 15 — Điều kiện loại một"
+    },
+    "folio-vn-a2-16": {
+      "title": "A2 · 16 — Mệnh đề quan hệ cơ bản"
+    }
+  },
+  "patterns": {
+    "A1:pattern:need-object": [1, "need something", "cần một thứ gì đó"],
+    "A1:pattern:prepare-object": [1, "prepare something", "chuẩn bị một thứ gì đó"],
+    "A1:pattern:improve-object": [1, "improve something", "cải thiện điều gì"],
+    "A1:pattern:explain-object": [1, "explain something", "giải thích điều gì"],
+    "A1:pattern:learn-action": [1, "learn to do something", "học cách làm gì"],
+    "A1:pattern:give-person": [1, "give someone something", "đưa cho ai thứ gì"],
+    "A1:pattern:show-person": [1, "show someone something", "cho ai xem thứ gì"],
+    "A1:pattern:buy-person": [1, "buy someone something", "mua cho ai thứ gì"],
+    "A1:pattern:ask-object": [1, "ask someone something", "hỏi ai điều gì"],
+    "A1:pattern:want-object": [1, "want something", "muốn có thứ gì"],
+    "A1:pattern:can-base": [1, "can do something", "có thể làm gì"],
+    "A1:pattern:use-purpose": [1, "use something to do something", "dùng thứ gì để làm gì"],
+    "A1:pattern:arrive-point": [2, "arrive at a place", "đến một địa điểm cụ thể"],
+    "A1:pattern:arrive-area": [2, "arrive in a city or country", "đến một thành phố hoặc quốc gia"],
+    "A1:pattern:get-place": [2, "get to a place", "đến được một nơi"],
+    "A1:pattern:ask-request": [2, "ask for something", "xin hoặc yêu cầu thứ gì"],
+    "A1:pattern:learn-topic": [2, "learn about something", "tìm hiểu về điều gì"],
+    "A1:pattern:write-person": [2, "write to someone", "viết thư cho ai"],
+    "A1:pattern:speak-person": [2, "speak to someone", "nói chuyện với ai"],
+    "A1:pattern:read-topic": [2, "read about something", "đọc về điều gì"],
+    "A1:pattern:come-person": [2, "come with someone", "đi cùng ai"],
+    "A1:pattern:play-person": [2, "play with someone", "chơi cùng ai"],
+    "A1:pattern:give-advice": [3, "give advice", "đưa ra lời khuyên"],
+    "A1:pattern:ask-advice": [3, "ask for advice", "xin lời khuyên"],
+    "A1:pattern:get-advice": [3, "get advice", "nhận được lời khuyên"],
+    "A1:pattern:some-advice": [3, "some advice", "một vài lời khuyên"],
+    "A1:pattern:do-best": [3, "do your best", "cố gắng hết sức"],
+    "A1:pattern:take-time": [3, "take your time", "cứ thong thả, đừng vội"],
+    "A1:pattern:make-tea": [3, "make tea", "pha trà"],
+    "A1:pattern:have-snack": [3, "have a snack", "ăn nhẹ"],
+    "A1:pattern:catch-bus": [3, "catch a bus", "đón được xe buýt"],
+    "A1:pattern:make-noise": [3, "make noise", "gây tiếng ồn"],
+    "A1:pattern:have-look": [3, "have a look", "xem qua"],
+    "A1:pattern:tell-story": [3, "tell a story", "kể một câu chuyện"],
+    "A1:pattern:ready-action": [4, "be ready to do something", "sẵn sàng làm gì"],
+    "A1:pattern:happy-action": [4, "be happy to do something", "vui lòng làm gì"],
+    "A1:pattern:late-event": [4, "be late for something", "đến muộn một buổi hoặc việc gì"],
+    "A1:pattern:sorry-reason": [4, "be sorry for something", "xin lỗi vì một việc"],
+    "A1:pattern:careful-item": [4, "be careful with something", "cẩn thận khi dùng thứ gì"],
+    "A1:pattern:easy-action": [4, "be easy to do", "dễ thực hiện"],
+    "A1:pattern:difficult-action": [4, "be difficult to do", "khó thực hiện"],
+    "A1:pattern:good-benefit": [4, "be good for someone", "có lợi cho ai"],
+    "A1:pattern:nice-action": [4, "be nice to do something", "thật vui khi làm gì"],
+    "A1:pattern:how-often": [5, "How often do you ...?", "Bạn làm việc đó bao lâu một lần?"],
+    "A1:pattern:how-get": [5, "How do I get to ...?", "Tôi đến đó bằng cách nào?"],
+    "A1:pattern:how-cost": [5, "How much does it cost?", "Cái đó giá bao nhiêu?"],
+    "A1:pattern:matter": [5, "What's the matter?", "Có chuyện gì vậy?"],
+    "A1:pattern:where-can": [5, "Where can I ...?", "Tôi có thể làm việc đó ở đâu?"],
+    "A1:pattern:what-time": [5, "What time do you ...?", "Bạn làm việc đó lúc mấy giờ?"],
+    "A1:pattern:whose": [5, "Whose ... is this?", "Đây là đồ của ai?"],
+    "A1:pattern:would-drink": [5, "Would you like ...?", "Bạn có muốn dùng gì không?"],
+    "A1:pattern:why-dont": [5, "Why don't we ...?", "Hay là chúng ta cùng làm gì đó?"],
+    "A1:pattern:can-question": [5, "Can I ...?", "Tôi có thể làm việc này không?"],
+    "A1:pattern:like-question": [5, "Do you like ...?", "Bạn có thích điều này không?"],
+    "A1:pattern:what-day": [5, "What day is it today?", "Hôm nay là thứ mấy?"],
+    "A1:pattern:way-place": [6, "on my way to ...", "trên đường đến một nơi"],
+    "A1:pattern:way-home": [6, "on my way home", "trên đường về nhà"],
+    "A1:pattern:first-time": [6, "for the first time", "lần đầu tiên"],
+    "A1:pattern:hurry": [6, "in a hurry", "đang vội"],
+    "A1:pattern:alone": [6, "by yourself", "một mình hoặc tự mình làm"],
+    "A1:pattern:lunchtime": [6, "at lunchtime", "vào giờ ăn trưa"],
+    "A1:pattern:clock": [6, "at ... o'clock", "vào lúc tròn giờ"],
+    "A1:pattern:birthday": [6, "on my birthday", "vào ngày sinh nhật của tôi"],
+    "A1:pattern:school-after": [6, "after school", "sau giờ học"],
+    "A1:pattern:nearby": [6, "across the street from ...", "ở phía bên kia đường đối diện với"],
+    "A2:pattern:prepare-event": [1, "prepare for something", "chuẩn bị cho một sự kiện"],
+    "A2:pattern:prepare-action": [1, "prepare to do something", "chuẩn bị làm gì"],
+    "A2:pattern:explain-listener": [1, "explain something to someone", "giải thích điều gì cho ai"],
+    "A2:pattern:help-action": [1, "help someone do something", "giúp ai làm gì"],
+    "A2:pattern:ask-action": [1, "ask someone to do something", "nhờ ai làm gì"],
+    "A2:pattern:tell-action": [1, "tell someone to do something", "bảo ai làm gì"],
+    "A2:pattern:want-person": [1, "want someone to do something", "muốn ai làm gì"],
+    "A2:pattern:remember-task": [1, "remember to do something", "nhớ làm việc cần làm"],
+    "A2:pattern:forget-task": [1, "forget to do something", "quên làm một việc"],
+    "A2:pattern:start-action": [1, "start doing something", "bắt đầu làm gì"],
+    "A2:pattern:stop-purpose": [1, "stop to do something", "dừng việc đang làm để làm việc khác"],
+    "A2:pattern:remember-past": [1, "remember doing something", "nhớ đã từng làm gì"],
+    "A2:pattern:try-method": [1, "try doing something", "thử làm gì để xem kết quả"],
+    "A2:pattern:teach-action": [1, "teach someone to do something", "dạy ai làm gì"],
+    "A2:pattern:invite-action": [1, "invite someone to do something", "mời ai cùng làm gì"],
+    "A2:pattern:suggest-action": [1, "suggest doing something", "đề nghị cùng làm gì"],
+    "A2:pattern:offer-action": [1, "offer to do something", "ngỏ ý làm gì giúp"],
+    "A2:pattern:promise-action": [1, "promise to do something", "hứa làm gì"],
+    "A2:pattern:leave-destination": [2, "leave for a place", "khởi hành đi đâu"],
+    "A2:pattern:borrow-source": [2, "borrow something from someone", "mượn thứ gì của ai"],
+    "A2:pattern:lend-recipient": [2, "lend something to someone", "cho ai mượn thứ gì"],
+    "A2:pattern:hear-news": [2, "hear about something", "nghe tin về điều gì"],
+    "A2:pattern:hear-contact": [2, "hear from someone", "nhận tin từ ai"],
+    "A2:pattern:think-topic": [2, "think about something", "suy nghĩ về điều gì"],
+    "A2:pattern:thank-reason": [2, "thank someone for something", "cảm ơn ai vì điều gì"],
+    "A2:pattern:listen-signal": [2, "listen for something", "chú ý chờ nghe một âm thanh"],
+    "A2:pattern:look-through": [2, "look through something", "xem qua để tìm thông tin"],
+    "A2:pattern:talk-person-topic": [2, "talk to someone about something", "nói với ai về việc gì"],
+    "A2:pattern:spend-amount": [2, "pay someone for something", "trả tiền cho ai về việc gì"],
+    "A2:pattern:send-recipient": [2, "send something to someone", "gửi thứ gì cho ai"],
+    "A2:pattern:communicate-person": [2, "communicate with someone", "giao tiếp với ai"],
+    "A2:pattern:apologise-reason": [2, "apologise for doing something", "xin lỗi vì đã làm gì"],
+    "A2:pattern:improve-skills": [3, "improve your skills", "nâng cao kỹ năng"],
+    "A2:pattern:communication-skills": [3, "communication skills", "kỹ năng giao tiếp"],
+    "A2:pattern:gain-experience": [3, "gain experience", "tích lũy kinh nghiệm"],
+    "A2:pattern:experience-with": [
+      3,
+      "have experience with something",
+      "có kinh nghiệm với công cụ hoặc đối tượng"
+    ],
+    "A2:pattern:experience-doing": [
+      3,
+      "have experience doing something",
+      "có kinh nghiệm làm việc gì"
+    ],
+    "A2:pattern:opportunity-action": [
+      3,
+      "have an opportunity to do something",
+      "có cơ hội làm gì trong một hoàn cảnh thuận lợi"
+    ],
+    "A2:pattern:chance-action": [3, "have a chance to do something", "có dịp làm gì"],
+    "A2:pattern:make-effort": [3, "make an effort", "nỗ lực làm gì"],
+    "A2:pattern:make-choice": [3, "make a choice", "đưa ra lựa chọn"],
+    "A2:pattern:have-conversation": [3, "have a conversation", "trò chuyện với ai"],
+    "A2:pattern:reach-goal": [3, "reach a goal", "đạt được mục tiêu"],
+    "A2:pattern:waste-time": [3, "waste time", "lãng phí thời gian"],
+    "A2:pattern:keep-promise": [3, "keep a promise", "giữ lời hứa"],
+    "A2:pattern:make-difference": [3, "make a difference", "tạo ra thay đổi đáng kể"],
+    "A2:pattern:take-message": [3, "take a message", "nhận lời nhắn hộ"],
+    "A2:pattern:miss-chance": [3, "miss a chance", "bỏ lỡ một cơ hội"],
+    "A2:pattern:save-time": [3, "save time", "tiết kiệm thời gian"],
+    "A2:pattern:busy-action": [4, "be busy doing something", "bận làm gì"],
+    "A2:pattern:happy-result": [4, "be happy with something", "hài lòng với điều gì"],
+    "A2:pattern:useful-purpose": [4, "be useful for something", "hữu ích cho việc gì"],
+    "A2:pattern:important-person": [4, "be important to someone", "có ý nghĩa quan trọng với ai"],
+    "A2:pattern:afraid-action": [4, "be afraid to do something", "ngại hoặc sợ làm gì"],
+    "A2:pattern:surprised-action": [
+      4,
+      "be surprised to do something",
+      "ngạc nhiên khi làm hoặc biết điều gì"
+    ],
+    "A2:pattern:bad-skill": [4, "be bad at something", "kém về một việc"],
+    "A2:pattern:bad-effect": [4, "be bad for something", "có hại cho điều gì"],
+    "A2:pattern:sure-fact": [4, "be sure that...", "chắc chắn rằng"],
+    "A2:pattern:pleased-action": [4, "be pleased to do something", "vui mừng khi làm gì"],
+    "A2:pattern:sorry-news": [4, "be sorry to hear ...", "lấy làm tiếc khi nghe tin gì"],
+    "A2:pattern:free-action": [4, "be free to do something", "rảnh để làm gì"],
+    "A2:pattern:time-needed": [5, "How long does it take to ...?", "Làm việc đó mất bao lâu?"],
+    "A2:pattern:duration": [5, "It takes me ... to ...", "Tôi mất bao lâu để làm gì"],
+    "A2:pattern:distance": [5, "How far is it from ... to ...?", "Từ nơi này đến nơi kia bao xa?"],
+    "A2:pattern:description": [5, "What is ... like?", "Người hoặc nơi đó như thế nào?"],
+    "A2:pattern:opinion": [5, "What do you think of ...?", "Bạn thấy điều đó thế nào?"],
+    "A2:pattern:difference": [
+      5,
+      "What's the difference between ... and ...?",
+      "Hai thứ khác nhau ở điểm nào?"
+    ],
+    "A2:pattern:happened": [5, "What happened?", "Đã xảy ra chuyện gì?"],
+    "A2:pattern:offer-help": [5, "Would you like me to ...?", "Bạn có muốn tôi làm việc đó không?"],
+    "A2:pattern:show-how": [
+      5,
+      "Could you show me how to ...?",
+      "Bạn có thể chỉ tôi cách làm không?"
+    ],
+    "A2:pattern:possible": [5, "Is it possible to ...?", "Liệu có thể làm việc đó không?"],
+    "A2:pattern:important-action": [5, "It's important to ...", "Làm việc này là quan trọng"],
+    "A2:pattern:good-idea": [5, "It's a good idea to ...", "Làm việc đó là một ý hay"],
+    "A2:pattern:mind": [5, "Would you mind ...?", "Bạn có phiền làm việc này không?"],
+    "A2:pattern:ever": [5, "Have you ever ...?", "Bạn đã từng làm việc đó chưa?"],
+    "A2:pattern:before-action": [6, "before doing something", "trước khi làm gì"],
+    "A2:pattern:after-action": [6, "after doing something", "sau khi làm gì"],
+    "A2:pattern:without-action": [6, "without doing something", "mà không làm gì"],
+    "A2:pattern:purpose": [6, "in order to do something", "để làm gì, nhấn mạnh mục đích"],
+    "A2:pattern:one-time": [6, "at a time", "mỗi lần một lượng nhất định"],
+    "A2:pattern:by-mistake": [6, "by mistake", "do nhầm lẫn"],
+    "A2:pattern:on-purpose": [6, "on purpose", "một cách cố ý"],
+    "A2:pattern:advance": [6, "in advance", "trước một thời điểm đã định"],
+    "A2:pattern:deadline": [6, "by the end of ...", "chậm nhất vào cuối một khoảng thời gian"],
+    "A2:pattern:reason": [6, "thanks to ...", "nhờ vào ai hoặc điều gì"]
+  }
+}

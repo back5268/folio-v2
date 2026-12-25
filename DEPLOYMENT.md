@@ -17,7 +17,7 @@ GitHub Pages chỉ phục vụ tệp tĩnh. IndexedDB nằm trong hồ sơ trìn
 1. Tại V2 ở địa chỉ và trình duyệt đang dùng, mở **Cài đặt → Dữ liệu → Sao lưu**. Cất tệp JSON ở nơi riêng tư ngoài thư mục Git.
 2. Mở V2 ở địa chỉ đích. Nếu đã học ở đây, sao lưu riêng dữ liệu đích trước. **Khôi phục sẽ thay thế dữ liệu cá nhân tại đích.**
 3. Chọn **Cài đặt → Dữ liệu → Khôi phục**, chọn bản sao V2 ở bước 1, kiểm tra tên tệp và xác nhận. Không nhập tệp của V1.
-4. Tải lại, đối chiếu Sổ tay, ghi chú, tiến độ ngữ pháp và lịch ôn. Giữ bản sao gốc đến khi đối chiếu xong.
+4. Tải lại, đối chiếu Sổ tay, ghi chú, tiến độ từ vựng và lịch ôn. Giữ bản sao gốc đến khi đối chiếu xong.
 
 V1 và V2 trên Pages dùng chung origin `https://back5268.github.io`. Tên kho riêng là `folio-learning` cho V1 và `folio-v2-db` cho V2. **Không xóa dữ liệu trang web của tên miền này để sửa lỗi hiển thị** vì có thể mất dữ liệu của cả hai ứng dụng. Khi chỉ cập nhật V2 trên cùng origin và hồ sơ trình duyệt, hãy giữ nguyên IndexedDB.
 
@@ -40,7 +40,7 @@ Các action được cố định theo mã commit của từng bản phát hành
 
 1. Vào **Actions → Deploy Folio V2 to GitHub Pages → Run workflow**, chọn `folio-v2`, bấm **Run workflow**. Thao tác này triển khai mã trên GitHub. Nếu thiếu nút chạy, kiểm tra quyền ghi và sự hiện diện của workflow trên nhánh mặc định theo [hướng dẫn chạy thủ công](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
 2. Chọn lần chạy có đúng mã commit. Mở **build** và **deploy** để xem từng bước. Nếu đã sửa một thiết lập trên GitHub sau khi chạy lỗi, có thể chọn **Re-run all jobs** cho đúng commit hiện tại.
-3. Khi cả hai job thành công, mở URL của môi trường `github-pages`. Tải lại [Từ vựng](https://back5268.github.io/folio-v2/#/vocabulary), [một bài A2](https://back5268.github.io/folio-v2/#/grammar/A2/folio-vn-a2-16) và [Sổ tay](https://back5268.github.io/folio-v2/#/notebook). Thử Back và Forward. Trên thiết bị có giọng tiếng Anh, mở flashcard và nhấn **Nghe phát âm** để kiểm tra âm thanh thật.
+3. Khi cả hai job thành công, mở URL của môi trường `github-pages`. Tải lại [Từ vựng](https://back5268.github.io/folio-v2/#/vocabulary), [Ngữ pháp A2](https://back5268.github.io/folio-v2/#/grammar/A2) và [Sổ tay](https://back5268.github.io/folio-v2/#/notebook). Thử Back và Forward. Trên thiết bị có giọng tiếng Anh, mở flashcard và nhấn **Nghe phát âm** để kiểm tra âm thanh thật.
 
 ## Kiểm tra trên máy
 
@@ -59,9 +59,9 @@ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 
 Playwright tự khởi động preview riêng ở cổng 4188 khi không đặt `FOLIO_DEV` hoặc `FOLIO_BASE_URL`. Lệnh cuối mở [bản build ở cổng 4173](http://127.0.0.1:4173/folio-v2/). Dừng bằng Ctrl+C sau khi kiểm tra. Dùng `npm run dev` để phát triển ở đường dẫn gốc `/`.
 
-- Mở Từ vựng trên màn hình rộng và hẹp. Kiểm tra tranh chủ đề ở cả ba loại nội dung, lật thẻ, lưu từ, ghi chú, tự đánh giá rồi tải lại. Kiểm tra lại Sổ tay và hạn ôn.
-- [catalog.js](src/database/catalog.js) và [patterns.js](src/content/patterns.js) nhập sáu tệp TSV cùng hai tệp ngữ pháp JSON khi build. Giữ UTF-8. Vite đóng gói dữ liệu cùng JavaScript. Kiểm tra đủ 1.767 từ, 536 cụm từ và 150 cấu trúc trong 67 chủ đề. Có 32 bài ngữ pháp với 160 câu luyện tập, 64 câu cuối bài và 25 câu phân biệt bổ sung.
-- Tải lại trực tiếp `#/vocabulary/a2-pattern-01/usage` dưới đường dẫn gốc `/folio-v2/`. Mở **Dịch câu**, đối chiếu, tải lại và kiểm tra câu đã nhập trước khi tự đánh giá.
+- Mở Từ vựng trên màn hình rộng và hẹp. Kiểm tra tranh chủ đề ở cả hai loại nội dung, lật thẻ, lưu từ, ghi chú, tự đánh giá rồi tải lại. Kiểm tra lại Sổ tay và hạn ôn.
+- [catalog.js](src/database/catalog.js) nhập bốn tệp TSV vào thư viện. Kiểm tra 1.767 từ và 536 cụm từ trong 55 chủ đề.
+- Tải lại trực tiếp `#/grammar/A2` dưới đường dẫn gốc `/folio-v2/`. Tìm theo công thức, chuyển đến nhóm 11 từ mục lục, kiểm tra ba nhóm phụ lục ở cả hai trình độ. Bản build dùng [dữ liệu tra cứu](Folio_Grammar_Reference.json) đã chuyển từ Word.
 - Xem **DevTools → Console** và **Network**. Kiểm tra JavaScript, CSS, phông chữ, biểu tượng và tranh. [check-pages.js](scripts/check-pages.js) kiểm tra đường dẫn HTML/CSS và chặn tệp ngoài danh sách xuất bản, kể cả bản sao JSON. Nếu chủ động thêm loại tài nguyên mới, kiểm tra nội dung trước khi mở rộng danh sách.
 
 ## Cập nhật repository
@@ -124,7 +124,7 @@ Nếu build hoặc kiểm thử thất bại trước bước triển khai, bả
 
 ### Khi thay dữ liệu hoặc schema
 
-[db.js](src/database/db.js) giữ Dexie phiên bản 1. Khi dấu vân tay SHA-256 và số bản ghi khớp, ứng dụng bỏ qua bước nạp lại. Khi nội dung thay đổi, một giao dịch cập nhật `words`, `topics`, `lessons` và `meta`. Dữ liệu cá nhân trong `entries`, `cards`, `reviews`, `attempts`, `grammar`, `sessions`, `settings` nằm ngoài giao dịch này.
+[db.js](src/database/db.js) giữ Dexie phiên bản 1. Khi dấu vân tay SHA-256 và số bản ghi khớp, ứng dụng bỏ qua bước nạp lại. Khi nội dung thay đổi, một giao dịch cập nhật `words`, `topics` và `meta`. Bảng `lessons` và các dòng của bộ cấu trúc cũ vẫn nằm trên thiết bị đã nâng cấp. Thư viện chọn các ID đang dùng từ bộ dữ liệu đóng gói. Dữ liệu cá nhân trong `entries`, `cards`, `reviews`, `attempts`, `grammar`, `sessions`, `settings` nằm ngoài giao dịch này.
 
 Giữ ID từ theo cấp và cụm tiếng Anh đã chuẩn hóa, cùng ID bài và câu hỏi. Nếu thay khóa hay xóa mục, cần chuyển các liên kết cũ. Hiện chưa có bước nâng schema. Khi cấu trúc thay đổi, thêm phiên bản Dexie mới, viết bước `upgrade` cho dữ liệu cần chuyển đổi và thử nâng cấp trên bản sao có ghi chú, lịch sử, phiên học và thẻ FSRS trước khi phát hành.
 

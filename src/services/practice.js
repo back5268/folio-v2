@@ -14,31 +14,7 @@ export function shuffle(items) {
   }
   return copy
 }
-export function gradeText(value) {
-  return normalize(value)
-    .replace(/[‘’]/g, "'")
-    .replace(/[.,?!;:]+/g, ' ')
-    .replace(/\b(can't|cannot)\b/g, 'can not')
-    .replace(/\bwon't\b/g, 'will not')
-    .replace(/n't\b/g, ' not')
-    .replace(/'re\b/g, ' are')
-    .replace(/'ve\b/g, ' have')
-    .replace(/'ll\b/g, ' will')
-    .replace(/\bi'm\b/g, 'i am')
-    .replace(/\s+/g, ' ')
-    .trim()
-}
 export const spelling = (value) => normalize(value).replace(/[‘’]/g, "'")
-export function grade(q, v) {
-  if (q.options) return normalize(q.answer) === normalize(v)
-  const canonical =
-    q.wordId && !q.lessonId && ['write', 'blank'].includes(q.type) ? spelling : gradeText
-  return (
-    !!normalize(v) &&
-    [q.answer, ...(q.alternatives || [])].some((a) => canonical(a) === canonical(v))
-  )
-}
-
 export function stats(entry = {}, card, now = Date.now()) {
   const due = !!card && card.due <= now
   const incorrect = !!entry.extra || (!entry.fixed && entry.mistakes >= 2 && entry.streak < 3)

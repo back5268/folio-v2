@@ -532,13 +532,6 @@
   }
 }
 
-.pattern-source {
-  display: block;
-  margin-top: 12px;
-}
-.popup.item-details {
-  width: min(530px, 94vw);
-}
 .item-details,
 .usage-example {
   overflow-wrap: anywhere;
@@ -607,34 +600,4 @@
 }
 .related:hover strong {
   text-decoration: underline;
-}
-@media (max-width: 640px) {
-  .type-switch {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
-  }
-  .type-switch button {
-    font-size: 0.82rem;
-    min-height: 42px;
-    padding: 7px 2px;
-    line-height: 1.4;
-  }
-  .type-switch button span {
-    white-space: nowrap;
-  }
-  .deck-name {
-    max-width: 235px;
-    line-height: 1.5;
-    text-wrap: balance;
-  }
-  .scope-filters {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.2fr);
-  }
-  .scope-filters select {
-    padding-inline: 4px;
-  }
-  .combined-setup .scope-filters select {
-    padding-inline: 4px;
-    font-size: 0.8rem;
-  }
 }

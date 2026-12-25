@@ -23,9 +23,9 @@ test('khởi tạo đúng kho riêng và cập nhật nội dung giữ dữ li�
   await editEntry(word.id, { note: 'vẫn còn', saved: true })
   await loadCatalog()
   await loadCatalog()
-  expect(await db.words.count()).toBe(2453)
-  expect(await db.topics.count()).toBe(67)
-  expect(await db.lessons.count()).toBe(32)
+  expect(await db.words.count()).toBe(2303)
+  expect(await db.topics.count()).toBe(55)
+  expect(await db.lessons.count()).toBe(0)
   const changed = structuredClone(catalog)
   changed.words[0].meaning = 'Đã sửa'
   expect(await seed(changed)).toBe(true)
@@ -105,7 +105,7 @@ test('sao lưu có thể khôi phục, lỗi giữa giao dịch phải rollback'
 })
 test('các chế độ đều sao lưu được cùng bài ngữ pháp dở dang và lần ôn sớm', async () => {
   const id = word.id
-  const question = catalog.lessons[0].questions[0]
+  const question = { id: 'folio-vn-a1-01-q1', lessonId: 'folio-vn-a1-01' }
   await db.grammar.put({
     id: question.lessonId,
     step: 5,

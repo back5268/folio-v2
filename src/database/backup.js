@@ -1,4 +1,4 @@
-import { activities, activityFor } from '../services/application'
+import { oldLessons, oldPatterns } from '../services/legacy'
 import { z } from 'zod'
 import { blankPrompt, combinedId, combinedKey, filters, orders } from '../services/combined'
 import { db, personal } from './db'
@@ -37,7 +37,8 @@ const card = z.looseObject({
   declines: int,
   recovered: int,
 })
-const activity = z.enum(Object.keys(activities)).optional()
+const activities = ['choice', 'gap', 'fix', 'order', 'translation']
+const activity = z.enum(activities).optional()
 const answer = z.object({ wordId: id, value: z.string(), correct: bool, activity })
 const response = z.object({ id, value: id, correct: bool.nullable() })
 const ids = z
@@ -177,8 +178,19 @@ export async function inspectBackup(payload) {
   requireValid(tables.settings.length === 1)
   const words = new Map((await db.words.toArray()).map((w) => [w.id, w]))
   const topics = await db.topics.toArray()
+  // A fresh installation must accept backups from before the reference redesign.
   const topicIds = new Set(topics.map((t) => t.id))
-  const lessons = new Map((await db.lessons.toArray()).map((l) => [l.id, l]))
+  const retired = new Set()
+  for (const item of oldPatterns) {
+    const { id, level, topicId } = item
+    words.set(id, item)
+    retired.add(id)
+    if (!topicIds.has(topicId)) {
+      topics.push({ id: topicId, level, contentType: 'pattern' })
+      topicIds.add(topicId)
+    }
+  }
+  const lessons = new Map(oldLessons.map((l) => [l.id, l]))
   const known = (id) => words.has(id)
   for (const e of tables.entries) requireValid(known(e.id) || lessons.has(e.id))
   const reviews = new Map(tables.reviews.map((r) => [r.id, r]))
@@ -189,23 +201,24 @@ export async function inspectBackup(payload) {
   for (const a of tables.attempts) requireValid(known(a.wordId))
   for (const p of tables.grammar) {
     const l = lessons.get(p.id)
+    requireValid(l)
+    const fits = (rows, test) => rows.every((a, i) => a.id === l.questions[i + (test ? 5 : 0)])
     requireValid(
-      l &&
-        Object.entries(p.checks ?? {}).every(([id, value]) =>
-          l.extension?.checks.some((q) => q.id === id && q.options.includes(value)),
+      Object.entries(p.checks ?? {}).every(
+        ([id, value]) => Object.hasOwn(l.checks, id) && l.checks[id].includes(value),
+      ) &&
+        fits(p.practice, false) &&
+        fits(p.test, true) &&
+        p.history.every(
+          ({ type, rows }) =>
+            rows.length === (type === 'test' ? 2 : 5) &&
+            fits(rows, type === 'test') &&
+            rows.every((a) => a.correct != null),
         ) &&
-        p.practice.every((a, i) => a.id === l.questions[i].id) &&
-        p.test.every((a, i) => a.id === l.final[i].id) &&
-        p.history.every((h) => {
-          const source = h.type === 'test' ? l.final : l.questions
-          return (
-            h.rows.length === source.length &&
-            h.rows.every((a, i) => a.id === source[i].id && a.correct != null)
-          )
-        }) &&
-        p.wrong.every((id) => [...l.questions, ...l.final].some((q) => q.id === id)),
+        p.wrong.every((id) => l.questions.includes(id)),
     )
   }
+  const cloze = (id) => retired.has(id) || blankPrompt(words.get(id))
   function checkView(s) {
     requireValid(
       s.ids.every(known) &&
@@ -217,12 +230,15 @@ export async function inspectBackup(payload) {
         (!s.lastRated || s.ratings[s.lastRated]) &&
         (!s.feedback || s.ids.includes(s.feedback.wordId)),
     )
-    if (s.mode === 'usage') requireValid(s.ids.every((id) => words.get(id).practice))
+    if (s.mode === 'usage') requireValid(s.ids.every((id) => retired.has(id)))
     if (s.pending)
       requireValid(
-        s.mode === 'usage' && activityFor(s) === 'translation' && !s.done && !s.answers[s.index],
+        s.mode === 'usage' &&
+          (s.activity ?? activities[s.index % activities.length]) === 'translation' &&
+          !s.done &&
+          !s.answers[s.index],
       )
-    if (s.mode === 'blank') requireValid(s.ids.every((id) => blankPrompt(words.get(id))))
+    if (s.mode === 'blank') requireValid(s.ids.every(cloze))
     if (s.mode === 'matching')
       requireValid(
         s.matches?.[s.index] &&
@@ -277,8 +293,8 @@ export async function inspectBackup(payload) {
       s.plan.topicIds.every((t) => topicIds.has(t)) &&
         new Set(all).size === all.length &&
         all.every((id) => selected.has(words.get(id)?.topicId)) &&
-        (s.mode !== 'blank' || all.every((id) => blankPrompt(words.get(id)))) &&
-        (s.mode !== 'usage' || all.every((id) => words.get(id).practice)),
+        (s.mode !== 'blank' || all.every(cloze)) &&
+        (s.mode !== 'usage' || all.every((id) => retired.has(id))),
     )
     for (const [key, v] of Object.entries(s.views)) {
       requireValid(

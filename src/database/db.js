@@ -18,14 +18,15 @@ db.version(1).stores({
   ...userSchema,
 })
 export const uid = () => crypto.randomUUID()
-const contentTables = ['words', 'topics', 'lessons']
+// Grammar is now a static reference. Keep legacy lessons and retired records intact.
+const contentTables = ['words', 'topics']
 
 // Hash only a source's own records, outside the IndexedDB transaction.
 async function releases(data) {
   const sets = new Map()
   for (const name of contentTables) {
     for (const row of data[name]) {
-      const source = name === 'lessons' ? 'grammar-' + row.level.toLowerCase() : row.sourceDataset
+      const source = row.sourceDataset
       if (!sets.has(source)) sets.set(source, {})
       const tables = sets.get(source)
       ;(tables[name] ??= []).push(row)
@@ -47,7 +48,7 @@ export async function seed(data) {
   const datasets = await releases(data)
   // V2's key paths and indexes are unchanged. An old snapshot may have only
   // the legacy "dataset" metadata row. Personal tables never enter this transaction.
-  return db.transaction('rw', db.meta, db.words, db.topics, db.lessons, async () => {
+  return db.transaction('rw', db.meta, db.words, db.topics, async () => {
     const changes = []
     const keys = {}
     for (const name of contentTables) {
@@ -80,7 +81,9 @@ export async function seed(data) {
       if (changed) changes.push({ id, version, counts, updated: Date.now() })
     }
     for (const name of contentTables) {
-      if ((await db[name].count()) !== data[name].length)
+      // An upgraded library may also contain retired rows outside the active catalog.
+      const stored = new Set(await db[name].toCollection().primaryKeys())
+      if (data[name].some((row) => !stored.has(row.id)))
         throw Error('Không khớp số bản ghi trong ' + name + '.')
     }
     if (changes.length) await db.meta.bulkPut(changes)

@@ -1,5 +1,5 @@
-import { addPatterns } from './patterns.js'
-import { normalize, gradeText } from './practice.js'
+import { notes } from '../content/usage.js'
+import { normalize } from './practice.js'
 
 // Import guards for the supplied releases. The UI counts the actual records.
 const counts = {
@@ -17,13 +17,10 @@ const valid = (value) =>
   value.trim() &&
   !value.includes('\0') &&
   !/\uFFFD|Ã[\x80-\xbf]|áº|á»/.test(value)
-const tokens = (s) => gradeText(s).split(' ').sort().join(' ')
-export function readContent(sources, grammar, phrases = {}, patterns) {
+export function readContent(sources, phrases = {}) {
   const words = [],
     topics = [],
-    lessons = [],
     seen = new Set()
-  const types = { choice: 0, order: 0, translation: 0 }
   function unique(id) {
     check(valid(id) && !seen.has(id), id)
     seen.add(id)
@@ -111,87 +108,22 @@ export function readContent(sources, grammar, phrases = {}, patterns) {
   for (const [level, source] of Object.entries(sources)) readDeck(level, source, 'word')
   for (const [level, source] of Object.entries(phrases)) readDeck(level, source, 'phrase')
   check(sources.A1, 'Oxford A1')
-  for (const level of ['A1', 'A2']) {
-    const group = grammar[level].lessons
-    check(group.length === 16, level)
-    for (const l of group) {
-      unique(l.id)
-      check(
-        l.level === level &&
-          l.minutes > 0 &&
-          l.questions.length === 5 &&
-          l.final.length === 2 &&
-          'title subtitle group goal theory formula use cue comparison example translation summary'
-            .split(' ')
-            .every((k) => valid(l[k])),
-        l.id,
-      )
-      check(
-        l.examples.length &&
-          l.examples.every((p) => p.length === 2 && p.every(valid)) &&
-          l.mistake.length === 3 &&
-          l.mistake.every(valid),
-        l.id,
-      )
-      check(
-        l.parts.map((p) => p[0]).join(' ') === l.example &&
-          l.parts.every(
-            (p) =>
-              p.length === 5 &&
-              [p[0], p[1], p[2], p[4]].every(valid) &&
-              (p[3] == null || valid(p[3])),
-          ),
-        l.id + ' parts',
-      )
-      for (const q of [...l.questions, ...l.final]) {
-        unique(q.id)
-        check(
-          q.lessonId === l.id &&
-            q.level === level &&
-            Object.hasOwn(types, q.type) &&
-            [q.instruction, q.prompt, q.answer, q.explanation].every(valid),
-          q.id,
-        )
-        if (q.type === 'choice')
-          check(
-            q.options.length >= 2 &&
-              q.options.every(valid) &&
-              new Set(q.options).size === q.options.length &&
-              q.options.includes(q.answer),
-            q.id,
-          )
-        if (q.type === 'order')
-          check(tokens(q.prompt.split('/').join(' ')) === tokens(q.answer), q.id)
-        types[q.type]++
+  const byId = new Map(words.map((w) => [w.id, w]))
+  for (const [id, { links = [], ...fields }] of Object.entries(notes)) {
+    const word = byId.get(id)
+    if (!word) continue
+    Object.assign(word, structuredClone(fields))
+    for (const link of links) {
+      const other = byId.get(link)
+      if (!other) continue
+      for (const [a, b] of [
+        [word, other],
+        [other, word],
+      ]) {
+        const ids = (a.relatedItemIds ??= [])
+        if (!ids.includes(b.id)) ids.push(b.id)
       }
-      if (l.extension) {
-        const { comparisonRows, pitfalls, checks } = l.extension
-        check(
-          comparisonRows.length &&
-            comparisonRows.every((row) => row.length === 3 && row.every(valid)) &&
-            pitfalls.length &&
-            pitfalls.every((row) => row.length === 2 && row.every(valid)) &&
-            checks.length,
-          l.id,
-        )
-        for (const q of checks) {
-          unique(q.id)
-          check(
-            q.prompt.includes('___') &&
-              q.options.every(valid) &&
-              q.options.length >= 2 &&
-              new Set(q.options).size === q.options.length &&
-              q.options.includes(q.answer) &&
-              valid(q.explanation),
-            q.id,
-          )
-        }
-      }
-      lessons.push(l)
     }
   }
-  check(types.choice === 128 && types.order === 32 && types.translation === 64, '224 câu hỏi')
-  const catalog = { words, topics, lessons, types }
-  if (patterns) addPatterns(catalog, patterns, check)
-  return catalog
+  return { words, topics }
 }

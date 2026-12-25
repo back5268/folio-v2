@@ -4,14 +4,14 @@ import { BackLink, IconButton, Loading } from '../../components/UI'
 import { useFolio } from '../../stores/useFolio'
 import { useLibrary } from '../../hooks/useLibrary'
 import { nextCombined, repeatCombined, switchCombined } from '../../database/study'
-import { scopeOf, unit, sessionScope } from '../../services/library'
+import { activeTopicIds, scopeOf, unit, sessionScope } from '../../services/library'
 import { blankPrompt, roundStats } from '../../services/combined'
 import { WordList } from './WordList'
 import { ModeSelect } from './CombinedSetup'
 import { combinedModes } from './launch'
 
 export function CombinedHeading({ session, words, catalog, change, configure, busy, undoButton }) {
-  const { topicIds, remaining, order, filter } = session.plan
+  const { remaining, order, filter } = session.plan
   const remember = useFolio((s) => s.configure)
   function switchMode(mode) {
     change(switchCombined(catalog, session, mode))
@@ -25,15 +25,12 @@ export function CombinedHeading({ session, words, catalog, change, configure, bu
       <div className="combined-title">
         <BackLink to="/vocabulary">Học kết hợp</BackLink>
         <button className="text-link" onClick={() => configure('topics')}>
-          {topicIds.length} chủ đề <ChevronDown size={16} />
+          {activeTopicIds(session.plan).length} chủ đề <ChevronDown size={16} />
         </button>
       </div>
       <div className="combined-tools">
         <ModeSelect
           allowBlank={allowBlank}
-          allowUsage={
-            words.every((w) => w.practice) && remaining.every((id) => catalog.byId[id].practice)
-          }
           mode={session.mode}
           disabled={busy}
           onChange={switchMode}

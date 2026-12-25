@@ -34,7 +34,7 @@ export function createSession(topicId, mode, words, catalog, opts = {}) {
   else if (!['flashcards', 'list'].includes(mode))
     session.questions = makeQuestions(
       ordered,
-      ['blank', 'usage'].includes(mode) ? 'writing' : mode,
+      mode === 'blank' ? 'writing' : mode,
       words,
       catalog.words,
     )
@@ -51,12 +51,11 @@ export function beginCombined(lib, words, { topicIds, size, order, filter, mode 
   })
 }
 
-export function nextCombined(catalog, { id, plan, mode, size, activity }) {
+export function nextCombined(catalog, { id, plan, mode, size }) {
   const n = size || plan.remaining.length
   const words = plan.remaining.slice(0, n).map((id) => catalog.byId[id])
   return {
     ...createSession('combined', mode, words, catalog, { size }),
-    activity,
     id: id ?? combinedKey(catalog.topics, plan.topicIds),
     plan: { ...plan, remaining: plan.remaining.slice(n) },
     views: {},
@@ -67,7 +66,6 @@ export function repeatCombined(catalog, session, words, mode = session.mode) {
   return {
     ...createSession('combined', mode, words, catalog, { size: session.size, root: session.root }),
     id: session.id,
-    activity: session.activity,
     plan: session.plan,
     views: {},
   }
@@ -169,4 +167,50 @@ export function answer(session, result) {
     await writeSession(session)
     return true
   })
+}
+
+// Read old mixed runs without writing during startup. Removing a retired card
+// shifts the cursor, so count only the surviving cards preceding that position.
+export function activeSession(saved, catalog) {
+  if (!saved || saved.mode === 'usage') return null
+  const active = (id) => !!catalog.byId[id]
+  const oldPlan = saved.plan
+  if (saved.ids.every(active) && (!oldPlan || oldPlan.remaining.every(active))) return saved
+  const plan = oldPlan && { ...oldPlan, remaining: oldPlan.remaining.filter(active) }
+  if (!saved.ids.some(active)) {
+    return plan?.remaining.length ? nextCombined(catalog, { ...saved, plan }) : null
+  }
+  function project(view) {
+    const ids = view.ids.filter(active)
+    const answers = view.answers.filter((a) => active(a.wordId))
+    const result = {
+      ...view,
+      ids,
+      answers,
+      index: Math.min(view.ids.slice(0, view.index).filter(active).length, ids.length - 1),
+      original: view.original.filter(active),
+      ratings: Object.fromEntries(Object.entries(view.ratings).filter(([id]) => active(id))),
+    }
+    if (!active(view.lastRated)) delete result.lastRated
+    if (!active(view.feedback?.wordId)) delete result.feedback
+    if (view.questions) result.questions = view.questions.filter((q) => active(q.wordId))
+    if (view.matches) {
+      result.matches = view.matches
+        .map((m) => ({ ids: m.ids.filter(active), right: m.right.filter(active) }))
+        .filter((m) => m.ids.length)
+      const solved = new Set(answers.map((a) => a.wordId))
+      const next = result.matches.findIndex((m) => m.ids.some((id) => !solved.has(id)))
+      result.index = next < 0 ? result.matches.length - 1 : next
+      result.done = next < 0
+    }
+    return result
+  }
+  const session = project(saved)
+  if (plan) {
+    session.plan = plan
+    session.views = Object.fromEntries(
+      Object.entries(saved.views).map(([key, v]) => [key, project(v)]),
+    )
+  }
+  return session
 }

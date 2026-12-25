@@ -4,11 +4,33 @@ const levels = ['A1', 'A2']
 const read = (name) => new TextDecoder('utf8', { fatal: true }).decode(readFileSync(name))
 const vocabulary = Object.fromEntries(levels.map((l) => [l, read('Oxford_' + l + '.tsv')]))
 const phrases = Object.fromEntries(levels.map((l) => [l, read('Folio_Phrases_' + l + '.tsv')]))
-const patterns = Object.fromEntries(levels.map((l) => [l, read('Folio_Patterns_' + l + '.tsv')]))
-const grammar = Object.fromEntries(
-  levels.map((l) => [l, JSON.parse(read('Folio_Grammar_' + l + '.json'))]),
-)
-const { words, topics, lessons, types } = readContent(vocabulary, grammar, phrases, patterns)
+const { words, topics } = readContent(vocabulary, phrases)
+const reference = JSON.parse(read('Folio_Grammar_Reference.json'))
+const sizes = [
+  [5, 8, 5, 4, 7],
+  [5, 4, 5, 7, 6, 10, 8],
+  [6, 12, 4],
+]
+let number = 0
+const sections = reference.parts.map((part, i) => {
+  const groups = part.groups
+  if (part.level !== ['A1', 'A2', 'appendix'][i] || groups.length !== sizes[i].length)
+    throw Error(part.heading)
+  for (const [j, group] of groups.entries()) {
+    if (group.number !== ++number || !group.title || group.topics.length !== sizes[i][j])
+      throw Error(group.title)
+    for (const { title, formula, usage, example } of group.topics) {
+      if (!title || !formula || (number <= 13 && (!usage || !example)))
+        throw Error('Thiếu nội dung nhóm ' + number)
+    }
+  }
+  return {
+    level: part.level,
+    groups: groups.length,
+    topics: groups.flatMap((g) => g.topics).length,
+  }
+})
+if (number !== 15) throw Error('Thiếu nhóm ngữ pháp')
 console.log({
   words: words.length,
   datasets: Object.fromEntries(
@@ -21,9 +43,5 @@ console.log({
     ]),
   ),
   topics: topics.length,
-  lessons: lessons.length,
-  practice: lessons.flatMap((l) => l.questions).length,
-  final: lessons.flatMap((l) => l.final).length,
-  checks: lessons.flatMap((l) => l.extension?.checks ?? []).length,
-  types,
+  grammar: sections,
 })

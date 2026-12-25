@@ -99,3 +99,27 @@ Folio tự biên soạn 150 cấu trúc và 300 ví dụ có bản dịch. A1 v�
 ### Giới hạn
 
 Các câu điền và sửa lỗi dùng đáp án mẫu cùng biến thể đã khai báo. Bài sắp xếp dùng trật tự câu mẫu. Bài dịch do người học tự đối chiếu trước khi ghi điểm. Kiểm thử trình duyệt tự động chạy trên Chromium, chưa kiểm tra thiết bị Safari hoặc Firefox thực tế.
+
+## 8 · Sổ tay tra cứu ngữ pháp ngày 25/12/2026
+
+### Nội dung và giao diện
+
+Đã chuyển `English_Grammar_A1_A2.docx` thành [Folio_Grammar_Reference.json](Folio_Grammar_Reference.json) bằng [scripts/import-grammar.py](scripts/import-grammar.py). Khi chuyển, chương trình dựng lại thứ tự văn bản và đối chiếu 407 đoạn trong phần thân tài liệu, gồm tiêu đề, ký hiệu, dòng tiêu đề bảng, công thức, lưu ý, ví dụ và hướng dẫn cuối tài liệu. Giữ hai liên kết tham chiếu trong phần Ký hiệu. Tệp Word không được nhúng vào ứng dụng.
+
+| Phần | Nhóm theo tài liệu | Số chủ điểm |
+|---|---|---:|
+| A1 | 1–5 | 29 |
+| A2 | 6–12 | 45 |
+| Phụ lục chung | 13–15 | 22 |
+| **Tổng** | **15 nhóm** | **96** |
+
+- `src/features/grammar/Grammar.jsx`, `grammar.css` và `src/services/reference.js` hiển thị nội dung liên tục, hỗ trợ tra cứu không dấu, tìm theo công thức và cuộn tới nhóm hoặc chủ điểm. Phụ lục xuất hiện ở cả hai cấp độ từ một nguồn chung. Trên điện thoại, nút Mục lục mở danh sách. Các liên kết của 32 bài cũ cuộn đến chủ điểm gần nhất.
+- Đã bỏ quy trình bảy bước, phần chấm bài và hiển thị tiến độ ngữ pháp. Loại bỏ `Practice.jsx`, `Application.jsx` và bộ nạp thẻ cấu trúc. Cập nhật `src/features/vocabulary/`, `src/services/{content,library,practice,combined}.js`, `src/hooks/useLibrary.js` và `src/features/notebook/Notebook.jsx` để thư viện chỉ còn từ và cụm từ.
+- Thư viện đang học giảm từ 2.453 xuống 2.303 mục trong 55 chủ đề. A1 có 900 từ và 250 cụm, A2 có 867 từ và 286 cụm. Không có mục từng chuyển khỏi bộ cụm từ. Toàn bộ 536 cụm vẫn giữ ID ban đầu.
+
+### Dữ liệu và kiểm chứng
+
+- `src/database/{catalog,db,study,backup}.js`, `src/services/legacy.js` và `src/content/legacy.json` duy trì khả năng đọc dữ liệu cũ. Dexie và định dạng sao lưu vẫn ở phiên bản 1. Khi mở thư viện, Folio chỉ cập nhật bộ đệm từ và cụm từ. Các bảng cá nhân, dữ liệu bài học cũ và bản ghi của 150 thẻ ngừng sử dụng được giữ nguyên. Buổi học hỗn hợp tiếp tục với các mục còn hoạt động. Ghi chú ngữ pháp và các mục cũ đã lưu vẫn đọc và sửa ghi chú được trong Sổ tay.
+- Đã tạo hồ sơ Chromium cách ly với bản build từ commit `76b9b93`. Hồ sơ có hai thẻ FSRS, ghi chú, bài ngữ pháp dở, phiên kết hợp, câu dịch chờ tự đánh giá, âm lượng tùy chỉnh và bộ lọc đã gỡ. Sau nâng cấp, cả bảy bảng cá nhân khớp bản gốc. Tải lại không tạo bản ghi trùng. Bản sao lưu cũ khôi phục được trên hồ sơ đã nâng cấp và hồ sơ mới.
+- Cập nhật `scripts/validate-content.js`, `src/tests/` và `e2e/`. Các kiểm thử từng bước và bài tập đã gỡ được thay bằng kiểm thử dữ liệu tài liệu, tra cứu, điều hướng và tương thích ngược. Lint, Prettier, validate, build và kiểm tra đường dẫn Pages đều đạt. Vitest đạt 50/50. Playwright Chromium đạt 72/72, gồm tám kích thước màn hình từ 320×640 đến 1920×1080. Đã kiểm tra thêm mức chữ 90%, 100% và 120%.
+- Bản preview dưới `/folio-v2/` trả HTTP 200 và khớp từng byte cho cả 45 tệp. Chưa push hoặc triển khai. Kiểm thử trình duyệt giới hạn ở Chromium.

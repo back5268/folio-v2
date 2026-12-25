@@ -4,7 +4,6 @@ export const kinds = {
   all: 'Tất cả',
   word: 'Từ vựng',
   phrase: 'Cụm từ',
-  pattern: 'Cấu trúc vận dụng',
 }
 
 export function inScope(item, { level, contentType }) {
@@ -56,23 +55,19 @@ export function scopeSuffix({ level, contentType }) {
   return level === 'A1' && contentType === 'word' ? '' : '-' + level + '-' + contentType
 }
 export function unit(type) {
-  return type === 'word'
-    ? 'từ'
-    : type === 'phrase'
-      ? 'cụm từ'
-      : type === 'pattern'
-        ? 'cấu trúc'
-        : 'mục'
+  return type === 'word' ? 'từ' : type === 'phrase' ? 'cụm từ' : 'mục'
 }
 
 export function totals(topics) {
   const count = (type) => topics.reduce((n, t) => n + (t.contentType === type ? t.count : 0), 0)
   const words = count('word'),
-    phrases = count('phrase'),
-    patterns = count('pattern')
+    phrases = count('phrase')
   return (
-    [words && words + ' từ', phrases && phrases + ' cụm từ', patterns && patterns + ' cấu trúc']
-      .filter(Boolean)
-      .join(' · ') || '0 mục'
+    [words && words + ' từ', phrases && phrases + ' cụm từ'].filter(Boolean).join(' · ') || '0 mục'
   )
+}
+
+// The original list still determines the saved session key on backup/restore.
+export function activeTopicIds(plan) {
+  return plan.topicIds.filter((id) => !id.includes('-pattern-'))
 }

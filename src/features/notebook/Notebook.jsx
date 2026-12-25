@@ -5,13 +5,16 @@ import { useLibrary } from '../../hooks/useLibrary'
 import { inScope, matchesQuery, scopeOf, sessionFits, unit } from '../../services/library'
 import { ScopeFilters } from '../vocabulary/ScopeFilters'
 import { fold } from '../../services/practice'
-import { Search, Loading, Empty } from '../../components/UI'
-import { WordList, PracticeBar } from '../vocabulary/WordList'
+import { Dialog, Search, Loading, Empty } from '../../components/UI'
+import { oldLessons, oldPatterns } from '../../services/legacy'
+import { NoteEditor, WordList, PracticeBar } from '../vocabulary/WordList'
 import { Due, Resume } from '../vocabulary/Vocabulary'
 
+const legacyItems = [...oldLessons, ...oldPatterns]
 const tabs = ['Tất cả', 'Đã lưu', 'Hay sai', 'Hay quên', 'Có ghi chú']
 export default function Notebook() {
   const lib = useLibrary()
+  const [editing, edit] = useState(null)
   const [tab, setTab] = useState(0)
   const [query, setQuery] = useState('')
   const [selected, select] = useState([])
@@ -25,14 +28,18 @@ export default function Notebook() {
     const flags = [e.saved, incorrect, forgotten, e.note]
     return (tab ? flags[tab - 1] : flags.some(Boolean)) && matchesQuery(w, q, e.note)
   })
-  const lessons = lib.lessons.filter(
-    (l) =>
-      scope.contentType === 'all' &&
-      (scope.level === 'all' || scope.level === l.level) &&
-      [0, 4].includes(tab) &&
-      lib.entries[l.id]?.note &&
-      fold(l.title + ' ' + lib.entries[l.id].note).includes(fold(query)),
-  )
+  const archived = legacyItems.filter((item) => {
+    const entry = lib.entries[item.id]
+    if (
+      !entry ||
+      scope.contentType !== 'all' ||
+      (scope.level !== 'all' && scope.level !== item.level)
+    )
+      return false
+    const visible =
+      tab === 0 ? entry.note || entry.saved : tab === 1 ? entry.saved : tab === 4 && entry.note
+    return visible && fold([item.title, item.meaning, entry.note].join(' ')).includes(q)
+  })
   const list = selected.length ? words.filter((w) => selected.includes(w.id)) : words
   const session = lib.sessions.find(
     (s) => s.topicId.startsWith('notebook') && sessionFits(s, lib, scope),
@@ -99,20 +106,36 @@ export default function Notebook() {
           <WordList {...{ lib, words, selected, select }} />
         </>
       )}
-      {lessons.length > 0 && (
+      {archived.length > 0 && (
         <div className="paper lessons mt-4">
-          {lessons.map((l) => (
-            <Link className="lesson-note" key={l.id} to={'/grammar/' + l.level + '/' + l.id}>
+          {archived.map((item) => (
+            <button
+              type="button"
+              className="lesson-note w-full text-left"
+              key={item.id}
+              onClick={() => edit(item)}
+            >
               <BookOpen />
               <div>
-                <h3>{l.title}</h3>
-                <p>{lib.entries[l.id].note}</p>
+                <h3>{item.title}</h3>
+                {item.meaning && <small>{item.meaning}</small>}
+                <p>{lib.entries[item.id].note}</p>
               </div>
-            </Link>
+            </button>
           ))}
         </div>
       )}
-      {!words.length && !lessons.length && (
+      {editing && (
+        <Dialog title={editing.title} onClose={() => edit(null)}>
+          {editing.meaning && <p>{editing.meaning}</p>}
+          <NoteEditor
+            id={editing.id}
+            initial={lib.entries[editing.id]?.note}
+            onClose={() => edit(null)}
+          />
+        </Dialog>
+      )}
+      {!words.length && !archived.length && (
         <Empty
           title={
             tab || query || scope.level !== 'all' || scope.contentType !== 'all'
@@ -129,7 +152,7 @@ export default function Notebook() {
                   'Lưu từ khi học thẻ hoặc làm bài tập.',
                   'Từ trả lời sai trong ít nhất hai lượt độc lập sẽ xuất hiện ở đây.',
                   'Từ nhiều lần chọn “Chưa nhớ” hoặc được đánh dấu hay quên sẽ xuất hiện ở đây.',
-                  'Bạn có thể ghi chú trong chi tiết từ hoặc bài ngữ pháp.',
+                  'Bạn có thể ghi chú trong chi tiết từ hoặc cụm từ.',
                 ][tab]}
           </p>
           <Link className="btn" to="/vocabulary">

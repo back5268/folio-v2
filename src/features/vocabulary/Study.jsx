@@ -4,8 +4,15 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { BackLink, Loading, Empty, AudioButton } from '../../components/UI'
 import { db } from '../../database/db'
 import { useFolio, onFailure, cue } from '../../stores/useFolio'
-import { createSession, writeSession, undo, rate, answer } from '../../database/study'
-import { scopeOf, unit } from '../../services/library'
+import {
+  activeSession,
+  createSession,
+  writeSession,
+  undo,
+  rate,
+  answer,
+} from '../../database/study'
+import { activeTopicIds, scopeOf, unit } from '../../services/library'
 import { groups } from '../../services/practice'
 import { grades } from '../../services/scheduler'
 import { CombinedHeading, CombinedResults, CombinedList } from './CombinedStudy'
@@ -28,14 +35,11 @@ export default function Study() {
       : '/vocabulary'
   const title = topic?.title ?? (topicId.startsWith('notebook') ? 'Sổ tay' : 'Ôn từ đến hạn')
   const saved = useLiveQuery(
-    async () => (await db.sessions.get(topicId + '/' + mode)) ?? null,
-    [topicId, mode, state?.run],
+    async () => activeSession(await db.sessions.get(topicId + '/' + mode), catalog),
+    [topicId, mode, state?.run, catalog],
   )
   if (saved === undefined) return <Loading />
-  if (
-    (!saved?.plan && !Object.hasOwn(modes, mode)) ||
-    (!saved && (!topic || (['usage', 'blank'].includes(mode) && topic.contentType !== 'pattern')))
-  )
+  if ((!saved?.plan && !Object.hasOwn(modes, mode)) || (!saved && (!topic || mode === 'blank')))
     return (
       <Empty title="Chưa có nhóm học">
         <Link to={back}>Chọn nhóm</Link>
@@ -116,10 +120,7 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
   }
   function restart(list, opts = {}) {
     show(40)
-    update(
-      { ...createSession(session.topicId, mode, list, catalog, opts), activity: session.activity },
-      'new',
-    )
+    update(createSession(session.topicId, mode, list, catalog, opts), 'new')
   }
   const undoButton = session.lastRated && (
     <button className="text-link" disabled={busy} onClick={() => update({}, 'undo')}>
@@ -137,7 +138,7 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
       {setup && (
         <CombinedSetup
           session={session}
-          topicIds={plan.topicIds}
+          topicIds={activeTopicIds(plan)}
           editTopics={setup === 'topics'}
           onClose={() => configure(null)}
         />
@@ -216,12 +217,6 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
                           ? 'Đúng'
                           : 'Bạn đã trả lời “' + a?.value + '”'}
                   </p>
-                  {a && w.practice && (
-                    <p className="result-usage">
-                      {['translation', 'order'].includes(a.activity) ? w.examples[1][0] : w.example}{' '}
-                      · {w.usage}
-                    </p>
-                  )}
                   {session.questions?.[i]?.type === 'write' && (
                     <PhraseCorrection word={w} answer={a} />
                   )}

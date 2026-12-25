@@ -3,7 +3,6 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import {
   Bookmark,
   TextCursorInput,
-  PenLine,
   NotebookPen,
   Layers,
   SpellCheck,
@@ -17,7 +16,6 @@ import { db, editEntry } from '../../database/db'
 import { useFolio, onFailure, notify } from '../../stores/useFolio'
 import { kinds } from '../../services/library'
 import { blankPrompt } from '../../services/combined'
-import { activities } from '../../services/application'
 import { stats } from '../../services/practice'
 import { modes, useStart } from './launch'
 
@@ -29,25 +27,23 @@ const icons = {
   matching: Grid2x2,
   test: ClipboardCheck,
   blank: TextCursorInput,
-  usage: PenLine,
 }
 export function PracticeBar({ words, lib, topic = 'notebook', group = null, size }) {
   const start = useStart()
   const blanks = words.filter(blankPrompt)
-  const patterns = words.filter((w) => w.practice)
   return (
     <div className="row modes">
       {Object.entries(modes).map(([id, title]) => {
         const Icon = icons[id]
-        const subset = id === 'blank' ? blanks : id === 'usage' ? patterns : null
-        if (subset && !subset.length) return null
+        const blank = id === 'blank'
+        if (blank && !blanks.length) return null
         return (
           <button
             className={'btn ' + (id === 'flashcards' ? '' : 'secondary')}
             key={id}
             onClick={() =>
-              start(topic, subset ?? words, id, {
-                group: subset && (id === 'blank' || subset.length !== words.length) ? null : group,
+              start(topic, blank ? blanks : words, id, {
+                group: blank ? null : group,
                 size,
                 status: lib.status,
                 entries: lib.entries,
@@ -56,7 +52,7 @@ export function PracticeBar({ words, lib, topic = 'notebook', group = null, size
           >
             <Icon />
             {title}
-            {subset && ' (' + subset.length + ')'}
+            {blank && ' (' + blanks.length + ')'}
           </button>
         )
       })}
@@ -173,14 +169,11 @@ function Usage({ word, follow }) {
       )}
       {related.length > 0 && (
         <section>
-          <b>{word.contentType === 'pattern' ? 'Mục liên quan' : 'Cách dùng và kết hợp từ'}</b>
+          <b>Cách dùng và kết hợp từ</b>
           {related.map((item) => (
             <button type="button" key={item.id} className="related" onClick={() => follow(item)}>
               <strong lang="en">{item.en}</strong> <span>›</span>
               {item.formula && <small>{item.formula}</small>}
-              {word.contentType === 'word' && item.practice && (
-                <small lang="en">{item.example}</small>
-              )}
             </button>
           ))}
         </section>
@@ -278,7 +271,6 @@ function Details({ word, onClose, follow, previous }) {
             <p key={a.id}>
               <small>
                 {new Date(a.at).toLocaleString('vi-VN')} · {modes[a.mode]}
-                {a.activity && ' · ' + activities[a.activity]}
               </small>
               <br />
               <span className={a.correct ? 'success' : 'error'}>

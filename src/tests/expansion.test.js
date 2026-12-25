@@ -26,7 +26,10 @@ import {
 import { blankPrompt, planWords } from '../services/combined'
 import { scopeOf, sessionFits, matchesQuery } from '../services/library'
 
-const catalog = await readCatalog()
+const catalog = readCatalog()
+const legacyLessons = ['A1', 'A2'].flatMap(
+  (level) => JSON.parse(readFileSync('Folio_Grammar_' + level + '.json', 'utf8')).lessons,
+)
 const { words, topics, byId } = catalog
 const phrase = byId['A2:phrase:take care of']
 const decks = [
@@ -55,8 +58,8 @@ test.each(decks)(
 )
 
 test('source identity preserves English homographs and multiword Oxford keys', () => {
-  expect(Object.keys(byId)).toHaveLength(2453)
-  expect(new Set(topics.map((t) => t.id)).size).toBe(67)
+  expect(Object.keys(byId)).toHaveLength(2303)
+  expect(new Set(topics.map((t) => t.id)).size).toBe(55)
   const repeated = words.filter((w) => w.level === 'A2' && byId['A1:' + normalize(w.en)])
   expect(repeated).toHaveLength(74)
   for (const w of repeated) expect(w.part).not.toBe(byId['A1:' + normalize(w.en)].part)
@@ -113,7 +116,7 @@ test('both quiz directions use four distinct options from the same deck, even fo
     }),
   ).toBe(true)
   const pairs = makeMatches(words, words)
-  expect(new Set(pairs.flatMap((m) => m.ids)).size).toBe(2453)
+  expect(new Set(pairs.flatMap((m) => m.ids)).size).toBe(2303)
   for (const m of pairs)
     expect(
       m.right.every((id, i) => m.right.slice(i + 1).every((x) => distinct(byId[id], byId[x]))),
@@ -125,19 +128,12 @@ test('cloze needs both an exact form and surrounding text from the supplied exam
   expect(blankPrompt(byId['A2:phrase:have difficulty doing something'])).toBe('')
   expect(blankPrompt(byId['A2:phrase:what do you do?'])).toBe('')
   expect(
-    ['A1', 'A2'].map(
-      (level) =>
-        words.filter((w) => w.level === level && w.contentType === 'phrase' && blankPrompt(w))
-          .length,
-    ),
+    ['A1', 'A2'].map((level) => words.filter((w) => w.level === level && blankPrompt(w)).length),
   ).toEqual([207, 187])
 })
 
-test('word and phrase rotation remains balanced with two selected types', () => {
-  const planned = planWords(
-    words.filter((w) => w.contentType !== 'pattern'),
-    { size: 30, order: 'balanced' },
-  )
+test('balanced rotation gives each type half the slots across topics, levels and consecutive rounds', () => {
+  const planned = planWords(words, { size: 30, order: 'balanced' })
   expect(new Set(planned.map((w) => w.id)).size).toBe(2303)
   for (let i = 0; i < 300; i += 30) {
     const group = planned.slice(i, i + 30)
@@ -162,7 +158,7 @@ test('V2 migration is atomic, incremental, repeatable and keeps personal data an
     oldTopics = legacy(topics)
   await db.words.bulkAdd(oldWords)
   await db.topics.bulkAdd(oldTopics)
-  await db.lessons.bulkAdd(catalog.lessons)
+  await db.lessons.bulkAdd(legacyLessons)
   const meta = { id: 'dataset', version: 'v2-before-expansion', updated: 1 }
   await db.meta.add(meta)
   await db.settings.add({
@@ -176,7 +172,7 @@ test('V2 migration is atomic, incremental, repeatable and keeps personal data an
   const wrong = { wordId: target.id, value: 'ice', correct: false }
   const writing = createSession(target.topicId, 'writing', [target], catalog)
   await answer({ ...writing, answers: [wrong] }, wrong)
-  for (const lesson of [catalog.lessons[0], catalog.lessons.at(-1)]) {
+  for (const lesson of [legacyLessons[0], legacyLessons.at(-1)]) {
     const rows = lesson.final.map((q) => ({ id: q.id, value: q.answer, correct: true }))
     await db.grammar.add({
       id: lesson.id,
@@ -209,13 +205,13 @@ test('V2 migration is atomic, incremental, repeatable and keeps personal data an
   expect((await serial()).tables).toEqual(before.tables)
   await loadCatalog()
   const metadata = await db.meta.toArray()
-  expect(metadata.filter((r) => r.id.startsWith('dataset:'))).toHaveLength(8)
+  expect(metadata.filter((r) => r.id.startsWith('dataset:'))).toHaveLength(4)
   expect((await serial()).tables).toEqual(before.tables)
   expect((await db.words.bulkGet(oldWords.map((w) => w.id))).map((w) => w.id)).toEqual(
     oldWords.map((w) => w.id),
   )
-  expect(await db.words.count()).toBe(2453)
-  expect(await db.topics.count()).toBe(67)
+  expect(await db.words.count()).toBe(2303)
+  expect(await db.topics.count()).toBe(55)
   expect(await db.lessons.count()).toBe(32)
   expect(await seed(catalog)).toBe(false)
   expect(await db.meta.toArray()).toEqual(metadata)
@@ -268,7 +264,7 @@ test('V2 migration is atomic, incremental, repeatable and keeps personal data an
   const latest = await serial()
   await restore(before)
   expect((await serial()).tables).toEqual(before.tables)
-  expect(await db.words.count()).toBe(2453)
+  expect(await db.words.count()).toBe(2303)
   expect((await db.words.get(phrase.id)).meaning).toBe(phrase.meaning)
   await restore(latest)
   expect((await serial()).tables).toEqual(latest.tables)

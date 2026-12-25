@@ -11,7 +11,9 @@ Bốn tệp TSV từ vựng và cụm từ dưới đây dùng UTF-8 không BOM,
 
 Hai bộ Oxford có cùng tên chủ đề theo thứ tự. Hai bộ cụm từ có cách phân nhóm riêng. Mỗi chủ đề được định danh theo bộ và cấp độ. Các mục Oxford gồm nhiều tiếng, như *ice cream* hay *according to*, tiếp tục thuộc bộ từ vựng. Tệp cụm từ ghi rõ cấp độ mang tính tham khảo. Bốn tệp trên không cung cấp IPA hay bản dịch câu ví dụ.
 
-## Đối chiếu cấu trúc vận dụng
+## Đối chiếu cấu trúc vận dụng ở bản ngày 24/12/2026
+
+Từ ngày 25/12/2026, Folio giữ từ và cụm từ ở thư viện, chuyển phần tra cứu sang tài liệu ngữ pháp mới. Bảng sau ghi lại quyết định phân loại của phiên bản trước.
 
 Đã rà soát 250 cụm A1 và 286 cụm A2. Giữ nguyên phân loại và ID của cả 536 cụm. Hai tệp `Folio_Patterns_*.tsv` bổ sung 150 cấu trúc có 300 ví dụ kèm bản dịch. Bộ đọc kiểm tra trùng cách viết với cả bốn tệp ở trên và giữa hai mức mới. Việc phân biệt hai cách dùng gần nhau còn dựa vào nghĩa, vị trí tân ngữ và ví dụ.
 

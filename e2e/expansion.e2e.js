@@ -43,10 +43,9 @@ test('library scopes, A2 words and phrases, accents, topics, saved entries and r
   await open(p)
   await expect(p.locator('.library-level [aria-pressed=true]')).toHaveText('A1')
   await expect(p.locator('.type-switch button')).toHaveText([
-    'Tất cả (1215)',
+    'Tất cả (1150)',
     'Từ vựng (900)',
     'Cụm từ (250)',
-    'Cấu trúc vận dụng (65)',
   ])
   await button(p, 'Cụm từ (250)').click()
   await expect(p.locator('.topic')).toHaveCount(12)
@@ -183,8 +182,8 @@ test('all of either level, isolated combined sessions and explicit cross-level s
 }) => {
   await open(p)
   for (const [name, n, count] of [
-    ['A1', 1215, 34],
-    ['A2', 1238, 33],
+    ['A1', 1150, 28],
+    ['A2', 1153, 27],
   ]) {
     await level(p, name)
     await expect(p.locator('.combined-notice')).toHaveCount(0)
@@ -204,11 +203,11 @@ test('all of either level, isolated combined sessions and explicit cross-level s
   }
   await level(p, 'A1')
   await p.locator('.combined-notice a').click()
-  await expect(p.locator('.pager')).toContainText('2 / 1215')
+  await expect(p.locator('.pager')).toContainText('2 / 1150')
   await navigate(p, 'vocabulary')
   await button(p, 'Học tất cả').click()
   await dialog(p).getByLabel('Trình độ', { exact: true }).selectOption('all')
-  await expect(dialog(p)).toContainText('67 chủ đề · 1767 từ · 536 cụm từ · 150 cấu trúc')
+  await expect(dialog(p)).toContainText('55 chủ đề · 1767 từ · 536 cụm từ')
   await dialog(p).getByLabel('Loại nội dung', { exact: true }).selectOption('phrase')
   await expect(dialog(p)).toContainText('23 chủ đề · 536 cụm từ')
   await dialog(p).getByLabel('Chế độ học', { exact: true }).selectOption('blank')
@@ -216,14 +215,13 @@ test('all of either level, isolated combined sessions and explicit cross-level s
   await dialog(p).getByLabel('Chế độ học', { exact: true }).selectOption('flashcards')
   await dialog(p).getByLabel('Loại nội dung', { exact: true }).selectOption('all')
   await button(dialog(p), '30 mục').click()
-  await expect(dialog(p)).toContainText('Lượt này 30 / 2453 mục')
+  await expect(dialog(p)).toContainText('Lượt này 30 / 2303 mục')
   await button(dialog(p), 'Bắt đầu học').click()
   await expect(p.locator('.pager')).toContainText('1 / 30')
   const { sessions, items } = await snapshot(p)
   expect(sessions).toHaveLength(3)
   const batch = items.find((b) => b.length === 30)
-  for (const type of ['word', 'phrase', 'pattern'])
-    expect(batch.filter((w) => w.contentType === type)).toHaveLength(10)
+  expect(batch.filter((w) => w.contentType === 'phrase')).toHaveLength(15)
   expect(new Set(batch.map((w) => w.topicId)).size).toBe(30)
   expect(new Set(batch.map((w) => w.level)).size).toBe(2)
   await p.getByLabel('Chế độ học', { exact: true }).selectOption('list')

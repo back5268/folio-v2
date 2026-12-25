@@ -2,8 +2,7 @@ import { useState } from 'react'
 import { AudioButton, Progress } from '../../components/UI'
 import { useShortcuts } from '../../hooks/useShortcuts'
 import { blankPrompt } from '../../services/combined'
-import Application from './Application'
-import { checkWord, grade, phraseDiff } from '../../services/practice'
+import { checkWord, phraseDiff } from '../../services/practice'
 import { SaveButton } from './WordList'
 
 export function PhraseCorrection({ word, answer }) {
@@ -51,7 +50,7 @@ function Matching({ session, catalog, update, busy }) {
       <p className="mt-2">Chọn thẻ bên trái, sau đó chọn nghĩa bên phải.</p>
       <div
         className={
-          batch.ids.some((id) => catalog.byId[id].contentType !== 'word')
+          batch.ids.some((id) => catalog.byId[id].contentType === 'phrase')
             ? 'pairs phrase-pairs'
             : 'pairs'
         }
@@ -80,9 +79,6 @@ function Matching({ session, catalog, update, busy }) {
         <p role="status" className={feedback.correct ? 'success' : 'error'}>
           {feedback.correct ? 'Đúng' : 'Chưa đúng'} · {catalog.byId[feedback.wordId].en} —{' '}
           {catalog.byId[feedback.wordId].meaning}
-          {catalog.byId[feedback.wordId].practice && (
-            <span className="block result-usage">{catalog.byId[feedback.wordId].usage}</span>
-          )}
         </p>
       )}
     </>
@@ -107,7 +103,6 @@ function Question({ session, word, catalog, update, busy }) {
         w.meaning === word.meaning &&
         w.en.split(' ').length === length,
     )
-  const complete = word.practice && writing
   const english = q.type === 'meaning'
   const test = mode === 'test'
   const result = answers[index]
@@ -115,11 +110,7 @@ function Question({ session, word, catalog, update, busy }) {
   const advance = { done: last, index: last ? index : index + 1 }
   function submit(v) {
     if (result || !v.trim() || busy) return
-    const correct = complete
-      ? grade(word.practice, v)
-      : writing
-        ? checkWord(word, v, catalog.words)
-        : v === word.id
+    const correct = writing ? checkWord(word, v, catalog.words) : v === word.id
     const value = writing ? v : catalog.byId[v][english ? 'meaning' : 'en']
     const row = { wordId: word.id, value, correct }
     update({ answers: [...answers, row], ...(test ? advance : {}) }, 'answer', row)
@@ -135,7 +126,7 @@ function Question({ session, word, catalog, update, busy }) {
     <>
       <div className="between">
         <h3>
-          {mode === 'blank' || complete
+          {mode === 'blank'
             ? 'Điền từ còn thiếu'
             : writing
               ? phrase
@@ -143,11 +134,9 @@ function Question({ session, word, catalog, update, busy }) {
                 : 'Viết từ tiếng Anh'
               : english
                 ? 'Chọn nghĩa tiếng Việt đúng'
-                : word.practice
-                  ? 'Chọn cấu trúc tiếng Anh đúng'
-                  : phrase
-                    ? 'Chọn cụm từ tiếng Anh đúng'
-                    : 'Chọn từ tiếng Anh đúng'}
+                : phrase
+                  ? 'Chọn cụm từ tiếng Anh đúng'
+                  : 'Chọn từ tiếng Anh đúng'}
         </h3>
         {!test && (
           <div className="flex">
@@ -157,12 +146,12 @@ function Question({ session, word, catalog, update, busy }) {
         )}
       </div>
       <div className="prompt">
-        {mode === 'blank' || complete ? blankPrompt(word) : english ? word.en : word.meaning}
+        {mode === 'blank' ? blankPrompt(word) : english ? word.en : word.meaning}
       </div>
       {mode !== 'learn' && (
         <p className="text-center mb-4">
           {word.level} · {part}
-          {complete ? ' · ' + word.translation : mode === 'blank' && ' · ' + word.meaning}
+          {mode === 'blank' && ' · ' + word.meaning}
           {phrase && writing && mode !== 'blank' && ' · ' + length + ' từ'}
           {ambiguous && ' · Bắt đầu bằng “' + word.en[0] + '”'}
         </p>
@@ -182,10 +171,8 @@ function Question({ session, word, catalog, update, busy }) {
           }}
         >
           <input
-            aria-label={complete ? 'Phần còn thiếu' : phrase ? 'Cụm từ tiếng Anh' : 'Từ tiếng Anh'}
-            placeholder={
-              complete ? 'Nhập phần còn thiếu…' : phrase ? 'Nhập cả cụm từ…' : 'Nhập từ tiếng Anh…'
-            }
+            aria-label={phrase ? 'Cụm từ tiếng Anh' : 'Từ tiếng Anh'}
+            placeholder={phrase ? 'Nhập cả cụm từ…' : 'Nhập từ tiếng Anh…'}
             className="response grow"
             autoComplete="off"
             autoCorrect="off"
@@ -232,13 +219,6 @@ function Question({ session, word, catalog, update, busy }) {
           <p className={result.correct ? 'success' : 'error'}>
             {result.correct ? 'Chính xác' : 'Chưa đúng'} · {word.en} — {word.meaning}
           </p>
-          {word.practice && (
-            <div className="exercise-usage">
-              <b>{word.formula}</b>
-              <p>{word.example}</p>
-              <p>{word.usage}</p>
-            </div>
-          )}
           {writing && <PhraseCorrection word={word} answer={result} />}
           <button className="btn" onClick={() => update(advance)}>
             {last ? 'Xem kết quả' : 'Tiếp theo'}
@@ -257,13 +237,7 @@ export default function Exercises(props) {
         {matching ? 'Đã ghép ' + answers.length : 'Câu ' + (index + 1)} / {ids.length}
       </span>
       <Progress value={answers.length} total={ids.length} label="Tiến độ bài luyện" />
-      {matching ? (
-        <Matching {...props} />
-      ) : mode === 'usage' || (mode === 'learn' && props.word.practice) ? (
-        <Application {...props} />
-      ) : (
-        <Question key={index} {...props} />
-      )}
+      {matching ? <Matching {...props} /> : <Question key={index} {...props} />}
     </div>
   )
 }

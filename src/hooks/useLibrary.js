@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
+import { activeSession } from '../database/study'
 import { db } from '../database/db'
 import { useFolio } from '../stores/useFolio'
 import { stats } from '../services/practice'
@@ -29,9 +30,11 @@ export function useLibrary() {
     return {
       entries: Object.fromEntries(entries.map((e) => [e.id, e])),
       cards: Object.fromEntries(cards.map((c) => [c.id, c])),
-      sessions: sessions.filter((s) => !s.done || s.plan?.remaining.length),
+      sessions: sessions
+        .map((s) => activeSession(s, catalog))
+        .filter((s) => s && (!s.done || s.plan?.remaining.length)),
     }
-  }, [])
+  }, [catalog])
   if (!snapshot) return null
   const { entries, cards } = snapshot
   return { ...catalog, ...snapshot, status: (id) => stats(entries[id], cards[id], now) }

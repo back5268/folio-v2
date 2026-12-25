@@ -1,6 +1,6 @@
 # Nội dung cần xem lại
 
-Các trường hợp dưới đây giữ nguyên văn bản và đáp án của ba tệp nguồn. Các bước kiểm tra cấu trúc và đối chiếu với đáp án mẫu đều đạt. Việc rà soát này chưa thay thế hiệu đính chuyên môn.
+Các dòng mang mã `folio-vn-` thuộc bộ bài tập cũ, đã ngừng hiển thị khi chuyển sang sổ tay tra cứu. Các bước kiểm tra cấu trúc và đối chiếu với đáp án mẫu đều đạt. Việc rà soát này chưa thay thế hiệu đính chuyên môn.
 
 | Vị trí | Điểm cần xem |
 | --- | --- |
@@ -13,4 +13,4 @@ Các trường hợp dưới đây giữ nguyên văn bản và đáp án của 
 | folio-vn-a2-07-q3 | “It is the ____ expensive room in the hotel.” Đáp án là “most”. Nếu chỉ có hai phòng thì “more” cũng có thể phù hợp. Có thể nói rõ số phòng. |
 | folio-vn-a2-15-q4 | Có thể đưa mệnh đề điều kiện lên đầu. Câu sắp xếp hiện đối chiếu với thứ tự trong đáp án gốc. |
 
-Trong bài từ vựng, Folio loại các lựa chọn có nghĩa trùng hoặc chồng lấn theo từng phần ngăn bởi dấu chấm phẩy. Khi luyện viết, từ loại xuất hiện cùng nghĩa để phân biệt các trường hợp đồng hình tiếng Việt. Các mục cùng từ loại và cùng toàn bộ nghĩa, chẳng hạn “bike” và “bicycle”, được chấp nhận thay nhau. Phép so khớp văn bản không bao quát mọi từ đồng nghĩa theo ngữ cảnh. Phần dịch ngữ pháp luôn do người học tự đối chiếu.
+Trong bài từ vựng, Folio loại các lựa chọn có nghĩa trùng hoặc chồng lấn theo từng phần ngăn bởi dấu chấm phẩy. Khi luyện viết, từ loại xuất hiện cùng nghĩa để phân biệt các trường hợp đồng hình tiếng Việt. Các mục cùng từ loại và cùng toàn bộ nghĩa, chẳng hạn “bike” và “bicycle”, được chấp nhận thay nhau. Phép so khớp văn bản không bao quát mọi từ đồng nghĩa theo ngữ cảnh.

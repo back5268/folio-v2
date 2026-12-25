@@ -16,6 +16,7 @@ import { useLibrary } from '../../hooks/useLibrary'
 import { useFolio } from '../../stores/useFolio'
 import { fold, groups, shuffle } from '../../services/practice'
 import {
+  activeTopicIds,
   inScope,
   kinds,
   matchesQuery,
@@ -147,14 +148,11 @@ function Cover({ topic, words, lib, onToggle, selected }) {
 }
 function Library({ lib }) {
   const [query, setQuery] = useState('')
-  const {
-    libraryLevel: level = 'A1',
-    libraryType: contentType = 'all',
-    view,
-  } = useFolio((s) => s.preferences)
+  const { libraryLevel: level = 'A1', libraryType, view } = useFolio((s) => s.preferences)
   const configure = useFolio((s) => s.configure)
   const [selection, select] = useState(null)
   const [setup, setSetup] = useState(null)
+  const contentType = Object.hasOwn(kinds, libraryType) ? libraryType : 'all'
   const scope = { level, contentType }
   const levelWords = lib.words.filter((w) => w.level === level)
   const words = levelWords.filter((w) => inScope(w, scope))
@@ -226,18 +224,13 @@ function Library({ lib }) {
           </button>
         ))}
       </div>
-      {contentType === 'pattern' && (
-        <small className="pattern-source">
-          Folio biên soạn · {level} là mức gợi ý. Chọn một nhóm để luyện đặt câu.
-        </small>
-      )}
       {!selecting &&
         combined.map((s) => (
           <CombinedNotice
             key={s.id}
             session={s}
             scope={sessionScope(s, lib)}
-            onNew={() => setSetup(s.plan.topicIds)}
+            onNew={() => setSetup(activeTopicIds(s.plan))}
           />
         ))}
       {!selecting && (last || words.some((w) => lib.status(w.id).due)) && (
@@ -307,7 +300,7 @@ function Library({ lib }) {
           ))}
         </div>
       </div>
-      {['word', 'phrase', 'pattern'].map((kind) => {
+      {['word', 'phrase'].map((kind) => {
         const group = visible.filter((t) => t.contentType === kind)
         return (
           group.length > 0 && (

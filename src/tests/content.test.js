@@ -1,11 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import tsv from '../../Oxford_A1.tsv?raw'
-import A1 from '../../Folio_Grammar_A1.json'
-import A2 from '../../Folio_Grammar_A2.json'
 import { readContent } from '../services/content'
 import {
   normalize,
-  grade,
   fold,
   shuffle,
   groups,
@@ -14,8 +11,8 @@ import {
   checkWord,
   distinct,
 } from '../services/practice'
-const catalog = readContent({ A1: tsv }, { A1, A2 })
-const { words, topics, lessons, types } = catalog
+const catalog = readContent({ A1: tsv })
+const { words, topics } = catalog
 describe('Nguồn chính thức', () => {
   test('giữ 900 dòng, đúng trường và đúng thứ tự', () => {
     expect(words).toHaveLength(900)
@@ -32,31 +29,12 @@ describe('Nguồn chính thức', () => {
       expect(words.filter((w) => w.en === en)).toHaveLength(1)
   })
   test('ID không phụ thuộc vào thứ tự và nghĩa', () => {
-    const data = readContent({ A1: tsv.replace('về; khoảng', 'nghĩa mới') }, { A1, A2 })
+    const data = readContent({ A1: tsv.replace('về; khoảng', 'nghĩa mới') })
     expect(data.words[1].id).toBe(words[1].id)
   })
   test('từ chối thiếu dòng hoặc sai mã hóa', () => {
     for (const raw of [tsv.split('\n').slice(0, 890).join('\n'), tsv.replace('khoảng', '�')])
-      expect(() => readContent({ A1: raw }, { A1, A2 })).toThrow()
-  })
-  test('32 bài, 224 câu với ID duy nhất', () => {
-    expect(lessons).toHaveLength(32)
-    expect(lessons.flatMap((l) => l.questions)).toHaveLength(160)
-    expect(lessons.flatMap((l) => l.final)).toHaveLength(64)
-    expect(types).toEqual({ choice: 128, order: 32, translation: 64 })
-    const questions = lessons.flatMap((l) => [...l.questions, ...l.final])
-    expect(new Set(questions.map((q) => q.id)).size).toBe(224)
-    for (const q of questions)
-      if (q.type === 'order')
-        expect(grade(q, ' ' + q.answer.toUpperCase().replace(/[.?]/g, '') + ' ')).toBe(true)
-    expect(lessons[0].parts[0][3]).toBeNull()
-  })
-  test.each(['id', 'answer', 'lessonId', 'order'])('báo lỗi %s', (key) => {
-    const bad = structuredClone(A1)
-    const qs = bad.lessons[0].questions
-    if (key === 'order') qs[3].prompt = 'missing'
-    else qs[0][key] = key === 'id' ? qs[1].id : 'missing'
-    expect(() => readContent({ A1: tsv }, { A1: bad, A2 })).toThrow()
+      expect(() => readContent({ A1: raw })).toThrow()
   })
 })
 describe('Luyện tập', () => {

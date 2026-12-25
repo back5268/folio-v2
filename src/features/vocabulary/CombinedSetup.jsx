@@ -4,7 +4,15 @@ import { ArrowRight, Layers, ChevronDown, X } from 'lucide-react'
 import { Dialog, IconButton, Loading } from '../../components/UI'
 import { useLibrary } from '../../hooks/useLibrary'
 import { onFailure, useFolio, notify } from '../../stores/useFolio'
-import { scopeOf, selectedTopics, inScope, totals, unit, kinds } from '../../services/library'
+import {
+  activeTopicIds,
+  scopeOf,
+  selectedTopics,
+  inScope,
+  totals,
+  unit,
+  kinds,
+} from '../../services/library'
 import { ScopeFilters } from './ScopeFilters'
 import { blankPrompt, combinedKey, filters, orders, scopes } from '../../services/combined'
 import { beginCombined, switchCombined, writeSession } from '../../database/study'
@@ -14,7 +22,7 @@ import { combinedModes, route } from './launch'
 const sizes = [5, 10, 20, 30, 50, 100, 0]
 const defaults = { filter: 'all', mode: 'flashcards', size: 10, order: 'balanced' }
 
-export function ModeSelect({ mode, onChange, allowBlank, allowUsage, disabled }) {
+export function ModeSelect({ mode, onChange, allowBlank, disabled }) {
   return (
     <select
       aria-label="Chế độ học"
@@ -23,7 +31,7 @@ export function ModeSelect({ mode, onChange, allowBlank, allowUsage, disabled })
       disabled={disabled}
     >
       {Object.entries(combinedModes).map(([key, label]) =>
-        (key !== 'blank' || allowBlank) && (key !== 'usage' || allowUsage) ? (
+        key !== 'blank' || allowBlank ? (
           <option key={key} value={key}>
             {label}
           </option>
@@ -48,10 +56,10 @@ export function CombinedNotice({ session, onNew, scope }) {
     <>
       <div className="paper notice between combined-notice">
         <div>
-          <h3>Học kết hợp · {session.plan.topicIds.length} chủ đề</h3>
+          <h3>Học kết hợp · {activeTopicIds(session.plan).length} chủ đề</h3>
           <small>
             {scope.level === 'all' ? 'A1 + A2' : scope.level} ·{' '}
-            {scope.contentType === 'all' ? 'Nhiều loại nội dung' : kinds[scope.contentType]} ·{' '}
+            {scope.contentType === 'all' ? 'Từ và cụm từ' : kinds[scope.contentType]} ·{' '}
             {combinedModes[session.mode]} ·{' '}
             {session.done
               ? 'Đã xong lượt'
@@ -107,7 +115,10 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
   const [order, setOrder] = useState(session?.plan.order ?? preferences.order)
   const [size, setSize] = useState(session?.size ?? preferences.size)
   const [custom, setCustom] = useState(!sizes.includes(size))
-  const [choice, setMode] = useState(session?.mode ?? preferences.mode)
+  const [choice, setMode] = useState(
+    session?.mode ??
+      (Object.hasOwn(combinedModes, preferences.mode) ? preferences.mode : defaults.mode),
+  )
   const [busy, setBusy] = useState(false)
   const [expanded, expand] = useState(!!editTopics)
   if (!lib) return <Loading />
@@ -116,18 +127,14 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
   const picked = selectedTopics(available, selected)
   const noun = unit(scopeOf(picked).contentType)
   const blanks = options[filter].filter(blankPrompt)
-  const patterns = options[filter].filter((w) => w.practice)
-  const subset = choice === 'blank' ? blanks : choice === 'usage' ? patterns : null
-  const mode = subset && !subset.length ? 'flashcards' : choice
-  const eligible = subset?.length ? subset : options[filter]
+  const mode = choice === 'blank' && !blanks.length ? 'flashcards' : choice
+  const eligible = mode === 'blank' ? blanks : options[filter]
   const count = size === 0 ? eligible.length : Math.min(Number(size), eligible.length)
   const switching =
     session &&
     mode !== session.mode &&
-    (!['blank', 'usage'].includes(mode) ||
-      [...session.ids, ...session.plan.remaining].every((id) =>
-        mode === 'usage' ? lib.byId[id].practice : blankPrompt(lib.byId[id]),
-      )) &&
+    (mode !== 'blank' ||
+      [...session.ids, ...session.plan.remaining].every((id) => blankPrompt(lib.byId[id]))) &&
     Number(size) === session.size &&
     session.plan.order === order &&
     session.plan.filter === filter &&
@@ -242,20 +249,13 @@ export function CombinedSetup({ topicIds, session, editTopics, onClose }) {
           </label>
           <label>
             Chế độ học
-            <ModeSelect
-              mode={mode}
-              onChange={setMode}
-              allowBlank={!!blanks.length}
-              allowUsage={!!patterns.length}
-            />
+            <ModeSelect mode={mode} onChange={setMode} allowBlank={!!blanks.length} />
           </label>
         </div>
-        {mode === 'usage' && (
-          <small>Chỉ luyện {eligible.length} cấu trúc có bài tập đặt câu.</small>
-        )}
         {mode === 'blank' && (
           <small>
-            {eligible.length} câu ví dụ phù hợp trong {options[filter].length} {noun} đã lọc.
+            {eligible.length} câu ví dụ có nguyên cụm từ trong {options[filter].length} {noun} đã
+            lọc.
           </small>
         )}
         <fieldset>

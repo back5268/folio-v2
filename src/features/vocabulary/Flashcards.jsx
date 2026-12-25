@@ -49,13 +49,11 @@ function Ratings({ id, busy, onRate }) {
 function FlashFace({ word, back, flipped, reverse, accent, flip, details, note, topicName }) {
   const showEnglish = reverse === back
   const phrase = word.contentType === 'phrase'
-  const pattern = word.contentType === 'pattern'
-  const style =
-    phrase || pattern
-      ? 'word phrase' + (word.en.length > 18 ? ' extended' : '')
-      : word.en.length > 9
-        ? 'word long'
-        : 'word'
+  const style = phrase
+    ? 'word phrase' + (word.en.length > 18 ? ' extended' : '')
+    : word.en.length > 9
+      ? 'word long'
+      : 'word'
   return (
     <div
       className={'paper card-face flash-face ' + (back ? 'back' : '')}

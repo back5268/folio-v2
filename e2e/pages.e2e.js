@@ -6,18 +6,16 @@ const routes = [
   ['vocabulary/a2-01', '.word-list'],
   ['vocabulary/a1-phrase-01/flashcards', '.flash-face[aria-hidden=false] .phrase'],
   ['vocabulary/a2-phrase-07/quiz', '.exercise .options'],
-  ['vocabulary/a1-pattern-05/flashcards', '.flash-face[aria-hidden=false] .phrase'],
-  ['vocabulary/a2-pattern-01/usage', '.application .options'],
   ['vocabulary/a1-01/flashcards', '.flash-face[aria-hidden=false]'],
   ...['learn', 'quiz', 'writing', 'matching', 'test'].map((mode) => [
     'vocabulary/a1-01/' + mode,
     '.exercise',
   ]),
-  ['grammar', '.lesson-link'],
-  ['grammar/A1', '.lesson-link'],
-  ['grammar/A2', '.lesson-link'],
-  ['grammar/A1/folio-vn-a1-01', '.lesson'],
-  ['grammar/A2/folio-vn-a2-16', '.lesson'],
+  ['grammar', '.ref-group'],
+  ['grammar/A1', '.ref-group'],
+  ['grammar/A2', '.ref-group'],
+  ['grammar/A1/folio-vn-a1-01', '.ref-book'],
+  ['grammar/A2/folio-vn-a2-16', '.ref-book'],
   ['notebook', '.tabs'],
 ]
 
@@ -65,12 +63,12 @@ for (const [path, selector] of routes) {
 test('Pages · landing page, fonts, artwork and favicon', async ({ page, baseURL }) => {
   expect((await page.goto(baseURL)).status()).toBe(200)
   await expect(page).toHaveURL(baseURL + '#/vocabulary')
-  await expect(page.locator('.topic')).toHaveCount(34)
+  await expect(page.locator('.topic')).toHaveCount(28)
   const icon = await page.locator('link[rel=icon]').evaluate((node) => node.href)
   expect(icon).toBe(baseURL + 'folio.svg')
   expect((await page.request.get(icon)).headers()['content-type']).toContain('image/svg+xml')
   const images = page.locator('.topic img')
-  await expect(images).toHaveCount(34)
+  await expect(images).toHaveCount(28)
   await images.evaluateAll((nodes) =>
     Promise.all(
       nodes.map((img) => {
@@ -145,12 +143,12 @@ test('Pages · content, notes and FSRS survive a fresh page load', async ({ page
     })
   const before = await snapshot()
   expect(before).toMatchObject({
-    words: 1215,
-    a2: 1238,
-    topicsA2: 33,
-    topics: 34,
-    levels: [16, 16],
-    questions: 224,
+    words: 1150,
+    a2: 1153,
+    topicsA2: 27,
+    topics: 28,
+    levels: [0, 0],
+    questions: 0,
     entries: [{ saved: true, note: 'Kiểm tra sau cập nhật' }],
   })
   expect(before.cards).toHaveLength(1)
