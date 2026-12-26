@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto'
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import reference from '../../Folio_Grammar_Reference.json'
-import { indexReference, lookup, oldTarget } from '../services/reference'
+import { filterVerbs, indexReference, lookup, oldTarget } from '../services/reference'
 import { oldLessons, oldPatterns } from '../services/legacy'
 import { readCatalog } from '../database/catalog'
 import { db, seed, editEntry } from '../database/db'
@@ -25,29 +25,50 @@ const testCatalog = {
 }
 
 test('the handbook has the full numbered sequence, without exercises or progress', () => {
-  expect(groups.map((g) => g.number)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1))
-  expect(groups.map((g) => g.topics.length)).toEqual([
-    5, 8, 5, 4, 7, 5, 4, 5, 7, 6, 10, 8, 6, 12, 4,
+  expect(groups).toHaveLength(14)
+  const ids = groups.slice(0, 12).flatMap((g) => g.topics.map((t) => t.id))
+  expect(ids).toEqual(Array.from({ length: 36 }, (_, i) => 'topic-' + (i + 1)))
+  for (const { level, id } of oldLessons) expect(ids).toContain(oldTarget(level, id))
+  expect(groups[12].rows).toHaveLength(60)
+  expect(groups[13].sections.flatMap((s) => s.blocks)).toHaveLength(20)
+  expect(JSON.stringify(reference)).not.toMatch(/"(questions|final|progress|level)":/)
+})
+
+test('lookup finds titles, aliases, formulas, table rows and notes across the handbook', () => {
+  for (const [query, id] of [
+    ['present perfect', 'topic-19'],
+    ['hien tai hoan thanh', 'topic-19'],
+    ['Hiện tại hoàn thành', 'topic-19'],
+    ['S + HAVE / HAS+V3', 'topic-19-0'],
+    ['have been', 'topic-19-3'],
+    ['might be', 'topic-20-1'],
+    ['enough', 'topic-23'],
+    ['prepare for', 'group-12-section-1-0-5'],
+    ["didn't", 'topic-15'],
+    ['phu am + y', 'group-4-section-1-1'],
+    ['irregular verbs', 'group-13'],
+    ['thuc day', 'verb-wake'],
+    ['chủ ngữ', 'group-1'],
+    ['Sau do/does/did', 'group-14-section-1-1'],
   ])
-  const topics = groups.flatMap((g) => g.topics)
-  expect(new Set(topics.map((t) => t.id)).size).toBe(96)
-  expect(topics.filter((t) => t.example)).toHaveLength(80)
-  expect(topics.filter((t) => t.usage)).toHaveLength(82)
-  expect(topics.every((t) => t.title && t.formula && !t.questions && !t.final)).toBe(true)
-  for (const { level, id } of oldLessons) {
-    const visible = lookup(groups, level, '').flatMap((g) => g.topics.map((t) => t.id))
-    expect(visible).toContain(oldTarget(level, id))
+    expect(
+      lookup(groups, query).map((r) => r.id),
+      query,
+    ).toContain(id)
+  expect(lookup(groups, '  ')).toEqual([])
+  expect(lookup(groups, 'abcxyznothing')).toEqual([])
+})
+
+test('each irregular verb can be found from every cell', () => {
+  const { rows } = groups[12]
+  for (const row of rows) {
+    for (const cell of row.cells) {
+      expect(filterVerbs(rows, cell)).toContain(row)
+      expect(lookup(groups, cell).map((r) => r.id)).toContain(row.id)
+    }
   }
 })
-test('lookup respects level, accent folding and formula spacing', () => {
-  const find = (l, q) => lookup(groups, l, q).flatMap((g) => g.topics.map((t) => t.title))
-  expect(find('A1', 'some/any')).toContain('Some / any')
-  expect(find('A2', 'verb + N')).toContain('Verb + N')
-  expect(find('A1', 'VErb + N')).not.toContain('Verb + N')
-  expect(find('A2', 'S + HAVE/HAS+V3')).toContain('Present Perfect')
-  expect(find('A1', 'trang tu tan suat')).toContain('Trạng từ tần suất')
-  expect(find('A1', 'gone')).toContain('go, come, get')
-})
+
 test('every retired ID is known to backups, never added as an active item', () => {
   const old = Object.fromEntries(oldLessons.map((l) => [l.id, l]))
   const inactive = Object.fromEntries(oldPatterns.map((w) => [w.id, w]))

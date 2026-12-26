@@ -40,7 +40,7 @@ Các action được cố định theo mã commit của từng bản phát hành
 
 1. Vào **Actions → Deploy Folio V2 to GitHub Pages → Run workflow**, chọn `folio-v2`, bấm **Run workflow**. Thao tác này triển khai mã trên GitHub. Nếu thiếu nút chạy, kiểm tra quyền ghi và sự hiện diện của workflow trên nhánh mặc định theo [hướng dẫn chạy thủ công](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
 2. Chọn lần chạy có đúng mã commit. Mở **build** và **deploy** để xem từng bước. Nếu đã sửa một thiết lập trên GitHub sau khi chạy lỗi, có thể chọn **Re-run all jobs** cho đúng commit hiện tại.
-3. Khi cả hai job thành công, mở URL của môi trường `github-pages`. Tải lại [Từ vựng](https://back5268.github.io/folio-v2/#/vocabulary), [Ngữ pháp A2](https://back5268.github.io/folio-v2/#/grammar/A2) và [Sổ tay](https://back5268.github.io/folio-v2/#/notebook). Thử Back và Forward. Trên thiết bị có giọng tiếng Anh, mở flashcard và nhấn **Nghe phát âm** để kiểm tra âm thanh thật.
+3. Khi cả hai job thành công, mở URL của môi trường `github-pages`. Tải lại [Từ vựng](https://back5268.github.io/folio-v2/#/vocabulary), [Ngữ pháp](https://back5268.github.io/folio-v2/#/grammar) và [Sổ tay](https://back5268.github.io/folio-v2/#/notebook). Thử Back và Forward. Trên thiết bị có giọng tiếng Anh, mở flashcard và nhấn **Nghe phát âm** để kiểm tra âm thanh thật.
 
 ## Kiểm tra trên máy
 
@@ -61,7 +61,7 @@ Playwright tự khởi động preview riêng ở cổng 4188 khi không đặt 
 
 - Mở Từ vựng trên màn hình rộng và hẹp. Kiểm tra tranh chủ đề ở cả hai loại nội dung, lật thẻ, lưu từ, ghi chú, tự đánh giá rồi tải lại. Kiểm tra lại Sổ tay và hạn ôn.
 - [catalog.js](src/database/catalog.js) nhập bốn tệp TSV vào thư viện. Kiểm tra 1.767 từ và 536 cụm từ trong 55 chủ đề.
-- Tải lại trực tiếp `#/grammar/A2` dưới đường dẫn gốc `/folio-v2/`. Tìm theo công thức, chuyển đến nhóm 11 từ mục lục, kiểm tra ba nhóm phụ lục ở cả hai trình độ. Bản build dùng [dữ liệu tra cứu](Folio_Grammar_Reference.json) đã chuyển từ Word.
+- Tải lại trực tiếp `#/grammar?to=topic-19` dưới đường dẫn gốc `/folio-v2/`. Kiểm tra vị trí mục Hiện tại hoàn thành, tìm theo công thức, chuyển đến nhóm 13 từ mục lục và lọc bảng động từ bằng `wrote`. Bản build dùng [dữ liệu tra cứu](Folio_Grammar_Reference.json) đã chuyển từ Word.
 - Xem **DevTools → Console** và **Network**. Kiểm tra JavaScript, CSS, phông chữ, biểu tượng và tranh. [check-pages.js](scripts/check-pages.js) kiểm tra đường dẫn HTML/CSS và chặn tệp ngoài danh sách xuất bản, kể cả bản sao JSON. Nếu chủ động thêm loại tài nguyên mới, kiểm tra nội dung trước khi mở rộng danh sách.
 
 ## Cập nhật repository
@@ -134,7 +134,7 @@ Giữ ID từ theo cấp và cụm tiếng Anh đã chuẩn hóa, cùng ID bài 
 | --- | --- |
 | Trang trắng, JS hoặc CSS báo 404 | Mở đúng `/folio-v2/` có dấu `/` cuối. Kiểm tra lỗi đầu tiên ở Console và URL lỗi ở Network. Thử tải lại bỏ qua cache với Ctrl+Shift+R hoặc Cmd+Shift+R. Không xóa dữ liệu trang web. |
 | URL có `/assets/` từ gốc tên miền hoặc lặp `/folio-v2/folio-v2/` | Kiểm tra `base` trong [vite.config.js](vite.config.js). Import tài nguyên qua Vite hoặc dùng `import.meta.env.BASE_URL` một lần khi ghép URL động của tệp trong `public/`. Build lại và chạy `node scripts/check-pages.js`. |
-| Reload bài học bị 404 | Dùng HashRouter với dạng `/folio-v2/#/grammar/A2`. Phần trước dấu `#` trỏ vào trang gốc V2. Sửa liên kết thiếu `#/`, không nối thêm base vào đường dẫn của router. |
+| Reload bài học bị 404 | Dùng HashRouter với dạng `/folio-v2/#/grammar?to=topic-19`. Phần trước dấu `#` trỏ vào trang gốc V2. Sửa liên kết thiếu `#/`, không nối thêm base vào đường dẫn của router. |
 | Trang gốc V2 báo 404 hoặc bước xác nhận base dừng | Đối chiếu URL môi trường, đúng repository, nguồn **GitHub Actions**, nhánh, quyền của môi trường và trạng thái **deploy**. Kiểm tra cấu hình tên miền tùy chỉnh nếu có. Chạy lại workflow sau khi sửa nguồn. |
 | Tranh hoặc phông bị thiếu | Kiểm tra tên tệp và chữ hoa, chữ thường trên Linux. Đối chiếu URL trong `dist`, trạng thái HTTP và kiểu nội dung ở Network. |
 | Không thấy tiến độ cũ | Kiểm tra trình duyệt, hồ sơ, chế độ riêng tư, giao thức, máy chủ và cổng. Quay về địa chỉ gốc để sao lưu, sau đó chuyển bản sao sang V2 theo hướng dẫn ở đầu tài liệu. |

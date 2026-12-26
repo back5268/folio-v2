@@ -1,48 +1,44 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronDown, List } from 'lucide-react'
 import { Dialog, Search } from '../../components/UI'
-import { indexReference, lookup, oldTarget } from '../../services/reference'
+import { filterVerbs, indexReference, lookup, oldTarget } from '../../services/reference'
 import reference from '../../../Folio_Grammar_Reference.json'
 import './grammar.css'
 
-const index = indexReference(reference)
-const parts = Object.fromEntries(
-  reference.parts.map((part) => [part.level, part.heading.split(' — ')[1].replace(': ', ' · ')]),
-)
-const symbols = reference.symbols
-  .split(': ')[1]
-  .split('; ')
-  .map((s) => s.split(' = '))
+const groups = indexReference(reference)
+const url = (id) => '/grammar?to=' + id
+const symbols = reference.symbols.flatMap((line) => line.split(' • ').map((s) => s.split(' = ')))
 
-function jump(id) {
-  const node = document.getElementById(id)
-  if (!node) return
-  node.focus({ preventScroll: true })
-  node.scrollIntoView({ block: 'start' })
-}
-
-function Contents({ groups, active, go, searching }) {
+function Contents({ active, close }) {
   const [expanded, toggle] = useState(null)
+  const links = useRef(null)
+  useEffect(() => {
+    const container = links.current.closest('aside, dialog')
+    const selected = links.current.querySelector('[aria-current]')
+    if (!selected || !container.clientHeight) return
+    const { top, bottom } = selected.getBoundingClientRect()
+    const bounds = container.getBoundingClientRect()
+    if (top < bounds.top || bottom > bounds.bottom)
+      container.scrollTop += top - bounds.top - container.clientHeight / 2
+  }, [active])
   return (
-    <div className="ref-links">
-      {groups.map((group, i) => {
-        const open = searching || expanded === group.id
+    <div className="ref-links" ref={links}>
+      {groups.map((group) => {
+        const open = expanded === group.id
+        const selected = group.id === active || group.topics.some((t) => t.id === active)
         return (
           <div key={group.id}>
-            {groups[i - 1]?.level !== group.level && (
-              <p className="ref-part">{parts[group.level]}</p>
-            )}
-            <div className="ref-link" data-current={active === group.id}>
-              <button
-                type="button"
-                aria-current={active === group.id ? 'location' : undefined}
-                onClick={() => go(group.id)}
+            <div className="ref-link" data-current={selected}>
+              <Link
+                to={url(group.id)}
+                onClick={close}
+                aria-current={selected && (!open || active === group.id) ? 'location' : undefined}
               >
                 <span>{String(group.number).padStart(2, '0')}</span>
                 {group.title}
-              </button>
-              {!searching && (
+              </Link>
+              {!group.rows && group.topics.length > 1 && (
                 <button
                   className="ref-expand"
                   type="button"
@@ -57,9 +53,14 @@ function Contents({ groups, active, go, searching }) {
             {open && (
               <div className="ref-sub">
                 {group.topics.map((t) => (
-                  <button type="button" key={t.id} onClick={() => go(t.id)}>
+                  <Link
+                    key={t.id}
+                    to={url(t.id)}
+                    onClick={close}
+                    aria-current={active === t.id ? 'location' : undefined}
+                  >
                     {t.title}
-                  </button>
+                  </Link>
                 ))}
               </div>
             )}
@@ -70,167 +71,195 @@ function Contents({ groups, active, go, searching }) {
   )
 }
 
-function Key() {
+function ReferenceSearch() {
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(false)
+  const results = lookup(groups, query)
   return (
-    <>
-      <dl className="ref-key">
-        {symbols.map(([term, value]) => (
-          <div key={term}>
-            <dt>{term}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <h3>{reference.title}</h3>
-      <p>{reference.intro}</p>
-      <p className="mt-2">
-        {reference.scope.split(/(Folio – Ngữ pháp|British Council – A1–A2 grammar)/).map((s, i) =>
-          reference.references[s] ? (
-            <a
-              key={i}
-              href={reference.references[s]}
-              className="text-link"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {s}
-            </a>
-          ) : (
-            s
-          ),
-        )}
-      </p>
-    </>
+    <div
+      className="ref-search"
+      onFocus={() => setOpen(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') setOpen(false)
+        if (e.key === 'Enter' && e.target.type === 'search')
+          e.currentTarget.querySelector('a')?.click()
+      }}
+    >
+      <Search
+        value={query}
+        setValue={(value) => {
+          setQuery(value)
+          setOpen(true)
+        }}
+        placeholder="Tìm ngữ pháp…"
+      />
+      {open && query.trim() && (
+        <div className="ref-results paper">
+          <p role="status">
+            {results.length ? results.length + ' kết quả' : 'Không tìm thấy kết quả'}
+          </p>
+          {results.map((result) => (
+            <Link key={result.id} to={url(result.id)} onClick={() => setOpen(false)}>
+              {result.title}
+              {result.detail && <small>{result.detail}</small>}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
 
-function Formula({ topic }) {
-  const lines = topic.formula.split('; ')
-  // Preserve a single reading order, including punctuation, in side-by-side comparisons.
-  if (
-    lines.length > 1 &&
-    lines.every((line) => /^[^+;]{1,22} \+ /.test(line)) &&
-    !topic.id.startsWith('topic-13-')
-  ) {
-    return (
-      <table className="ref-compare ref-formula" aria-label={topic.title}>
+function Table({ columns, rows, title, verbs = false }) {
+  return (
+    <div className="ref-scroll">
+      <table className="ref-table" data-columns={columns.length} aria-label={title}>
+        <thead>
+          <tr>
+            {columns.map((column) => (
+              <th key={column} scope="col">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
         <tbody>
-          {lines.map((line, i) => {
-            const split = line.indexOf(' + ')
-            return (
-              <tr key={line}>
-                <th scope="row">{line.slice(0, split)} </th>
-                <td>
-                  {line.slice(split + 1)}
-                  {i < lines.length - 1 ? '; ' : ''}
-                </td>
-              </tr>
-            )
-          })}
+          {rows.map(({ id, cells, topic }) => (
+            <tr key={id} id={id} data-topic={topic} tabIndex={-1}>
+              {cells.map((cell, i) => {
+                const Cell = i ? 'td' : 'th'
+                const formula =
+                  !verbs &&
+                  (columns[i] === 'Công thức' || (cell.includes(' + ') && cell.length < 85))
+                return (
+                  <Cell
+                    key={i}
+                    scope={i ? undefined : 'row'}
+                    data-label={columns[i]}
+                    className={formula ? 'ref-formula' : undefined}
+                  >
+                    {cell}
+                  </Cell>
+                )
+              })}
+            </tr>
+          ))}
         </tbody>
       </table>
-    )
-  }
-  return <div className="ref-formula">{topic.formula}</div>
-}
-
-function Entry({ topic }) {
-  return (
-    <>
-      <Formula topic={topic} />
-      {topic.usage && <p className="ref-use">{topic.usage}</p>}
-      {topic.example && (
-        <p className="ref-example">
-          <span>VD</span>
-          <i lang="en">{topic.example}</i>
-        </p>
-      )}
-    </>
+    </div>
   )
 }
 
-function Section({ group }) {
+function Verbs({ group }) {
+  const [query, setQuery] = useState('')
+  const rows = filterVerbs(group.rows, query)
   return (
-    <section
-      className="ref-group"
-      id={group.id}
-      tabIndex={-1}
-      aria-labelledby={'heading-' + group.id}
-    >
-      <h2 id={'heading-' + group.id}>
-        <span>{String(group.number).padStart(2, '0')}</span>
-        {group.title}
-      </h2>
-      {group.level === 'appendix' ? (
-        <table className="ref-table" aria-labelledby={'heading-' + group.id}>
-          <thead>
-            <tr>
-              {reference.columns.map((title) => (
-                <th scope="col" key={title}>
-                  {title}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {group.topics.map((t) => (
-              <tr key={t.id} className="ref-topic" id={t.id} tabIndex={-1}>
-                <th scope="row">{t.title}</th>
-                <td>
-                  <Entry topic={t} />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ) : (
-        group.topics.map((t) => (
-          <section className="ref-topic" key={t.id} id={t.id} tabIndex={-1}>
-            <h3>{t.title}</h3>
-            <Entry topic={t} />
-          </section>
-        ))
+    <div className="ref-verbs">
+      <Search value={query} setValue={setQuery} placeholder="Tìm V1, V2, V3 hoặc nghĩa…" />
+      <Table {...group} rows={rows} verbs />
+      {!rows.length && <p role="status">Không tìm thấy động từ</p>}
+    </div>
+  )
+}
+
+function Section({ section, single, rules }) {
+  const Heading = single ? 'h2' : 'h3'
+  const { id, title, number, blocks } = section
+  return (
+    <section className="ref-section" id={id} tabIndex={-1} data-topic={number} data-rule={rules}>
+      <Heading>{title}</Heading>
+      {blocks.map((block) =>
+        block.columns ? (
+          <Table key={block.id} {...block} title={title} />
+        ) : (
+          <p
+            key={block.id}
+            id={block.id}
+            tabIndex={-1}
+            className={block.text.startsWith('S + ') ? 'ref-formula' : undefined}
+          >
+            {block.text}
+          </p>
+        ),
       )}
     </section>
   )
 }
 
+const Book = memo(function Book({ pageKey }) {
+  return (
+    <article className="paper ref-book" aria-label="Sổ tay ngữ pháp">
+      {groups.map((group) => {
+        const { single } = group
+        return (
+          <section
+            key={group.id}
+            className={'ref-group' + (single ? ' ref-single' : '')}
+            id={group.id}
+            tabIndex={-1}
+            aria-label={group.title}
+          >
+            {!single && <h2>{group.title}</h2>}
+            {group.number === 1 && (
+              <dl className="ref-key">
+                {symbols.map(([term, value]) => (
+                  <div key={term}>
+                    <dt>{term}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {group.rows && <Verbs key={pageKey} group={group} />}
+            {group.rules && <p className="ref-caption">{group.rules}</p>}
+            {group.sections.map((section) => (
+              <Section
+                key={section.id}
+                section={section}
+                single={single}
+                rules={group.rules ? true : undefined}
+              />
+            ))}
+          </section>
+        )
+      })}
+    </article>
+  )
+})
+
 export default function Grammar() {
-  const { level: route, lessonId } = useParams()
-  const level = route?.toUpperCase() === 'A2' ? 'A2' : 'A1'
-  const [query, setQuery] = useState('')
-  const [modal, show] = useState('')
-  const [active, setActive] = useState('')
+  const { level, lessonId } = useParams()
+  const { search, key } = useLocation()
+  const target = new URLSearchParams(search).get('to') || oldTarget(level?.toUpperCase(), lessonId)
+  const [modal, show] = useState(false)
+  const [active, setActive] = useState(groups[0].id)
   const tools = useRef(null)
-  const book = useRef(null)
-  const groups = lookup(index, level, query)
-  const searching = !!query.trim()
-  function search(value) {
-    setQuery(value)
-    if (tools.current.getBoundingClientRect().top <= 0)
-      window.scrollTo(
-        0,
-        window.scrollY + book.current.getBoundingClientRect().top - tools.current.offsetHeight - 12,
-      )
-  }
-  function go(id) {
-    if (modal) {
-      show('')
-      requestAnimationFrame(() => jump(id))
-    } else jump(id)
-  }
   useEffect(() => {
-    const target = oldTarget(level, lessonId)
     if (!target) return
-    const frame = requestAnimationFrame(() => jump(target))
-    return () => cancelAnimationFrame(frame)
-  }, [level, lessonId])
+    // A cold load can change the height of every preceding table when fonts arrive.
+    let cancelled = false
+    const frame = requestAnimationFrame(async () => {
+      await document.fonts.ready
+      if (cancelled) return
+      const node = document.getElementById(target)
+      if (!node?.closest('.ref-book')) return
+      node.focus({ preventScroll: true })
+      node.scrollIntoView({ block: 'start' })
+    })
+    return () => {
+      cancelled = true
+      cancelAnimationFrame(frame)
+    }
+  }, [target, key])
   useLayoutEffect(() => {
     const toolbar = tools.current
-    const sections = book.current.querySelectorAll('.ref-group')
+    const sections = toolbar.parentElement.querySelectorAll('.ref-group, [data-topic], [data-rule]')
     function track() {
       const top = toolbar.offsetHeight + 58
-      let id = sections[0]?.id
+      let id = sections[0].id
       for (const section of sections) {
         if (section.getBoundingClientRect().top > top) break
         id = section.id
@@ -244,81 +273,27 @@ export default function Grammar() {
       window.removeEventListener('scroll', track)
       window.removeEventListener('resize', track)
     }
-  }, [query, level])
-  const contents = <Contents {...{ groups, active, go, searching }} />
-  const legend = (
-    <button type="button" className="text-link" onClick={() => show('symbols')}>
-      Ký hiệu
-    </button>
-  )
+  }, [])
   return (
     <div className="reference">
       <div className="ref-tools" ref={tools}>
         <h1>Ngữ pháp</h1>
-        <div className="tabs" role="group" aria-label="Trình độ ngữ pháp">
-          {['A1', 'A2'].map((l) => (
-            <Link
-              key={l}
-              to={'/grammar/' + l}
-              className={level === l ? 'active' : ''}
-              aria-current={level === l ? 'page' : undefined}
-            >
-              {l}
-            </Link>
-          ))}
-        </div>
-        <Search value={query} setValue={search} placeholder="Tìm ngữ pháp…" />
-        <button type="button" className="ref-menu" onClick={() => show('toc')}>
+        <ReferenceSearch />
+        <button type="button" className="ref-menu" onClick={() => show(true)}>
           <List size={18} />
           Mục lục
         </button>
       </div>
       <div className="ref-layout">
         <aside className="ref-index" aria-label="Mục lục">
-          <div className="between">
-            <h2>Mục lục</h2>
-            {legend}
-          </div>
-          {contents}
+          <h2>Mục lục</h2>
+          <Contents active={active} />
         </aside>
-        <article ref={book} className="paper ref-book" aria-label={reference.title}>
-          {searching && (
-            <div className="between ref-results">
-              <p role="status">
-                {groups.length
-                  ? groups.reduce((n, g) => n + g.topics.length, 0) + ' chủ điểm phù hợp'
-                  : 'Không tìm thấy chủ điểm'}
-              </p>
-              <button type="button" className="text-link" onClick={() => search('')}>
-                Xóa tìm kiếm
-              </button>
-            </div>
-          )}
-          {groups.map((group, i) => (
-            <div key={group.id}>
-              {group.level === 'appendix' && groups[i - 1]?.level !== 'appendix' && (
-                <div className="ref-divider">{parts.appendix}</div>
-              )}
-              <Section group={group} />
-            </div>
-          ))}
-          {!searching && <p className="ref-closing">{reference.closing}</p>}
-        </article>
+        <Book pageKey={key} />
       </div>
       {modal && (
-        <Dialog
-          title={modal === 'toc' ? 'Mục lục' : 'Ký hiệu'}
-          onClose={() => show('')}
-          className="ref-dialog"
-        >
-          {modal === 'toc' ? (
-            <>
-              {legend}
-              {contents}
-            </>
-          ) : (
-            <Key />
-          )}
+        <Dialog title="Mục lục" onClose={() => show(false)} className="ref-dialog">
+          <Contents active={active} close={() => show(false)} />
         </Dialog>
       )}
     </div>

@@ -1,671 +1,1481 @@
 {
-  "title": "Sổ tay ngữ pháp tiếng Anh A1–A2",
-  "intro": "Bản tra cứu và ôn tập nhanh dành cho Folio. Tập trung vào công thức, cách sử dụng và lỗi dễ nhầm; không có bài kiểm tra.",
-  "symbols": "Ký hiệu: S = chủ ngữ; V = động từ nguyên mẫu; V2 = quá khứ; V3 = quá khứ phân từ; O = tân ngữ; N = danh từ; Adj = tính từ; Adv = trạng từ; sb = someone (ai đó); sth = something (thứ gì đó); V-ing = động từ thêm -ing; (+)/(−)/(?) = khẳng định/phủ định/câu hỏi.",
-  "scope": "Phạm vi: tổng hợp 32 chủ điểm Folio A1–A2 đã rà soát, sắp xếp theo nhóm và bổ sung các cấu trúc thiết yếu còn thiếu. Tham chiếu: Folio – Ngữ pháp; British Council – A1–A2 grammar. Phân cấp A1/A2 là gợi ý sư phạm, không phải danh mục CEFR bắt buộc.",
-  "references": {
-    "Folio – Ngữ pháp": "https://back5268.github.io/folio-v2/#/grammar",
-    "British Council – A1–A2 grammar": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2"
-  },
-  "parts": [
+  "heading": "Nền tảng câu tiếng Anh A1–A2",
+  "symbols": [
+    "S = chủ ngữ • V = động từ nguyên mẫu • O = tân ngữ • N = danh từ",
+    "Adj = tính từ • Adv = trạng từ • V2 = quá khứ • V3 = quá khứ phân từ"
+  ],
+  "groups": [
     {
-      "level": "A1",
-      "heading": "PHẦN I — A1: NỀN TẢNG",
-      "groups": [
+      "title": "Cấu trúc câu và đại từ",
+      "sections": [
         {
-          "number": 1,
-          "title": "Cấu trúc câu, đại từ và sở hữu",
-          "topics": [
+          "title": "1. Cấu trúc câu",
+          "blocks": [
             {
-              "title": "Trật tự câu",
-              "formula": "S + V (+ O) (+ trạng ngữ).",
-              "usage": "Động từ be nối chủ ngữ với danh từ, tính từ hoặc nơi chốn. Tính từ thường đứng trước N hoặc sau be; trạng từ bổ nghĩa cho V/Adj.",
-              "example": "I read books at home. She is happy."
-            },
-            {
-              "title": "Đại từ nhân xưng",
-              "formula": "I / you / he / she / it / we / they → me / you / him / her / it / us / them.",
-              "usage": "Dạng thứ nhất làm chủ ngữ; dạng thứ hai theo sau động từ hoặc giới từ. Đại từ phản thân (myself, yourself, himself, herself, itself, ourselves, yourselves, themselves) chỉ hành động hướng về chính chủ thể hoặc nhấn mạnh.",
-              "example": "She helps me. I talk to her."
-            },
-            {
-              "title": "Tính từ & đại từ sở hữu",
-              "formula": "my/your/his/her/its/our/their + N; mine/yours/his/hers/ours/theirs đứng độc lập.",
-              "usage": "Dạng sở hữu không thêm mạo từ. Its là sở hữu; it’s = it is/it has.",
-              "example": "This is my book. That one is yours."
-            },
-            {
-              "title": "Sở hữu với ’s",
-              "formula": "Tên/người + ’s + N; danh từ số nhiều tận cùng s + ’.",
-              "usage": "Dùng để nói của ai; với danh từ số nhiều bất quy tắc: children’s.",
-              "example": "My brother’s car; my parents’ house."
-            },
-            {
-              "title": "Từ chỉ định",
-              "formula": "this / that + N số ít; these / those + N số nhiều.",
-              "usage": "This/these: gần; that/those: xa. Cũng có thể đứng độc lập. One/ones có thể thay cho danh từ đếm được đã nhắc để tránh lặp.",
-              "example": "These shoes are new. What is that?"
+              "columns": [
+                "Thành phần",
+                "Công thức"
+              ],
+              "rows": [
+                [
+                  "Hành động",
+                  "S + V hoặc S + V + O"
+                ],
+                [
+                  "Nhận diện, trạng thái, vị trí",
+                  "S + be + N / Adj / cụm giới từ"
+                ],
+                [
+                  "Cách thực hiện",
+                  "S + V + (O) + Adv"
+                ],
+                [
+                  "Hai tân ngữ",
+                  "S + give/send + người nhận + vật"
+                ],
+                [
+                  "Trật tự thường gặp",
+                  "S + V + O + cách thức + nơi chốn + thời gian"
+                ]
+              ]
             }
-          ]
+          ],
+          "topic": 1
         },
         {
-          "number": 2,
-          "title": "Danh từ, mạo từ và lượng từ",
-          "topics": [
+          "title": "2. Đại từ và sở hữu",
+          "blocks": [
             {
-              "title": "Danh từ số nhiều",
-              "formula": "N + s/es; phụ âm + y → ies.",
-              "usage": "x, sh, ch, s thường + es. Ngoại lệ: child → children, person → people, man → men, woman → women, foot → feet, tooth → teeth.",
-              "example": "books, buses, cities, children."
+              "columns": [
+                "Chủ ngữ",
+                "Tân ngữ",
+                "Trước N",
+                "Đứng riêng",
+                "Phản thân"
+              ],
+              "rows": [
+                [
+                  "I",
+                  "me",
+                  "my",
+                  "mine",
+                  "myself"
+                ],
+                [
+                  "you",
+                  "you",
+                  "your",
+                  "yours",
+                  "yourself / yourselves"
+                ],
+                [
+                  "he",
+                  "him",
+                  "his",
+                  "his",
+                  "himself"
+                ],
+                [
+                  "she",
+                  "her",
+                  "her",
+                  "hers",
+                  "herself"
+                ],
+                [
+                  "it",
+                  "it",
+                  "its",
+                  "—",
+                  "itself"
+                ],
+                [
+                  "we",
+                  "us",
+                  "our",
+                  "ours",
+                  "ourselves"
+                ],
+                [
+                  "they",
+                  "them",
+                  "their",
+                  "theirs",
+                  "themselves"
+                ]
+              ]
             },
-            {
-              "title": "Mạo từ a/an",
-              "formula": "a/an + N đếm được số ít.",
-              "usage": "Dùng khi nói một đối tượng chưa xác định. Chọn theo âm đầu (không phải chữ cái).",
-              "example": "a university; an hour."
-            },
-            {
-              "title": "Mạo từ the / không mạo từ",
-              "formula": "the + N khi đối tượng đã rõ, duy nhất hay được xác định.",
-              "usage": "Không dùng a/an với danh từ không đếm được hoặc số nhiều. N số nhiều/không đếm được nói chung thường không có the; bữa ăn, ngôn ngữ, phần lớn tên người/quốc gia không có the.",
-              "example": "I like music. The music in this room is loud."
-            },
-            {
-              "title": "Đếm được / không đếm được",
-              "formula": "Countable: a/an, numbers, plural. Uncountable: không a/an, không tự thêm s.",
-              "usage": "Water, milk, money, advice, information, furniture, homework. Đơn vị hóa bằng a piece of, a glass of, a bottle of.",
-              "example": "some advice; a piece of information."
-            },
-            {
-              "title": "Some / any",
-              "formula": "some + N số nhiều/không đếm được; any + N số nhiều/không đếm được.",
-              "usage": "Some thường ở câu khẳng định; any thường ở câu hỏi/phủ định. Dùng some khi mời/đề nghị hoặc xin thứ gì và mong câu trả lời đồng ý.",
-              "example": "I have some milk. Do you have any water? Would you like some tea?"
-            },
-            {
-              "title": "Much / many / a lot of",
-              "formula": "many + N đếm được số nhiều; much + N không đếm được; a lot of/lots of + cả hai.",
-              "usage": "Much/many thường gặp trong câu hỏi/phủ định; a lot of rất tự nhiên trong câu khẳng định.",
-              "example": "many people; much time; a lot of money."
-            },
-            {
-              "title": "A few / few; a little / little",
-              "formula": "a few/few + N số nhiều; a little/little + N không đếm được.",
-              "usage": "Có a: một vài/một ít (vẫn có). Không a: rất ít, không đủ hoặc gần như không có.",
-              "example": "I have a few friends. I have little time."
-            },
-            {
-              "title": "Every / each / all / both",
-              "formula": "every/each + N số ít; all + N số nhiều hoặc không đếm được; both + N số nhiều.",
-              "usage": "Every/each dùng động từ số ít; both nói về hai đối tượng, all nói về toàn bộ. Something/someone: một thứ/người; anything/anyone: bất kỳ hoặc trong phủ định/câu hỏi; nothing/no one: không có thứ/người nào; everything/everyone: tất cả.",
-              "example": "Every student has a book. Both windows are open."
-            }
-          ]
+            "Danh từ số ít và số nhiều bất quy tắc thêm ’s (my brother’s, children’s). Số nhiều đã có s chỉ thêm dấu ’ (my parents’)."
+          ],
+          "topic": 2
         },
         {
-          "number": 3,
-          "title": "Động từ be, have và there is/are",
-          "topics": [
+          "title": "3. Động từ be",
+          "blocks": [
             {
-              "title": "Be (hiện tại)",
-              "formula": "(+) I am; he/she/it is; you/we/they are. (−) S + am/is/are + not. (?) Am/Is/Are + S …?",
-              "usage": "Dùng cho tên, nghề, tuổi, tính chất, nơi chốn. Không dùng do/does để hỏi hoặc phủ định be.",
-              "example": "I am 24. Is she at home? He isn’t tired."
+              "columns": [
+                "Chủ ngữ",
+                "Hiện tại",
+                "Quá khứ"
+              ],
+              "rows": [
+                [
+                  "I",
+                  "am",
+                  "was"
+                ],
+                [
+                  "He, she, it hoặc N số ít",
+                  "is",
+                  "was"
+                ],
+                [
+                  "You, we, they hoặc N số nhiều",
+                  "are",
+                  "were"
+                ]
+              ]
             },
-            {
-              "title": "Have / have got",
-              "formula": "S + have/has + N; S + have/has got + N.",
-              "usage": "Have: do/does trong câu hỏi/phủ định. Have got (thường dùng Anh–Anh): đảo have/has; haven’t/hasn’t got. Không trộn hai kiểu.",
-              "example": "Do you have a car? Have you got a car?"
-            },
-            {
-              "title": "There is / there are",
-              "formula": "There is + N số ít/không đếm được; There are + N số nhiều. (?) Is/Are there …?",
-              "usage": "Nói có thứ gì ở đâu; phân biệt there với it. Phủ định: isn’t/aren’t.",
-              "example": "There is some milk. Are there two rooms?"
-            },
-            {
-              "title": "Can / can’t",
-              "formula": "S + can/can’t + V. (?) Can + S + V?",
-              "usage": "Khả năng, xin phép hoặc nhờ giúp. Sau can không to, không -s/-es.",
-              "example": "She can speak English. Can you help me?"
-            },
-            {
-              "title": "Mệnh lệnh / đề nghị",
-              "formula": "V + …; Don’t + V; Let’s + V.",
-              "usage": "Chỉ dẫn, yêu cầu hoặc rủ nhau làm gì; thêm please để lịch sự.",
-              "example": "Turn left. Don’t worry. Let’s go."
-            }
-          ]
+            "Phủ định thêm not sau be. Câu hỏi đảo be lên trước S. Trạng thái thông thường dùng I am tired, I am at home."
+          ],
+          "topic": 3
         },
         {
-          "number": 4,
-          "title": "Hiện tại đơn và hiện tại tiếp diễn",
-          "topics": [
-            {
-              "title": "Present Simple",
-              "formula": "(+) S + V(s/es). (−) S + don’t/doesn’t + V. (?) Do/Does + S + V?",
-              "usage": "Thói quen, sự thật, lịch trình cố định. He/she/it + s/es; study → studies; have → has; go → goes. Sau does/doesn’t giữ V nguyên mẫu.",
-              "example": "He usually starts at eight. Does he work here?"
-            },
-            {
-              "title": "Trạng từ tần suất",
-              "formula": "always, usually, often, sometimes, rarely, never.",
-              "usage": "Thường đứng trước động từ thường, sau be. Never đã mang nghĩa phủ định, không thêm don’t/doesn’t.",
-              "example": "I often walk. She is always busy."
-            },
-            {
-              "title": "Present Continuous",
-              "formula": "(+) S + am/is/are + V-ing. (−) S + be + not + V-ing. (?) Be + S + V-ing?",
-              "usage": "Đang diễn ra, tình huống tạm thời. now, at the moment, today. write → writing; run → running; lie → lying.",
-              "example": "It’s raining now. Are you studying?"
-            },
-            {
-              "title": "So sánh hai thì",
-              "formula": "Present Simple (thường xuyên) / Present Continuous (đang xảy ra).",
-              "usage": "Động từ trạng thái như know, believe, understand, want, need, like thường dùng dạng đơn trong nghĩa thông thường.",
-              "example": "She usually walks to work, but today she is taking the bus."
-            }
-          ]
-        },
-        {
-          "number": 5,
-          "title": "Câu hỏi, giới từ và diễn đạt thời gian",
-          "topics": [
-            {
-              "title": "Wh-questions",
-              "formula": "Wh-word + be/can + S …? hoặc Wh-word + do/does + S + V?",
-              "usage": "What (gì), who (ai), where (đâu), when (khi nào), why (tại sao), which (cái nào), whose (của ai), how (như thế nào). Who/what làm chủ ngữ thì thường không dùng do/does.",
-              "example": "Where do you live? Who lives here?"
-            },
-            {
-              "title": "Các mẫu How",
-              "formula": "How much + N không đếm được / giá; How many + N số nhiều; How often; How long; How far; How old.",
-              "usage": "How often hỏi tần suất; how long hỏi thời lượng; how far hỏi khoảng cách.",
-              "example": "How often do you exercise? How much does it cost?"
-            },
-            {
-              "title": "Thời gian at/in/on",
-              "formula": "at + giờ/mốc (at night); on + ngày/ngày tháng; in + tháng/năm/mùa, buổi.",
-              "usage": "in the morning, on Monday morning, at 8, at the weekend (Anh–Anh). Không thêm in/on/at trước every, last, next, this.",
-              "example": "I start at eight on Monday."
-            },
-            {
-              "title": "Nơi chốn at/in/on",
-              "formula": "at + điểm/địa điểm hoạt động; in + bên trong/khu vực; on + bề mặt/tầng.",
-              "usage": "in Hanoi, at school, on the table. Cụm khác: next to, between, opposite, behind, in front of, under, above, near.",
-              "example": "The hotel is opposite the station."
-            },
-            {
-              "title": "Chuyển động / cách đi",
-              "formula": "to + đích; from + nguồn; into/out of; across/along; by + phương tiện; on foot.",
-              "usage": "go home/get home không to. Arrive at + địa điểm cụ thể; arrive in + thành phố/quốc gia; get to + nơi.",
-              "example": "I go to work by bus. We arrived in Hanoi."
-            },
-            {
-              "title": "Mẫu hỏi thời lượng",
-              "formula": "How long does it take (someone) to + V? It takes (someone) + thời lượng + to V.",
-              "usage": "Hỏi mất bao lâu để làm gì/đi từ nơi này đến nơi khác. from A to B = từ A đến B.",
-              "example": "It takes me 30 minutes to get to work."
-            },
-            {
-              "title": "Like / want / would like",
-              "formula": "like/love + N hoặc V-ing; want/need + N hoặc to V; would like + N hoặc to V.",
-              "usage": "Would like lịch sự hơn want. Can I have …? dùng khi xin/gọi món.",
-              "example": "I need some advice. I’d like to book a room."
-            }
-          ]
+          "title": "4. There is và there are",
+          "blocks": [
+            "Số ít hoặc không đếm được dùng there is / was / has been. Số nhiều dùng there are / were / have been. Tương lai dùng there will be cho cả hai."
+          ],
+          "topic": 4
         }
       ]
     },
     {
-      "level": "A2",
-      "heading": "PHẦN II — A2: MỞ RỘNG VÀ VẬN DỤNG",
-      "groups": [
+      "title": "Danh từ, mạo từ và lượng từ",
+      "sections": [
         {
-          "number": 6,
-          "title": "Quá khứ đơn và quá khứ tiếp diễn",
-          "topics": [
+          "title": "5. Danh từ đếm được và không đếm được",
+          "blocks": [
             {
-              "title": "Past be",
-              "formula": "(+) I/he/she/it was; you/we/they were. (−) wasn’t/weren’t. (?) Was/Were + S …?",
-              "usage": "Trạng thái, vị trí, tình huống đã kết thúc trong quá khứ. There was/were tương ứng quá khứ của there is/are.",
-              "example": "I was tired yesterday. Were they at home?"
+              "columns": [
+                "Loại",
+                "Dấu hiệu và cách dùng"
+              ],
+              "rows": [
+                [
+                  "Đếm được",
+                  "Có số ít và số nhiều. Số ít thường cần từ xác định. Hỏi số lượng bằng how many + N số nhiều."
+                ],
+                [
+                  "Không đếm được",
+                  "Thường dùng động từ số ít. Hỏi bằng how much + N. Dùng đơn vị để đếm, như two pieces of advice."
+                ],
+                [
+                  "Thường không đếm được",
+                  "advice, information, knowledge, money, time, work, water, milk, rice, furniture, equipment, luggage, homework, weather, traffic, experience (kinh nghiệm)"
+                ]
+              ]
             },
-            {
-              "title": "Past Simple",
-              "formula": "(+) S + V2. (−) S + didn’t + V. (?) Did + S + V?",
-              "usage": "Sự việc đã hoàn tất trong quá khứ, thường có yesterday, last, ago, in + năm đã qua. V thường + ed: watch → watched, study → studied, stop → stopped. V bất quy tắc học riêng.",
-              "example": "I visited Ninh Binh last month. Did you enjoy the trip?"
-            },
-            {
-              "title": "Past Continuous",
-              "formula": "(+) S + was/were + V-ing. (−) S + wasn’t/weren’t + V-ing. (?) Was/Were + S + V-ing?",
-              "usage": "Hành động đang diễn ra tại một mốc trong quá khứ, thường làm bối cảnh.",
-              "example": "At 8 last night, I was reading."
-            },
-            {
-              "title": "When / while",
-              "formula": "S + was/were + V-ing + when + S + V2; while + S + was/were + V-ing, S + V2.",
-              "usage": "Quá khứ tiếp diễn là hành động nền; quá khứ đơn là sự kiện xảy ra. While cũng dùng cho hai hoạt động đang diễn ra đồng thời.",
-              "example": "I was reading when you called."
-            },
-            {
-              "title": "Used to (mở rộng)",
-              "formula": "S + used to + V; didn’t use to + V; Did + S + use to + V?",
-              "usage": "Thói quen hoặc tình trạng trong quá khứ không còn đúng ở hiện tại. Khác be used to + N/V-ing (quen với).",
-              "example": "I used to live in Hanoi."
-            }
-          ]
+            "Số nhiều thường thêm -s. Sau s, sh, ch, x, z thường thêm -es. Phụ âm + y đổi thành -ies. Nguyên âm + y thêm -s. Một số từ có f/fe đổi thành -ves.",
+            "Bất quy tắc gồm man → men, woman → women, child → children, person → people, foot → feet, tooth → teeth, mouse → mice. Sheep và fish thường giữ nguyên."
+          ],
+          "heading": "Danh từ và từ chỉ số lượng",
+          "topic": 5
         },
         {
-          "number": 7,
-          "title": "Tương lai, kế hoạch và dự đoán",
-          "topics": [
+          "title": "6. Mạo từ",
+          "blocks": [
             {
-              "title": "Be going to",
-              "formula": "S + am/is/are + going to + V. (?) Be + S + going to + V?",
-              "usage": "Dự định đã có từ trước hoặc dự đoán dựa trên dấu hiệu hiện tại.",
-              "example": "I’m going to visit my grandparents tomorrow."
-            },
-            {
-              "title": "Will / won’t",
-              "formula": "S + will/won’t + V. (?) Will + S + V?",
-              "usage": "Quyết định tức thời, lời hứa, đề nghị giúp, dự đoán/ý kiến về tương lai. Không thêm to hoặc -s sau will.",
-              "example": "I think it will rain. I’ll help you."
-            },
-            {
-              "title": "Present Continuous cho tương lai",
-              "formula": "S + am/is/are + V-ing + thời điểm tương lai.",
-              "usage": "Kế hoạch đã sắp xếp cụ thể. Hiện tại đơn cũng dùng cho lịch cố định như tàu xe.",
-              "example": "I’m meeting my friend tomorrow. The train leaves at nine."
-            },
-            {
-              "title": "So sánh lựa chọn",
-              "formula": "will (quyết định lúc nói) / going to (ý định) / continuous (sắp xếp cụ thể).",
-              "usage": "Ba dạng đôi khi cùng diễn đạt tương lai; chọn theo ngữ cảnh, không chỉ dựa vào từ tomorrow.",
-              "example": "I’ll call her now. I’m going to study tonight."
+              "columns": [
+                "Mạo từ",
+                "Khi dùng"
+              ],
+              "rows": [
+                [
+                  "a / an",
+                  "N đếm được số ít chưa xác định. Chọn theo âm đầu của từ kế tiếp. A university, a useful tool, an hour, an interview."
+                ],
+                [
+                  "the",
+                  "Đối tượng đã xác định, duy nhất trong ngữ cảnh hoặc thường đi với so sánh nhất."
+                ],
+                [
+                  "Không mạo từ",
+                  "N số nhiều hoặc không đếm được mang nghĩa chung. Không đặt thêm mạo từ trước my, your, this, that cùng xác định một N."
+                ]
+              ]
             }
-          ]
+          ],
+          "topic": 6
         },
         {
-          "number": 8,
-          "title": "Hiện tại hoàn thành",
-          "topics": [
+          "title": "7. Lượng từ",
+          "blocks": [
             {
-              "title": "Present Perfect",
-              "formula": "(+) S + have/has + V3. (−) S + haven’t/hasn’t + V3. (?) Have/Has + S + V3?",
-              "usage": "Trải nghiệm, kết quả còn liên quan hiện tại, hoặc tình trạng bắt đầu trong quá khứ và còn tiếp diễn. Không dùng mốc quá khứ đã kết thúc như yesterday với nghĩa sự kiện hoàn tất.",
-              "example": "I have visited Hue twice."
+              "columns": [
+                "Đếm được số nhiều",
+                "Không đếm được",
+                "Ý nghĩa"
+              ],
+              "rows": [
+                [
+                  "many",
+                  "much",
+                  "nhiều"
+                ],
+                [
+                  "a few",
+                  "a little",
+                  "có một vài, một ít"
+                ],
+                [
+                  "few",
+                  "little",
+                  "rất ít, thường ngụ ý thiếu"
+                ],
+                [
+                  "too many",
+                  "too much",
+                  "quá nhiều"
+                ],
+                [
+                  "some, any, enough",
+                  "some, any, enough",
+                  "một ít, có… nào, đủ"
+                ],
+                [
+                  "a lot of, lots of",
+                  "a lot of, lots of",
+                  "nhiều"
+                ]
+              ]
             },
-            {
-              "title": "Ever / never; been / gone",
-              "formula": "Have you ever + V3? S + have/has never + V3.",
-              "usage": "Ever = đã từng; never = chưa từng. Have been to = đã đến và trở về; have gone to = đã đi và chưa trở về.",
-              "example": "Have you ever been to Ninh Binh?"
-            },
-            {
-              "title": "For / since",
-              "formula": "for + khoảng thời gian; since + mốc bắt đầu.",
-              "usage": "For có thể đi với nhiều thì. Với present perfect, diễn đạt tình trạng còn kéo dài đến nay.",
-              "example": "I have lived here for two years / since 2024."
-            },
-            {
-              "title": "Just / already / yet",
-              "formula": "have/has + just/already + V3; haven’t/hasn’t + V3 + yet; Have/Has … V3 yet?",
-              "usage": "Just: vừa mới; already: đã rồi; yet: chưa/rồi chưa (thường ở cuối câu hỏi, phủ định).",
-              "example": "I have just finished. Have you finished yet?"
-            },
-            {
-              "title": "Past Simple vs Present Perfect",
-              "formula": "Past Simple: thời gian quá khứ đã kết thúc; Present Perfect: liên hệ tới hiện tại, không nêu mốc quá khứ đã kết thúc.",
-              "usage": "Nếu muốn nói thời điểm cụ thể đã qua, dùng quá khứ đơn.",
-              "example": "I visited Hue in 2025. I’ve been to Hue twice."
-            }
-          ]
+            "Some thường dùng khi khẳng định, mời hoặc xin. Any thường dùng khi hỏi, phủ định hoặc diễn đạt “bất kỳ”. Each và every đi với N đếm được số ít."
+          ],
+          "topic": 7
         },
         {
-          "number": 9,
-          "title": "So sánh, tính từ và trạng từ",
-          "topics": [
-            {
-              "title": "Comparative",
-              "formula": "Adj ngắn + -er + than; more + Adj dài + than.",
-              "usage": "big → bigger; happy → happier; good → better; bad → worse; far → farther/further. Không dùng more + -er cùng lúc.",
-              "example": "This room is bigger than that one."
-            },
-            {
-              "title": "Superlative",
-              "formula": "the + Adj ngắn-est; the most + Adj dài.",
-              "usage": "good → best; bad → worst; far → farthest/furthest. Thường đi với in/of + nhóm.",
-              "example": "It is the most beautiful place in the area."
-            },
-            {
-              "title": "So sánh bằng / kém",
-              "formula": "as + Adj/Adv + as; not as/so + Adj/Adv + as; less + Adj + than.",
-              "usage": "So sánh ngang bằng, không bằng hoặc ít hơn.",
-              "example": "This hotel is not as expensive as that one."
-            },
-            {
-              "title": "Too / enough",
-              "formula": "too + Adj/Adv + (to V); Adj/Adv + enough + (to V); enough + N.",
-              "usage": "Too = quá mức, thường gây trở ngại. Enough = đủ. Không nhầm very (rất) với too (quá).",
-              "example": "It’s too cold to swim. We have enough time."
-            },
-            {
-              "title": "Tính từ -ed / -ing",
-              "formula": "Adj-ed: cảm xúc của người; Adj-ing: đặc điểm gây cảm xúc.",
-              "usage": "bored/boring, interested/interesting, tired/tiring, excited/exciting.",
-              "example": "I’m interested in the trip. The trip is exciting."
-            },
-            {
-              "title": "Tính từ / trạng từ",
-              "formula": "Adj miêu tả N hoặc sau be, look, feel; Adv bổ nghĩa V, Adj, Adv.",
-              "usage": "Thường Adj + ly. good (Adj) → well (Adv); fast, hard có thể làm cả hai. Không nhầm hardly = hầu như không.",
-              "example": "She is a good driver. She drives well."
-            },
-            {
-              "title": "Too much / too many",
-              "formula": "too much + N không đếm được; too many + N số nhiều.",
-              "usage": "Phân biệt much/many theo loại danh từ. Too nhiều hơn mức cần; a lot of chỉ nói nhiều.",
-              "example": "There are too many cars."
-            }
-          ]
-        },
-        {
-          "number": 10,
-          "title": "Modal verbs và cách đề nghị, xin phép",
-          "topics": [
-            {
-              "title": "Should / shouldn’t",
-              "formula": "S + should/shouldn’t + V.",
-              "usage": "Lời khuyên, điều nên/không nên làm.",
-              "example": "You should practise speaking every day."
-            },
-            {
-              "title": "Must / have to",
-              "formula": "S + must + V; S + have/has to + V.",
-              "usage": "Nghĩa vụ hoặc điều cần thiết. Have to dùng linh hoạt các thì (had to, will have to).",
-              "example": "I have to prepare for the interview."
-            },
-            {
-              "title": "Mustn’t / don’t have to",
-              "formula": "mustn’t + V = bị cấm; don’t/doesn’t have to + V = không bắt buộc.",
-              "usage": "Hai dạng phủ định không đồng nghĩa.",
-              "example": "You mustn’t smoke here. You don’t have to come early."
-            },
-            {
-              "title": "Could / be able to",
-              "formula": "could + V; be able to + V.",
-              "usage": "Could: khả năng chung trong quá khứ hoặc yêu cầu lịch sự. Be able to dùng với các thì khi cần, ví dụ will be able to.",
-              "example": "Could you repeat that? I will be able to drive."
-            },
-            {
-              "title": "May / might",
-              "formula": "may/might + V.",
-              "usage": "Khả năng có thể xảy ra; may còn dùng xin phép trang trọng.",
-              "example": "It might rain tomorrow."
-            },
-            {
-              "title": "Đề nghị / mời / yêu cầu",
-              "formula": "Can/Could you + V? Would you like + N/to V? Shall we + V? How about + V-ing?",
-              "usage": "Could và would thường lịch sự hơn can và want. Let’s + V cũng dùng đề nghị.",
-              "example": "How about going for a walk?"
-            }
-          ]
-        },
-        {
-          "number": 11,
-          "title": "Cấu trúc động từ và cách kết hợp từ",
-          "topics": [
-            {
-              "title": "Verb + N",
-              "formula": "need/improve/explain/prepare + N.",
-              "usage": "Một số động từ nhận tân ngữ trực tiếp, không tự thêm to/about. Explain something to someone.",
-              "example": "I need advice. Explain the problem to me."
-            },
-            {
-              "title": "Verb + to V",
-              "formula": "want, need, hope, plan, decide, learn, promise, try, prepare + to V.",
-              "usage": "Diễn tả ý định, nhu cầu hoặc mục tiêu. Try to = cố gắng.",
-              "example": "I decided to learn English."
-            },
-            {
-              "title": "Verb + V-ing",
-              "formula": "enjoy, finish, keep, stop, practise, avoid + V-ing.",
-              "usage": "Sau enjoy/finish không dùng to V. Like/love/start có thể đi với V-ing hoặc to V trong nhiều ngữ cảnh.",
-              "example": "I enjoy travelling. She finished writing the email."
-            },
-            {
-              "title": "Phân biệt hai dạng",
-              "formula": "stop V-ing ≠ stop to V; remember/forget to V ≠ remember/forget V-ing.",
-              "usage": "Stop doing = ngừng việc; stop to do = dừng lại để làm việc khác. Remember to = nhớ phải làm; remember doing = nhớ đã làm.",
-              "example": "I stopped working. I stopped to rest."
-            },
-            {
-              "title": "Verb + O + to V / V",
-              "formula": "ask/tell/want + O + to V; help + O + (to) V; let/make + O + V.",
-              "usage": "Không dùng to sau let/make ở câu chủ động.",
-              "example": "Can you help me open the door? He told me to wait."
-            },
-            {
-              "title": "Verb + giới từ",
-              "formula": "prepare for + N; wait for, ask for, listen to, agree with, depend on, look for, talk about, work on + N.",
-              "usage": "Sau giới từ, dùng N/đại từ hoặc V-ing, không dùng V nguyên mẫu. Borrow sth from sb; lend sth to sb.",
-              "example": "We’re preparing for a trip. I’m looking for a job."
-            },
-            {
-              "title": "Tính từ + giới từ",
-              "formula": "good at, interested in, afraid of, proud of, worried about, ready for, different from, similar to, famous for.",
-              "usage": "Giới từ + N/V-ing. Ready to + V khi nói sẵn sàng làm việc gì.",
-              "example": "I’m interested in learning English."
-            },
-            {
-              "title": "Giới từ + V-ing",
-              "formula": "before/after/without/instead of + N hoặc V-ing; look forward to + N/V-ing.",
-              "usage": "To trong look forward to là giới từ, không phải to-infinitive.",
-              "example": "I read before going to bed."
-            },
-            {
-              "title": "Infinitive of purpose",
-              "formula": "S + V + to V (để làm gì); in order to + V (mở rộng).",
-              "usage": "Diễn tả mục đích; for + N khi nói đối tượng/mục đích bằng danh từ.",
-              "example": "I went to the station to buy a ticket."
-            },
-            {
-              "title": "Collocations thường dùng",
-              "formula": "make a decision, take a photo, give advice, improve skills, do homework, have experience doing something.",
-              "usage": "Học theo cụm; advice/information không thêm s. Communication là danh từ; communicate là động từ.",
-              "example": "I want to improve my communication skills."
-            }
-          ]
-        },
-        {
-          "number": 12,
-          "title": "Nối câu và mệnh đề",
-          "topics": [
-            {
-              "title": "And / but / or / so",
-              "formula": "Mệnh đề + and/but/or/so + mệnh đề.",
-              "usage": "Bổ sung, đối lập, lựa chọn, kết quả. Giữ chủ ngữ và động từ rõ ràng khi cần.",
-              "example": "It was raining, so I stayed at home."
-            },
-            {
-              "title": "Because / because of / although",
-              "formula": "because + S + V; because of + N/V-ing; although + S + V.",
-              "usage": "Because nêu lý do; although nêu sự tương phản. Không dùng because và so cùng nối một cặp mệnh đề theo cách lặp thừa; tương tự although và but.",
-              "example": "I stayed home because it rained."
-            },
-            {
-              "title": "When / before / after / until",
-              "formula": "Liên từ + S + V hoặc before/after + N/V-ing.",
-              "usage": "Nêu trình tự; khi nói tương lai, sau when/before/after/until thường dùng hiện tại đơn dù mệnh đề chính có will.",
-              "example": "I’ll call you when I get home."
-            },
-            {
-              "title": "Điều kiện loại 0",
-              "formula": "If + hiện tại đơn, hiện tại đơn.",
-              "usage": "Sự thật, quy luật hoặc kết quả thường xuyên.",
-              "example": "If you heat ice, it melts."
-            },
-            {
-              "title": "Điều kiện loại 1",
-              "formula": "If + hiện tại đơn, S + will/can/may + V.",
-              "usage": "Khả năng xảy ra trong tương lai. Không tự thêm will ngay sau if trong cấu trúc cơ bản này.",
-              "example": "If it rains tomorrow, I’ll stay home."
-            },
-            {
-              "title": "Mệnh đề quan hệ",
-              "formula": "N chỉ người + who/that; N chỉ vật + which/that; N chỉ nơi + where + mệnh đề.",
-              "usage": "Bổ sung thông tin để xác định đối tượng. Có thể bỏ who/which/that nếu làm tân ngữ trong mệnh đề xác định.",
-              "example": "This is the man who helped me."
-            },
-            {
-              "title": "Câu hỏi gián tiếp (mở rộng)",
-              "formula": "Could you tell me + wh + S + V? Do you know + if/whether + S + V?",
-              "usage": "Giữ trật tự câu kể trong phần câu hỏi gián tiếp, không đảo do/does tiếp.",
-              "example": "Could you tell me where the station is?"
-            },
-            {
-              "title": "Bị động cơ bản (mở rộng)",
-              "formula": "S + be + V3 (+ by + tác nhân). Present: am/is/are; Past: was/were.",
-              "usage": "Khi muốn tập trung vào vật/người nhận hành động; có thể bỏ by nếu không cần nói tác nhân.",
-              "example": "This app was built in 2026."
-            }
-          ]
+          "title": "8. Từ chỉ định",
+          "blocks": [
+            "Ở gần dùng this / these. Ở xa dùng that / those. This và that chỉ số ít, these và those chỉ số nhiều."
+          ],
+          "topic": 8
         }
       ]
     },
     {
-      "level": "appendix",
-      "heading": "PHỤ LỤC — TRA CỨU NHANH",
-      "groups": [
+      "title": "Giới từ và câu hỏi",
+      "sections": [
         {
-          "number": 13,
-          "title": "Bảng nhận diện sáu dạng thì thường dùng",
-          "topics": [
+          "title": "9. Giới từ chỉ thời gian",
+          "blocks": [
             {
-              "title": "Hiện tại đơn",
-              "formula": "S + V(s/es); don’t/doesn’t + V; Do/Does + S + V?",
-              "usage": "Thói quen, sự thật.",
-              "example": "I work every day."
+              "columns": [
+                "Giới từ",
+                "Cách dùng"
+              ],
+              "rows": [
+                [
+                  "at / on / in",
+                  "at + giờ, at night • on + thứ, ngày • in + buổi, tháng, mùa, năm"
+                ],
+                [
+                  "for / since",
+                  "for + khoảng thời gian • since + mốc bắt đầu"
+                ],
+                [
+                  "from … to … / during",
+                  "từ … đến … • trong thời gian diễn ra sự kiện"
+                ],
+                [
+                  "before / after",
+                  "trước / sau một mốc hoặc sự kiện"
+                ],
+                [
+                  "until / by",
+                  "kéo dài tới một mốc / hoàn tất chậm nhất vào mốc đó"
+                ]
+              ]
             },
+            "Thường bỏ giới từ trước last week, next month, this evening, every day, yesterday, today, tomorrow và the day after tomorrow."
+          ],
+          "heading": "Thời gian, địa điểm và câu hỏi",
+          "topic": 9
+        },
+        {
+          "title": "10. Giới từ chỉ vị trí và hướng",
+          "blocks": [
             {
-              "title": "Hiện tại tiếp diễn",
-              "formula": "S + am/is/are + V-ing.",
-              "usage": "Đang diễn ra, kế hoạch đã sắp xếp.",
-              "example": "I’m working now."
+              "columns": [
+                "Nhóm",
+                "Cách dùng"
+              ],
+              "rows": [
+                [
+                  "in / on / at",
+                  "trong không gian / trên bề mặt / tại một điểm"
+                ],
+                [
+                  "to / from / into / out of",
+                  "đến / từ / vào trong / ra khỏi"
+                ],
+                [
+                  "between / among",
+                  "giữa các đối tượng phân biệt / giữa một nhóm"
+                ],
+                [
+                  "next to / opposite / near",
+                  "bên cạnh / đối diện / gần"
+                ],
+                [
+                  "behind / in front of",
+                  "phía sau / phía trước"
+                ],
+                [
+                  "under / above / across / through",
+                  "bên dưới / phía trên / băng qua / xuyên qua"
+                ],
+                [
+                  "Cụm thường dùng",
+                  "at home, at work, at school, at the office, in her room, at the station, at the airport"
+                ],
+                [
+                  "Di chuyển",
+                  "go/get/come home, go to work, by bus, on foot, on a train, in a car"
+                ]
+              ]
+            }
+          ],
+          "topic": 10
+        },
+        {
+          "title": "11. Trạng từ chỉ tần suất",
+          "blocks": [
+            "Từ thường xuyên đến ít khi gặp hơn gồm always, usually, often, sometimes, occasionally, rarely/seldom, hardly ever, never.",
+            "Vị trí thường gặp là trước V thường, sau be hoặc sau trợ động từ đầu tiên."
+          ],
+          "topic": 11
+        },
+        {
+          "title": "12. Câu hỏi",
+          "blocks": [
+            "Đặt từ hỏi trước mẫu Yes/No. Các mẫu chính gồm Be + S …? • Do/Does/Did + S + V? • Have/Has + S + V3? • Modal + S + V?",
+            "Who/What làm chủ ngữ thường không cần do/does/did. Giữ giới từ của động từ khi hỏi, như Who are you waiting for?",
+            "What, who, whose, which, where, when, why, how lần lượt hỏi về sự vật, người, sở hữu, lựa chọn, nơi, lúc, lý do và cách thức.",
+            "How often hỏi tần suất. How old hỏi tuổi. What time hỏi giờ. How far is it from A to B? hỏi khoảng cách. How long does it take to get from A to B? hỏi thời gian."
+          ],
+          "topic": 12
+        }
+      ]
+    },
+    {
+      "title": "Các thì trong tiếng Anh",
+      "sections": [
+        {
+          "title": "13–16. Hiện tại và quá khứ",
+          "blocks": [
+            {
+              "columns": [
+                "Thì",
+                "Khẳng định",
+                "Phủ định",
+                "Câu hỏi"
+              ],
+              "rows": [
+                [
+                  "13. Hiện tại đơn",
+                  "S + V(s/es)",
+                  "S + don’t / doesn’t + V",
+                  "Do/Does + S + V?"
+                ],
+                [
+                  "14. Hiện tại tiếp diễn",
+                  "S + am/is/are + V-ing",
+                  "S + am/is/are + not + V-ing",
+                  "Am/Is/Are + S + V-ing?"
+                ],
+                [
+                  "15. Quá khứ đơn",
+                  "S + V2",
+                  "S + didn’t + V",
+                  "Did + S + V?"
+                ],
+                [
+                  "16. Quá khứ tiếp diễn",
+                  "S + was/were + V-ing",
+                  "S + was/were + not + V-ing",
+                  "Was/Were + S + V-ing?"
+                ]
+              ],
+              "topics": {
+                "0": 13,
+                "1": 14,
+                "2": 15,
+                "3": 16
+              }
             },
+            "Hiện tại đơn diễn tả thói quen, sự thật, lịch trình và trạng thái. He/she/it thêm -s hoặc -es. Phụ âm + y đổi thành -ies. Ghi nhớ has, does, goes.",
+            "Hiện tại tiếp diễn diễn tả việc đang xảy ra, tình huống tạm thời hoặc lịch hẹn đã sắp xếp. Know, understand, believe, want, need, like thường dùng dạng đơn khi chỉ trạng thái.",
+            "Thêm -ing thường bỏ e câm, đổi ie thành y. Có thể gấp đôi phụ âm cuối khi âm tiết cuối được nhấn và có nguyên âm ngắn, như run → running.",
+            "Quá khứ đơn diễn tả việc đã kết thúc. Quá khứ tiếp diễn mô tả việc đang xảy ra tại một thời điểm. Với be ở dạng đơn, xem mục 3.",
+            "Việc đang diễn ra + when + S + V2. Hai việc cùng diễn ra có thể dùng while + S + was/were + V-ing, S + was/were + V-ing."
+          ],
+          "heading": "Các thì và cách diễn đạt tương lai"
+        },
+        {
+          "title": "17–18. Tương lai",
+          "blocks": [
             {
-              "title": "Quá khứ đơn",
-              "formula": "S + V2; didn’t + V; Did + S + V?",
-              "usage": "Đã kết thúc ở quá khứ.",
-              "example": "I worked yesterday."
-            },
-            {
-              "title": "Quá khứ tiếp diễn",
-              "formula": "S + was/were + V-ing.",
-              "usage": "Đang diễn ra tại mốc quá khứ.",
-              "example": "I was working at nine."
-            },
-            {
-              "title": "Hiện tại hoàn thành",
-              "formula": "S + have/has + V3.",
-              "usage": "Trải nghiệm/kết quả/tình trạng liên quan hiện tại.",
-              "example": "I’ve worked here for a year."
-            },
-            {
-              "title": "Tương lai đơn / dự định",
-              "formula": "S + will + V; S + be going to + V.",
-              "usage": "Quyết định, dự đoán / ý định hoặc dấu hiệu rõ.",
-              "example": "I’ll work tomorrow."
+              "columns": [
+                "Cấu trúc",
+                "Cách chọn"
+              ],
+              "rows": [
+                [
+                  "17. S + will + V",
+                  "Quyết định tức thời, lời hứa, đề nghị giúp đỡ, dự đoán. Phủ định dùng won’t. Câu hỏi đảo will lên đầu."
+                ],
+                [
+                  "18. S + be going to + V",
+                  "Dự định từ trước hoặc dự đoán có dấu hiệu hiện tại. Phủ định thêm not sau be. Câu hỏi đảo be lên đầu."
+                ],
+                [
+                  "S + be + V-ing",
+                  "Lịch hẹn hoặc kế hoạch đã sắp xếp cụ thể."
+                ]
+              ],
+              "topics": {
+                "0": 17,
+                "1": 18
+              }
             }
           ]
         },
         {
-          "number": 14,
-          "title": "Một số động từ bất quy tắc cần nhớ",
-          "topics": [
+          "title": "19. Hiện tại hoàn thành",
+          "blocks": [
+            "S + have/has + V3 • S + haven’t/hasn’t + V3 • Have/Has + S + V3?",
+            "Dùng cho trải nghiệm, việc vừa xảy ra, kết quả liên quan hiện tại hoặc trạng thái kéo dài đến nay. Với yesterday, last year, two days ago thường dùng quá khứ đơn.",
+            "Ever, never, just, already thường đứng trước V3. Yet thường ở cuối câu hỏi hoặc phủ định. Recently/lately nghĩa là gần đây.",
+            "Have been to chỉ trải nghiệm đã đến và trở về. Have gone to thường chỉ đã đi và chưa về. Have been in diễn tả thời gian ở một nơi."
+          ],
+          "topic": 19
+        }
+      ]
+    },
+    {
+      "title": "Động từ khuyết thiếu",
+      "sections": [
+        {
+          "title": "20. Động từ khuyết thiếu",
+          "blocks": [
+            "S + modal + V • S + modal + not + V • Modal + S + V?",
+            "Trước tính từ, danh từ hoặc cụm chỉ vị trí, dùng modal + be. Ghi nhớ might be tired, may be at home, will be cold.",
             {
-              "title": "be, have, do",
-              "formula": "be – was/were – been; have – had – had; do – did – done."
-            },
-            {
-              "title": "go, come, get",
-              "formula": "go – went – gone; come – came – come; get – got – got/gotten.",
-              "usage": "got (Anh–Anh), gotten thường dùng Anh–Mỹ tùy nghĩa."
-            },
-            {
-              "title": "make, take, give",
-              "formula": "make – made – made; take – took – taken; give – gave – given."
-            },
-            {
-              "title": "see, meet, find",
-              "formula": "see – saw – seen; meet – met – met; find – found – found."
-            },
-            {
-              "title": "eat, drink, buy",
-              "formula": "eat – ate – eaten; drink – drank – drunk; buy – bought – bought."
-            },
-            {
-              "title": "read, write, speak",
-              "formula": "read – read – read; write – wrote – written; speak – spoke – spoken.",
-              "usage": "Read viết giống nhau nhưng V2/V3 phát âm khác V."
-            },
-            {
-              "title": "think, say, tell",
-              "formula": "think – thought – thought; say – said – said; tell – told – told."
-            },
-            {
-              "title": "leave, feel, sleep",
-              "formula": "leave – left – left; feel – felt – felt; sleep – slept – slept."
-            },
-            {
-              "title": "run, drive, swim",
-              "formula": "run – ran – run; drive – drove – driven; swim – swam – swum."
-            },
-            {
-              "title": "know, begin, forget",
-              "formula": "know – knew – known; begin – began – begun; forget – forgot – forgotten."
-            },
-            {
-              "title": "bring, teach, learn",
-              "formula": "bring – brought – brought; teach – taught – taught; learn – learnt/learned – learnt/learned."
-            },
-            {
-              "title": "put, cut, hurt",
-              "formula": "put – put – put; cut – cut – cut; hurt – hurt – hurt."
+              "columns": [
+                "Từ",
+                "Ý nghĩa"
+              ],
+              "rows": [
+                [
+                  "can / could",
+                  "Khả năng hiện tại / khả năng chung trong quá khứ. Cả hai dùng để nhờ, could lịch sự hơn."
+                ],
+                [
+                  "may / might / could",
+                  "Suy đoán điều có thể xảy ra. May còn dùng để xin phép."
+                ],
+                [
+                  "should / shouldn’t",
+                  "Nên / không nên"
+                ],
+                [
+                  "must / mustn’t",
+                  "Phải / bị cấm"
+                ],
+                [
+                  "have to / don’t have to",
+                  "Có nghĩa vụ / không bắt buộc. Dùng has to với he/she/it, had to trong quá khứ."
+                ],
+                [
+                  "will / would",
+                  "Tương lai, lời hứa / đề nghị hoặc mong muốn lịch sự"
+                ]
+              ]
             }
-          ]
+          ],
+          "heading": "Động từ khuyết thiếu và mô tả",
+          "topic": 20
+        }
+      ]
+    },
+    {
+      "title": "Tính từ, trạng từ và so sánh",
+      "sections": [
+        {
+          "title": "21. Tính từ và trạng từ",
+          "blocks": [
+            "Adj + N hoặc S + be/look/feel/seem/sound/taste/smell/become + Adj khi mô tả chủ ngữ. Trạng từ bổ nghĩa cho động từ, tính từ hoặc trạng từ khác.",
+            "Thông thường thêm -ly (carefully, quickly, heavily). Good → well. Fast, early, hard, late giữ nguyên khi dùng làm trạng từ chỉ cách thức hoặc thời gian.",
+            "Hard là chăm chỉ, hardly là hầu như không. Late là muộn, lately là gần đây."
+          ],
+          "topic": 21
         },
         {
-          "number": 15,
-          "title": "Mẫu câu giao tiếp nên ghi nhớ",
-          "topics": [
+          "title": "22. So sánh",
+          "blocks": [
             {
-              "title": "Hỏi thông tin",
-              "formula": "What is … like? (đặc điểm); How do I get to …? (chỉ đường); How long does it take to …? (thời lượng)."
+              "columns": [
+                "Loại",
+                "Công thức"
+              ],
+              "rows": [
+                [
+                  "Bằng / không bằng",
+                  "as + Adj/Adv + as • not as + Adj/Adv + as"
+                ],
+                [
+                  "Hơn",
+                  "Adj-er + than • more + Adj + than"
+                ],
+                [
+                  "Nhất",
+                  "the + Adj-est • the most + Adj"
+                ],
+                [
+                  "Trải nghiệm",
+                  "This is the + dạng so sánh nhất + N + I have ever + V3."
+                ]
+              ]
             },
+            "Cheap → cheaper → cheapest • large → larger → largest • hot → hotter → hottest • easy → easier → easiest • expensive → more expensive → most expensive.",
+            "Good → better → best • bad → worse → worst • many/much → more → most • little (lượng) → less → least • far → farther/further → farthest/furthest."
+          ],
+          "topic": 22
+        }
+      ]
+    },
+    {
+      "title": "Too, enough, very, so và such",
+      "sections": [
+        {
+          "title": "23. Too, enough, very, so và such",
+          "blocks": [
             {
-              "title": "Nêu ý kiến / nhu cầu",
-              "formula": "I think/believe (that) + S + V; I need + N/to V; I agree with + người."
-            },
-            {
-              "title": "Kinh nghiệm / mục tiêu",
-              "formula": "I have experience with + N / have experience + V-ing; I want to improve + N; I’m preparing for + N / to V."
-            },
-            {
-              "title": "Nói về khoảng thời gian",
-              "formula": "How long does it take …? It takes/took me + thời lượng + to V."
+              "columns": [
+                "Cấu trúc",
+                "Ý nghĩa"
+              ],
+              "rows": [
+                [
+                  "quite / very + Adj hoặc Adv",
+                  "khá / rất"
+                ],
+                [
+                  "too + Adj/Adv + (for someone) + to V",
+                  "quá mức để ai làm gì"
+                ],
+                [
+                  "Adj/Adv + enough + (for someone) + to V",
+                  "đủ mức để ai làm gì"
+                ],
+                [
+                  "enough + N + to V",
+                  "đủ thứ gì để làm gì"
+                ],
+                [
+                  "so + Adj/Adv + that + S + V",
+                  "đến mức dẫn tới một kết quả"
+                ],
+                [
+                  "such + a/an + Adj + N số ít",
+                  "nhấn mạnh đặc điểm của một danh từ đếm được số ít"
+                ],
+                [
+                  "such + Adj + N số nhiều hoặc không đếm được",
+                  "không dùng a/an. Có thể nối cả hai mẫu such với that + S + V để chỉ kết quả."
+                ]
+              ]
             }
-          ]
+          ],
+          "heading": "Mức độ, dạng động từ và điều kiện",
+          "topic": 23
+        }
+      ]
+    },
+    {
+      "title": "To V và V-ing",
+      "sections": [
+        {
+          "title": "24. Chọn dạng động từ theo sau",
+          "blocks": [
+            {
+              "columns": [
+                "Dạng",
+                "Động từ hoặc cụm đi trước"
+              ],
+              "rows": [
+                [
+                  "to V",
+                  "want, need, decide, hope, plan, promise, learn, agree, expect, prepare, choose, would like"
+                ],
+                [
+                  "V-ing",
+                  "enjoy, finish, avoid, practise, keep, mind, suggest"
+                ],
+                [
+                  "to V hoặc V-ing",
+                  "like, love, hate, start, begin, prefer. Sắc thái có thể thay đổi theo ngữ cảnh."
+                ],
+                [
+                  "Giới từ + V-ing",
+                  "before, after, without, instead of, interested in, good at, worried about, look forward to"
+                ],
+                [
+                  "someone + to V",
+                  "want, need, ask, tell, allow, invite"
+                ],
+                [
+                  "someone + V",
+                  "let, make. Với help someone, có thể dùng V hoặc to V."
+                ]
+              ]
+            },
+            "Trong look forward to, to là giới từ nên theo sau là N hoặc V-ing."
+          ],
+          "topic": 24
+        }
+      ]
+    },
+    {
+      "title": "Câu điều kiện",
+      "sections": [
+        {
+          "title": "25. Câu điều kiện",
+          "blocks": [
+            {
+              "columns": [
+                "Loại",
+                "Công thức"
+              ],
+              "rows": [
+                [
+                  "Loại 0 • quy luật, sự thật",
+                  "If + hiện tại đơn, hiện tại đơn."
+                ],
+                [
+                  "Loại 1 • khả năng thực tế",
+                  "If + hiện tại đơn, S + will/can/may/might + V."
+                ]
+              ]
+            },
+            "Đặt mệnh đề if trước thì thường có dấu phẩy giữa hai vế. Khi nói về điều kiện tương lai thông thường, dùng hiện tại đơn ở vế if."
+          ],
+          "topic": 25
+        }
+      ]
+    },
+    {
+      "title": "Liên từ và mệnh đề quan hệ",
+      "sections": [
+        {
+          "title": "26. Liên từ",
+          "blocks": [
+            {
+              "columns": [
+                "Quan hệ",
+                "Cấu trúc"
+              ],
+              "rows": [
+                [
+                  "Bổ sung, lựa chọn",
+                  "S + V + and/or + S + V"
+                ],
+                [
+                  "Nguyên nhân",
+                  "because + S + V • because of + N/V-ing"
+                ],
+                [
+                  "Kết quả",
+                  "S + V, so + S + V"
+                ],
+                [
+                  "Tương phản",
+                  "Although + S + V, S + V • S + V, but + S + V"
+                ],
+                [
+                  "Trình tự",
+                  "before/after + N, V-ing hoặc S + V"
+                ],
+                [
+                  "Thời gian",
+                  "when (khi), while (trong khi), until (cho đến khi), as soon as (ngay khi)"
+                ],
+                [
+                  "Nội dung",
+                  "S + think/know/believe + (that) + S + V"
+                ]
+              ]
+            },
+            "Tránh dùng because và so hoặc although và but để nối cùng một cặp mệnh đề. Dùng still khi muốn nhấn mạnh “vẫn”, also khi muốn nói “cũng”.",
+            "Khi chỉ tương lai, dùng S + will + V + when/before/after/until/as soon as + S + hiện tại đơn. Chú ý she gets, he arrives và the bus comes."
+          ],
+          "heading": "Nối câu và câu bị động",
+          "topic": 26
+        },
+        {
+          "title": "27. Mệnh đề quan hệ",
+          "blocks": [
+            {
+              "columns": [
+                "Từ nối",
+                "Cách dùng"
+              ],
+              "rows": [
+                [
+                  "who / that",
+                  "Người làm chủ ngữ + who/that + V"
+                ],
+                [
+                  "who / whom / that",
+                  "Người làm tân ngữ + who/whom/that + S + V"
+                ],
+                [
+                  "which / that",
+                  "Vật + which/that + V hoặc S + V"
+                ],
+                [
+                  "whose",
+                  "Sở hữu • N + whose + N + V"
+                ],
+                [
+                  "where / when",
+                  "Nơi chốn / thời gian + where/when + S + V"
+                ]
+              ]
+            },
+            "Trong mệnh đề xác định, có thể lược đại từ quan hệ làm tân ngữ. Không lặp chủ ngữ hoặc tân ngữ đã được thay thế. Câu vẫn cần động từ chính.",
+            "Phân biệt the hotel where I stayed với the hotel I stayed at. Dùng the place I visited hoặc the place I’ve been to."
+          ],
+          "topic": 27
+        }
+      ]
+    },
+    {
+      "title": "Câu bị động",
+      "sections": [
+        {
+          "title": "28. Câu bị động",
+          "blocks": [
+            "Đưa tân ngữ lên làm chủ ngữ, chia be theo thì rồi thêm V3. Chỉ thêm by + người thực hiện khi thông tin đó có ích.",
+            {
+              "columns": [
+                "Thì",
+                "Công thức"
+              ],
+              "rows": [
+                [
+                  "Hiện tại đơn / Quá khứ đơn",
+                  "am/is/are + V3 • was/were + V3"
+                ],
+                [
+                  "Tương lai / Động từ khuyết thiếu",
+                  "will be + V3 • modal + be + V3"
+                ],
+                [
+                  "Hiện tại hoàn thành",
+                  "have/has been + V3"
+                ]
+              ]
+            }
+          ],
+          "topic": 28
+        }
+      ]
+    },
+    {
+      "title": "Các cấu trúc ngữ pháp thường dùng",
+      "sections": [
+        {
+          "title": "29–32. Thời gian, chuẩn bị, kinh nghiệm và nhu cầu",
+          "blocks": [
+            {
+              "columns": [
+                "Mẫu câu",
+                "Cách dùng"
+              ],
+              "rows": [
+                [
+                  "29. spend + time + V-ing",
+                  "dành thời gian làm gì"
+                ],
+                [
+                  "spend + time/money + on + N",
+                  "dành thời gian hoặc tiền cho việc gì"
+                ],
+                [
+                  "It takes + người + thời gian + to V",
+                  "ai mất bao lâu để làm gì"
+                ],
+                [
+                  "How long does it take + người + to V?",
+                  "hỏi thời gian cần thiết"
+                ],
+                [
+                  "30. prepare + N",
+                  "trực tiếp chuẩn bị thứ gì, như prepare dinner"
+                ],
+                [
+                  "prepare for + N",
+                  "chuẩn bị cho sự kiện, như prepare for an interview"
+                ],
+                [
+                  "prepare to + V",
+                  "chuẩn bị thực hiện hành động, như prepare to leave"
+                ],
+                [
+                  "31. have experience + V-ing",
+                  "kinh nghiệm làm gì, như developing web applications"
+                ],
+                [
+                  "experience in + N/V-ing",
+                  "kinh nghiệm trong lĩnh vực"
+                ],
+                [
+                  "experience with + N",
+                  "kinh nghiệm với công cụ, như JavaScript"
+                ],
+                [
+                  "a little / enough experience",
+                  "một ít / đủ kinh nghiệm"
+                ],
+                [
+                  "32. need / want",
+                  "+ N • + to V • + someone + to V"
+                ]
+              ],
+              "topics": {
+                "0": 29,
+                "4": 30,
+                "7": 31,
+                "11": 32
+              }
+            }
+          ],
+          "heading": "Cấu trúc thường dùng khi đặt câu"
+        },
+        {
+          "title": "33. Động từ và giới từ",
+          "blocks": [
+            {
+              "columns": [
+                "Ý nghĩa",
+                "Cụm cần nhớ"
+              ],
+              "rows": [
+                [
+                  "Nghe, chờ, tìm, nhìn",
+                  "listen to, wait for, look for, look at"
+                ],
+                [
+                  "Chăm sóc, mong chờ",
+                  "look after, look forward to + N/V-ing"
+                ],
+                [
+                  "Giao tiếp",
+                  "talk to/with someone, talk about something, agree with someone"
+                ],
+                [
+                  "Suy nghĩ, phụ thuộc",
+                  "think about, depend on"
+                ],
+                [
+                  "Đến nơi",
+                  "arrive at + địa điểm cụ thể, arrive in + thành phố/quốc gia, get to + nơi chốn"
+                ],
+                [
+                  "Tham gia, làm việc",
+                  "take part in, work for + công ty, work as + vai trò, work with + người/công cụ, work on + dự án"
+                ],
+                [
+                  "Giải thích, kể, cho",
+                  "explain something to someone, tell someone about something, give someone something"
+                ],
+                [
+                  "Mượn / cho mượn",
+                  "borrow something from someone, lend something to someone"
+                ]
+              ]
+            }
+          ],
+          "topic": 33
+        },
+        {
+          "title": "34. Tính từ và giới từ",
+          "blocks": [
+            {
+              "columns": [
+                "Cụm",
+                "Ý nghĩa"
+              ],
+              "rows": [
+                [
+                  "be interested in",
+                  "quan tâm đến"
+                ],
+                [
+                  "be good at / bad at",
+                  "giỏi / kém về"
+                ],
+                [
+                  "be worried about / excited about",
+                  "lo lắng / hào hứng về"
+                ],
+                [
+                  "be afraid of / proud of",
+                  "sợ / tự hào về"
+                ],
+                [
+                  "be tired of",
+                  "chán, mệt mỏi vì"
+                ],
+                [
+                  "be ready for + N / ready to + V",
+                  "sẵn sàng cho việc gì / làm gì"
+                ],
+                [
+                  "be different from",
+                  "khác với"
+                ],
+                [
+                  "be famous for",
+                  "nổi tiếng về"
+                ],
+                [
+                  "be responsible for",
+                  "chịu trách nhiệm về"
+                ],
+                [
+                  "be born in / on",
+                  "in + nơi, tháng, năm • on + ngày cụ thể. Khi kể về bản thân dùng I was born…"
+                ]
+              ]
+            }
+          ],
+          "heading": "Tính từ, hoạt động và lời đề nghị",
+          "topic": 34
+        },
+        {
+          "title": "35. Go + V-ing",
+          "blocks": [
+            {
+              "columns": [
+                "Hoạt động",
+                "Cụm thường dùng"
+              ],
+              "rows": [
+                [
+                  "Mua sắm, du lịch",
+                  "go shopping, go travelling"
+                ],
+                [
+                  "Thể thao",
+                  "go swimming, go running, go walking, go cycling"
+                ],
+                [
+                  "Ngoài trời",
+                  "go camping, go fishing, go hiking"
+                ]
+              ]
+            },
+            "Sau might, can, will giữ nguyên go, như might go camping."
+          ],
+          "topic": 35
+        },
+        {
+          "title": "36. Mệnh lệnh, xin phép và đề nghị",
+          "blocks": [
+            {
+              "columns": [
+                "Công thức",
+                "Mục đích"
+              ],
+              "rows": [
+                [
+                  "V … / Don’t + V …",
+                  "yêu cầu làm / không làm gì"
+                ],
+                [
+                  "Please + V …",
+                  "yêu cầu lịch sự"
+                ],
+                [
+                  "Let’s + V / Let’s not + V",
+                  "đề nghị cùng làm / không làm gì"
+                ],
+                [
+                  "Can/Could you + V?",
+                  "nhờ ai làm gì"
+                ],
+                [
+                  "Can/Could/May I + V?",
+                  "xin phép"
+                ],
+                [
+                  "Would you like + N?",
+                  "mời dùng thứ gì"
+                ],
+                [
+                  "Would you like to + V?",
+                  "mời làm gì"
+                ],
+                [
+                  "How about + V-ing?",
+                  "đề xuất hoạt động"
+                ],
+                [
+                  "Why don’t we + V?",
+                  "đề xuất cùng làm gì"
+                ]
+              ]
+            }
+          ],
+          "topic": 36
         }
       ]
     }
   ],
-  "columns": [
-    "Chủ điểm",
-    "Công thức, cách dùng và lưu ý"
+  "verbs": [
+    {
+      "heading": "Động từ bất quy tắc  •  B–K",
+      "columns": [
+        "V1",
+        "V2",
+        "V3",
+        "Nghĩa"
+      ],
+      "rows": [
+        [
+          "be",
+          "was/were",
+          "been",
+          "là, ở"
+        ],
+        [
+          "become",
+          "became",
+          "become",
+          "trở thành"
+        ],
+        [
+          "begin",
+          "began",
+          "begun",
+          "bắt đầu"
+        ],
+        [
+          "break",
+          "broke",
+          "broken",
+          "làm vỡ"
+        ],
+        [
+          "bring",
+          "brought",
+          "brought",
+          "mang đến"
+        ],
+        [
+          "build",
+          "built",
+          "built",
+          "xây dựng"
+        ],
+        [
+          "buy",
+          "bought",
+          "bought",
+          "mua"
+        ],
+        [
+          "catch",
+          "caught",
+          "caught",
+          "bắt"
+        ],
+        [
+          "choose",
+          "chose",
+          "chosen",
+          "chọn"
+        ],
+        [
+          "come",
+          "came",
+          "come",
+          "đến"
+        ],
+        [
+          "cost",
+          "cost",
+          "cost",
+          "có giá"
+        ],
+        [
+          "cut",
+          "cut",
+          "cut",
+          "cắt"
+        ],
+        [
+          "do",
+          "did",
+          "done",
+          "làm"
+        ],
+        [
+          "drink",
+          "drank",
+          "drunk",
+          "uống"
+        ],
+        [
+          "drive",
+          "drove",
+          "driven",
+          "lái xe"
+        ],
+        [
+          "eat",
+          "ate",
+          "eaten",
+          "ăn"
+        ],
+        [
+          "fall",
+          "fell",
+          "fallen",
+          "ngã"
+        ],
+        [
+          "feel",
+          "felt",
+          "felt",
+          "cảm thấy"
+        ],
+        [
+          "find",
+          "found",
+          "found",
+          "tìm thấy"
+        ],
+        [
+          "fly",
+          "flew",
+          "flown",
+          "bay"
+        ],
+        [
+          "forget",
+          "forgot",
+          "forgotten",
+          "quên"
+        ],
+        [
+          "get",
+          "got",
+          "got/gotten",
+          "nhận, trở nên"
+        ],
+        [
+          "give",
+          "gave",
+          "given",
+          "cho"
+        ],
+        [
+          "go",
+          "went",
+          "gone",
+          "đi"
+        ],
+        [
+          "grow",
+          "grew",
+          "grown",
+          "phát triển"
+        ],
+        [
+          "hang",
+          "hung",
+          "hung",
+          "treo"
+        ],
+        [
+          "have",
+          "had",
+          "had",
+          "có"
+        ],
+        [
+          "hear",
+          "heard",
+          "heard",
+          "nghe thấy"
+        ],
+        [
+          "keep",
+          "kept",
+          "kept",
+          "giữ"
+        ],
+        [
+          "know",
+          "knew",
+          "known",
+          "biết"
+        ]
+      ]
+    },
+    {
+      "heading": "Động từ bất quy tắc  •  L–W",
+      "columns": [
+        "V1",
+        "V2",
+        "V3",
+        "Nghĩa"
+      ],
+      "rows": [
+        [
+          "leave",
+          "left",
+          "left",
+          "rời đi"
+        ],
+        [
+          "lend",
+          "lent",
+          "lent",
+          "cho mượn"
+        ],
+        [
+          "lose",
+          "lost",
+          "lost",
+          "mất"
+        ],
+        [
+          "make",
+          "made",
+          "made",
+          "tạo ra"
+        ],
+        [
+          "meet",
+          "met",
+          "met",
+          "gặp"
+        ],
+        [
+          "pay",
+          "paid",
+          "paid",
+          "trả tiền"
+        ],
+        [
+          "put",
+          "put",
+          "put",
+          "đặt"
+        ],
+        [
+          "read",
+          "read",
+          "read",
+          "đọc"
+        ],
+        [
+          "ride",
+          "rode",
+          "ridden",
+          "đi xe"
+        ],
+        [
+          "ring",
+          "rang",
+          "rung",
+          "đổ chuông"
+        ],
+        [
+          "run",
+          "ran",
+          "run",
+          "chạy"
+        ],
+        [
+          "say",
+          "said",
+          "said",
+          "nói"
+        ],
+        [
+          "see",
+          "saw",
+          "seen",
+          "nhìn thấy"
+        ],
+        [
+          "sell",
+          "sold",
+          "sold",
+          "bán"
+        ],
+        [
+          "send",
+          "sent",
+          "sent",
+          "gửi"
+        ],
+        [
+          "sit",
+          "sat",
+          "sat",
+          "ngồi"
+        ],
+        [
+          "sleep",
+          "slept",
+          "slept",
+          "ngủ"
+        ],
+        [
+          "speak",
+          "spoke",
+          "spoken",
+          "nói"
+        ],
+        [
+          "spend",
+          "spent",
+          "spent",
+          "dành, tiêu"
+        ],
+        [
+          "stand",
+          "stood",
+          "stood",
+          "đứng"
+        ],
+        [
+          "swim",
+          "swam",
+          "swum",
+          "bơi"
+        ],
+        [
+          "take",
+          "took",
+          "taken",
+          "lấy, mang"
+        ],
+        [
+          "teach",
+          "taught",
+          "taught",
+          "dạy"
+        ],
+        [
+          "tell",
+          "told",
+          "told",
+          "kể, bảo"
+        ],
+        [
+          "think",
+          "thought",
+          "thought",
+          "nghĩ"
+        ],
+        [
+          "understand",
+          "understood",
+          "understood",
+          "hiểu"
+        ],
+        [
+          "wake",
+          "woke",
+          "woken",
+          "thức dậy"
+        ],
+        [
+          "wear",
+          "wore",
+          "worn",
+          "mặc"
+        ],
+        [
+          "win",
+          "won",
+          "won",
+          "thắng"
+        ],
+        [
+          "write",
+          "wrote",
+          "written",
+          "viết"
+        ]
+      ]
+    }
   ],
-  "closing": "Nguyên tắc tự kiểm tra câu: Xác định chủ ngữ → chọn thì → chọn dạng động từ → kiểm tra tân ngữ/giới từ → kiểm tra danh từ đếm được, mạo từ và số nhiều → đọc lại ý nghĩa."
+  "rules": {
+    "heading": "20 quy tắc ôn nhanh",
+    "sections": [
+      {
+        "title": "Chia động từ",
+        "blocks": [
+          "1. Ở hiện tại đơn, he/she/it đi với V-s/es trong câu khẳng định.",
+          "2. Sau do/does/did dùng V nguyên mẫu.",
+          "3. Sau can, could, may, might, should, must, will dùng V nguyên mẫu.",
+          "4. Khi miêu tả trạng thái sau modal, nhớ be trước tính từ.",
+          "5. Khi nói về vị trí sau modal, dùng be + cụm giới từ.",
+          "6. Trạng thái thông thường dùng am/is/are, như I am tired.",
+          "7. Động từ trực tiếp sau giới từ thường ở dạng V-ing.",
+          "8. Dùng spend + thời gian + V-ing hoặc spend + thời gian + on + N."
+        ]
+      },
+      {
+        "title": "Thì và thời gian",
+        "blocks": [
+          "9. Hiện tại hoàn thành dùng have/has + V3.",
+          "10. Mốc quá khứ đã kết thúc thường đi với quá khứ đơn.",
+          "11. For chỉ khoảng thời gian. Since chỉ mốc bắt đầu."
+        ]
+      },
+      {
+        "title": "Danh từ và mạo từ",
+        "blocks": [
+          "12. Danh từ đếm được số ít thường cần từ xác định.",
+          "13. Chọn a/an theo âm đầu của từ đứng ngay sau.",
+          "14. A few đi với N đếm được số nhiều. A little đi với N không đếm được."
+        ]
+      },
+      {
+        "title": "Mô tả và so sánh",
+        "blocks": [
+          "15. Tính từ mô tả danh từ. Trạng từ có thể mô tả cách làm một việc.",
+          "16. Đặt enough sau tính từ, trước danh từ.",
+          "17. Dùng such + a/an + Adj + danh từ đếm được số ít.",
+          "18. So sánh nhất trước N thường đi với the hoặc từ sở hữu, như my best friend."
+        ]
+      },
+      {
+        "title": "Nối câu và bị động",
+        "blocks": [
+          "19. Khi chỉ tương lai, mệnh đề điều kiện hoặc thời gian với if, when, until, before, after, as soon as thường dùng hiện tại đơn.",
+          "20. Bị động dùng be + V3. Chia be theo thì và chủ ngữ."
+        ]
+      }
+    ]
+  }
 }

@@ -12,12 +12,6 @@
   top: 0;
   z-index: 2;
 }
-.ref-tools .tabs {
-  flex-wrap: nowrap;
-}
-.ref-tools .search {
-  width: min(38%, 390px);
-}
 .ref-menu {
   display: none;
 }
@@ -36,15 +30,8 @@
   padding: 0 6px 12px;
 }
 .ref-index h2 {
+  margin-bottom: 12px;
   font-size: 1.17rem;
-}
-.ref-part,
-.ref-divider {
-  color: var(--muted);
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  font-weight: 660;
-  margin: 18px 0 8px;
 }
 .ref-link {
   display: flex;
@@ -58,7 +45,7 @@
   color: var(--brand);
   font-weight: 620;
 }
-.ref-link button:first-child {
+.ref-link a {
   flex: 1;
   display: flex;
   align-items: baseline;
@@ -79,8 +66,8 @@
   color: var(--muted);
   border-radius: 10px;
 }
-.ref-link button:hover,
-.ref-sub button:hover {
+.ref-link a:hover,
+.ref-sub a:hover {
   color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -96,7 +83,7 @@
   padding-left: 15px;
   border-left: 1px solid var(--border);
 }
-.ref-sub button {
+.ref-sub a {
   display: block;
   width: 100%;
   text-align: left;
@@ -109,17 +96,70 @@
   line-height: 1.7;
   background: var(--paper);
 }
-.ref-group,
-.ref-topic {
-  scroll-margin-top: var(--ref-top);
+
+.ref-link span {
+  white-space: nowrap;
 }
-.ref-book :is(.ref-group, .ref-topic):focus {
+.ref-sub a[aria-current] {
+  color: var(--brand);
+  font-weight: 650;
+}
+.ref-search {
+  position: relative;
+  width: min(48%, 460px);
+  margin-left: auto;
+}
+.ref-search .search {
+  width: 100%;
+}
+.ref-results {
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto;
+  padding: 8px;
+  overflow: auto;
+  max-height: min(52dvh, 420px);
+  box-shadow: var(--raised);
+  border-radius: 18px;
+  overscroll-behavior: contain;
+}
+.ref-results p {
+  font-size: 0.84rem;
+  padding: 6px 12px;
+}
+.ref-results a {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 610;
+  padding: 10px 12px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.ref-results a:hover,
+.ref-results a:focus-visible {
+  background: var(--soft);
+}
+.ref-results small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 440;
+}
+.ref-book [tabindex] {
+  scroll-margin-top: var(--ref-top);
   outline: none;
 }
+.ref-book :is(.ref-group, .ref-section):focus > :is(h2, h3),
+.ref-single:focus h2,
+.ref-book tr:focus > *,
+.ref-book p:focus {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.ref-group + .ref-group {
+  margin-top: 38px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
 .ref-group h2 {
-  display: flex;
-  align-items: baseline;
-  gap: 0.65em;
   font-family: var(--display);
   font-size: clamp(1.45rem, 2.1vw, 1.8rem);
   font-weight: 600;
@@ -127,122 +167,90 @@
   line-height: 1.4;
   letter-spacing: -0.025em;
 }
-.ref-group h2 span {
-  font: 600 0.9rem var(--font);
-  letter-spacing: 0.025em;
+.ref-key {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 16px;
+  background: var(--soft);
+  border-radius: 14px;
+  margin-block: 18px 6px;
+  padding: 14px 18px;
   color: var(--muted);
+  font-size: 0.87rem;
 }
-.ref-book > div + div > .ref-group {
-  margin-top: 34px;
+.ref-key div {
+  display: flex;
+  gap: 4px;
 }
-.ref-divider {
-  border-top: 1px solid var(--border);
-  padding-top: 24px;
-  margin-top: 36px;
+.ref-key dt {
   color: var(--brand);
+  min-width: 2.2em;
+  font-weight: 660;
 }
-.ref-topic {
-  overflow-wrap: anywhere;
+.ref-group:not(.ref-single) .ref-section {
+  padding-top: 26px;
 }
-section.ref-topic {
-  padding-block: 22px;
+.ref-group h3 {
+  font-size: 1.14rem;
 }
-section.ref-topic + .ref-topic {
-  border-top: 1px solid var(--border);
+.ref-section p {
+  color: var(--ink);
+  margin-top: 12px;
 }
-section.ref-topic:last-child {
-  padding-bottom: 0;
-}
-.ref-topic h3 {
-  margin-bottom: 11px;
-  font-size: 1.12rem;
-}
-.ref-formula {
+.ref-table .ref-formula,
+.ref-section .ref-formula {
   color: var(--brand);
   font-weight: 610;
-  line-height: 1.6;
 }
-section > div.ref-formula {
+.ref-section p.ref-formula {
   background: var(--soft);
-  padding: 10px 15px;
-  border-radius: 10px;
+  border-radius: 12px;
+  padding: 12px 16px;
 }
-.ref-book .ref-use {
-  margin-top: 10px;
-  color: var(--ink);
-}
-.ref-book .ref-example {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-top: 8px;
-  line-height: 1.55;
-  color: var(--brand);
-}
-.ref-example span {
-  font-size: 0.73rem;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  font-weight: 650;
-}
-.ref-example i {
-  font-family: var(--display);
-  font-size: 1.03rem;
+.ref-scroll {
+  margin-top: 14px;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 .ref-table {
-  table-layout: fixed;
-  margin-top: 18px;
   width: 100%;
-  font-size: 0.92rem;
   text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
-.ref-table th,
-.ref-table td {
-  padding: 13px 12px;
+.ref-table :is(th, td) {
+  padding: 11px 12px;
   vertical-align: top;
+  overflow-wrap: anywhere;
 }
-.ref-table th:first-child {
-  width: 29%;
+.ref-table th {
+  font-weight: 610;
 }
 .ref-table thead th {
   background: var(--soft);
+  color: var(--brand);
   font-size: 0.85rem;
+}
+.ref-table thead th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+.ref-table thead th:last-child {
+  border-radius: 0 10px 10px 0;
 }
 .ref-table tbody tr + tr {
   border-top: 1px solid var(--border);
 }
-.ref-table .ref-use,
-.ref-table .ref-example {
-  margin-top: 3px;
+.ref-table[data-columns='2'] th:first-child {
+  width: 36%;
 }
-.ref-closing {
-  border-top: 1px solid var(--border);
-  margin-top: 26px;
-  padding-top: 22px;
+.ref-verbs .search {
+  margin: 16px 0 0;
 }
-.ref-key {
-  margin-bottom: 24px;
+.ref-verbs :is(td, th) {
+  padding-block: 8px;
 }
-.ref-key > div {
-  display: grid;
-  grid-template-columns: 32% 1fr;
-  padding: 6px 0;
-  gap: 8px;
-  border-bottom: 1px solid var(--border);
-}
-.ref-key dt {
-  font-weight: 650;
-  color: var(--brand);
-  overflow-wrap: anywhere;
-}
-.ref-dialog a.text-link {
-  display: inline;
-  min-height: 0;
-  text-decoration: underline;
-}
-.ref-dialog p {
-  line-height: 1.65;
-  font-size: 0.9rem;
+.ref-caption {
+  margin-top: 5px;
 }
 @media (max-width: 900px) {
   .ref-layout {
@@ -260,128 +268,93 @@ section > div.ref-formula {
     gap: 6px;
     padding: 6px 0 12px;
   }
-  .ref-tools .search {
+  .ref-search {
+    grid-area: 2 / 1 / 3 / -1;
     width: 100%;
   }
   .ref-tools h1 {
-    font-size: 1.67rem;
-  }
-  .ref-tools .tabs {
-    justify-self: end;
-    gap: 2px;
-  }
-  .ref-tools .tabs > * {
-    min-width: 48px;
-    padding: 9px 11px;
+    font-size: 1.6rem;
   }
   .ref-menu {
     display: flex;
     align-items: center;
     gap: 7px;
-    justify-self: center;
     font-weight: 600;
     font-size: 0.9rem;
     min-height: 44px;
     color: var(--brand);
   }
   .ref-link,
-  .ref-sub button {
+  .ref-sub a {
     font-size: 0.95rem;
   }
   .ref-dialog .ref-expand {
     width: 42px;
     min-height: 44px;
   }
-  .ref-dialog .ref-sub button {
+  .ref-dialog .ref-sub a {
     padding-block: 10px;
   }
 }
 @media (max-width: 560px) {
   .ref-book {
-    padding: 22px 18px;
+    padding: 22px 16px;
     font-size: 0.93rem;
     line-height: 1.65;
   }
-  .ref-tools .search input[type='search'] {
-    font-size: 0.86rem;
-    padding-right: 6px;
-  }
-  .ref-tools h1 {
-    font-size: 1.5rem;
-  }
   .ref-group h2 {
     font-size: 1.32rem;
-    gap: 10px;
   }
-  .ref-group h2 span {
-    font-size: 0.78rem;
+  .ref-group h3 {
+    font-size: 1.05rem;
   }
-  .ref-topic h3 {
-    font-size: 1.03rem;
+  .ref-key {
+    font-size: 0.8rem;
+    padding: 10px;
+    gap: 6px 8px;
   }
-  section.ref-topic {
-    padding-block: 18px;
+  .ref-key div {
+    display: block;
   }
-  section > div.ref-formula {
-    padding: 9px 11px;
+  .ref-table,
+  .ref-table thead th {
+    font-size: 0.84rem;
   }
-  .ref-table thead {
+  .ref-table :is(th, td) {
+    padding: 9px 6px;
+  }
+  /* Keep labels beside each value when the comparison is too wide. */
+  .ref-section .ref-table:is([data-columns='4'], [data-columns='5']) {
+    display: block;
+  }
+  .ref-section :is([data-columns='4'], [data-columns='5']) thead {
     position: absolute;
     clip-path: inset(50%);
     width: 1px;
     height: 1px;
     overflow: hidden;
   }
-  .ref-table,
-  .ref-table tbody,
-  .ref-table tr,
-  .ref-table th,
-  .ref-table td {
+  .ref-section :is([data-columns='4'], [data-columns='5']) :is(tbody, tr, th) {
     display: block;
   }
-  .ref-table th:first-child {
-    width: auto;
+  .ref-section :is([data-columns='4'], [data-columns='5']) tbody th {
+    background: var(--soft);
   }
-  .ref-table td {
-    padding: 0 0 14px;
+  .ref-section :is([data-columns='4'], [data-columns='5']) td {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    gap: 6px;
   }
-  .ref-table th {
-    padding: 14px 0 6px;
+  .ref-section :is([data-columns='4'], [data-columns='5']) td::before {
+    content: attr(data-label);
+    font-weight: 480;
+    color: var(--muted);
   }
-  .ref-book > div + div > .ref-group {
-    margin-top: 27px;
+  .ref-section :is([data-columns='4'], [data-columns='5']) tr:focus td::before {
+    color: inherit;
   }
-}
-.ref-example span,
-.ref-group h2 span,
-.ref-link span {
-  white-space: nowrap;
-  flex: none;
-}
-.ref-compare {
-  table-layout: fixed;
-  width: 100%;
-  background: var(--soft);
-  color: var(--brand);
-  line-height: 1.5;
-  text-align: left;
-  border-radius: 10px;
-  border-collapse: separate;
-  border-spacing: 0;
-}
-.ref-compare th {
-  width: 36%;
-}
-.ref-compare :is(th, td) {
-  vertical-align: top;
-  padding: 9px 12px;
-}
-.ref-compare tr + tr :is(th, td) {
-  border-top: 1px solid var(--border);
-}
-.ref-compare td {
-  font-weight: 540;
-}
-.ref-compare th {
-  font-weight: 680;
+  .ref-verbs :is(th, td) {
+    font-size: 0.79rem;
+    padding: 7px 3px;
+  }
 }

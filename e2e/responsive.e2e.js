@@ -63,7 +63,7 @@ for (const [width, height] of sizes) {
       expect(box.y + box.height).toBeLessThanOrEqual(mobile ? nav.y : height)
     }
     await p.goto('./#/grammar/A2/folio-vn-a2-16')
-    await expect(p.locator('#topic-12-6')).toBeInViewport()
+    await expect(p.locator('#topic-27')).toBeInViewport()
     await layout(p)
     await p.locator('nav').getByText('Sổ tay').click()
     await expect(p.locator('.word-row')).toBeVisible()

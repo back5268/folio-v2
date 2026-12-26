@@ -1,6 +1,6 @@
 # Folio V2
 
-Sổ học tiếng Anh cá nhân bằng tiếng Việt. Thư viện có từ vựng Oxford, cụm từ thực hành và sổ tay ngữ pháp ở hai cấp A1 và A2. Sổ tay dùng chung các từ đã lưu và ghi chú giữa các màn hình.
+Sổ học tiếng Anh cá nhân bằng tiếng Việt. Thư viện có từ vựng Oxford và cụm từ thực hành ở hai cấp A1 và A2, cùng một sổ tay ngữ pháp chung. Sổ tay dùng chung các từ đã lưu và ghi chú giữa các màn hình.
 
 ## Chạy local
 
@@ -24,10 +24,11 @@ Bản build dùng đường dẫn gốc `/folio-v2/` và HashRouter để cho ph
 
 ## Tra cứu ngữ pháp
 
-Chọn **Ngữ pháp** và chọn A1 hoặc A2. Đọc liên tục 5 nhóm A1 (29 chủ điểm) hoặc 7 nhóm A2 (45 chủ điểm). Ba nhóm phụ lục dùng chung gồm 22 mục về các thì, động từ bất quy tắc và mẫu câu giao tiếp.
+Mở **Ngữ pháp** để đọc liên tục 36 chủ điểm, bảng 60 động từ bất quy tắc và 20 quy tắc ôn nhanh.
 
-- Chọn tên nhóm trong **Mục lục** để cuộn tới nhóm đó. Dùng mũi tên cạnh tên nhóm để chọn từng chủ điểm. Trên điện thoại, mở **Mục lục** bên cạnh ô tìm kiếm.
-- Tìm theo tên, công thức, cách dùng hoặc ví dụ, chẳng hạn `dai tu`, `S + have/has + V3` hoặc `since`. **Xóa tìm kiếm** đưa về toàn bộ nội dung của cấp độ đang xem. Xem các chữ viết tắt và nguồn ở **Ký hiệu**.
+- Chọn nhóm trong **Mục lục** để cuộn tới nội dung. Dùng mũi tên cạnh tên nhóm để chọn từng chủ điểm. Trên điện thoại, mở **Mục lục** bên cạnh tiêu đề.
+- Tìm theo tên tiếng Anh hoặc tiếng Việt, công thức và từ khóa, chẳng hạn `present perfect`, `hien tai hoan thanh`, `S + have/has + V3` hoặc `prepare for`. Chọn kết quả để xem phần được tô sáng. Có thể lưu liên kết trực tiếp như `#/grammar?to=topic-19`.
+- Trong bảng động từ, nhập V1, V2, V3 hoặc nghĩa tiếng Việt để lọc nhanh.
 - Đọc hoặc tìm kiếm không tạo tiến độ. Các liên kết bài học cũ trỏ đến phần gần nhất trong sổ tay. Ghi chú cũ vẫn đọc và sửa được ở **Sổ tay**.
 
 ## Học kết hợp
@@ -57,10 +58,10 @@ Trong **Cài đặt → Dữ liệu**, chọn **Sao lưu** để lấy tệp JSO
 
 Hai tệp Oxford và hai tệp Folio_Phrases dùng UTF-8 và phân cột bằng tab. Nguồn tệp quyết định loại nội dung, kể cả khi mục Oxford có khoảng trắng. Folio giữ riêng từng hệ chủ đề. Xem [bảng đối chiếu bản ghi](DUPLICATES.md) để kiểm tra các trường dữ liệu, các mục cùng cách viết và các bản dịch trùng nhau.
 
-[Folio_Grammar_Reference.json](Folio_Grammar_Reference.json) được chuyển từ `English_Grammar_A1_A2.docx`. Vite chỉ tải sổ tay khi mở Ngữ pháp. Dùng Python 3 để đối chiếu lại 407 đoạn của tệp Word với JSON. Bỏ `--check` để tạo lại JSON từ bản Word đã chỉnh sửa.
+[Folio_Grammar_Reference.json](Folio_Grammar_Reference.json) được chuyển từ `Ngu_phap_A1_A2_25-12-2026.docx`. Vite chỉ tải sổ tay khi mở Ngữ pháp. Dùng Python 3 để đối chiếu lại 703 đoạn (gồm các ô trong 25 bảng) của tệp Word với JSON. Bỏ `--check` để tạo lại JSON từ bản Word đã chỉnh sửa.
 
 ```sh
-python3 scripts/import-grammar.py --check /path/to/English_Grammar_A1_A2.docx
+python3 scripts/import-grammar.py --check Ngu_phap_A1_A2_25-12-2026.docx
 ```
 
 Các tệp `Folio_Grammar_A1.json`, `Folio_Grammar_A2.json` và `Folio_Patterns_*.tsv` chỉ dùng cho kiểm thử tương thích với phiên bản cũ. Tệp `src/content/legacy.json` giữ nhãn và khóa cần cho Sổ tay và khôi phục bản sao lưu. Các lượt học kết hợp cũ tiếp tục với từ và cụm từ còn trong thư viện.

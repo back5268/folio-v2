@@ -123,3 +123,10 @@ Các câu điền và sửa lỗi dùng đáp án mẫu cùng biến thể đã 
 - Đã tạo hồ sơ Chromium cách ly với bản build từ commit `76b9b93`. Hồ sơ có hai thẻ FSRS, ghi chú, bài ngữ pháp dở, phiên kết hợp, câu dịch chờ tự đánh giá, âm lượng tùy chỉnh và bộ lọc đã gỡ. Sau nâng cấp, cả bảy bảng cá nhân khớp bản gốc. Tải lại không tạo bản ghi trùng. Bản sao lưu cũ khôi phục được trên hồ sơ đã nâng cấp và hồ sơ mới.
 - Cập nhật `scripts/validate-content.js`, `src/tests/` và `e2e/`. Các kiểm thử từng bước và bài tập đã gỡ được thay bằng kiểm thử dữ liệu tài liệu, tra cứu, điều hướng và tương thích ngược. Lint, Prettier, validate, build và kiểm tra đường dẫn Pages đều đạt. Vitest đạt 50/50. Playwright Chromium đạt 72/72, gồm tám kích thước màn hình từ 320×640 đến 1920×1080. Đã kiểm tra thêm mức chữ 90%, 100% và 120%.
 - Bản preview dưới `/folio-v2/` trả HTTP 200 và khớp từng byte cho cả 45 tệp. Chưa push hoặc triển khai. Kiểm thử trình duyệt giới hạn ở Chromium.
+
+## 9 · Sổ tay ngữ pháp thống nhất ngày 26/12/2026
+
+- Chuyển `Ngu_phap_A1_A2_25-12-2026.docx` thành `Folio_Grammar_Reference.json`. Script đối chiếu 703 đoạn theo thứ tự gốc, kể cả các ô của 25 bảng. Các mục 13–16, 17–18 và 29–32 giữ bảng so sánh chung và có liên kết riêng tới từng dòng được đánh số.
+- Trang Ngữ pháp hiển thị 14 nhóm liên tục với 36 chủ điểm, 60 động từ bất quy tắc và 20 quy tắc. Mục lục theo dõi vị trí cuộn. Tìm kiếm hỗ trợ tên tiếng Anh, tiếng Việt có dấu hoặc không dấu và công thức. Hai bảng động từ trong Word dùng chung một bộ lọc bốn cột.
+- Đã mở trực tiếp cả 36 chủ điểm ở chiều rộng 320 và 1366 px. Đã kiểm tra trường hợp phông chữ tải chậm. Trong hồ sơ Chromium thử nghiệm, dữ liệu của 11 bảng IndexedDB khớp trước và sau khi nâng cấp từ `f40ee32`, bao gồm từ đã lưu, ghi chú, thẻ FSRS và lịch sử ôn.
+- Lint, Prettier, kiểm tra dữ liệu và build đều đạt. Vitest đạt 51/51 và Playwright Chromium đạt 75/75. Kiểm tra GitHub Pages tại đường dẫn cục bộ `/folio-v2/` xác nhận 45 tệp hợp lệ.

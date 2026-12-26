@@ -12,6 +12,7 @@ const routes = [
     '.exercise',
   ]),
   ['grammar', '.ref-group'],
+  ['grammar?to=topic-19', '#topic-19'],
   ['grammar/A1', '.ref-group'],
   ['grammar/A2', '.ref-group'],
   ['grammar/A1/folio-vn-a1-01', '.ref-book'],
