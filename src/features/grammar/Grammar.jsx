@@ -24,11 +24,14 @@ function Contents({ active, close }) {
   useLayoutEffect(() => {
     toggle(current.id)
   }, [current, key])
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (expanded !== current.id) return
     const frame = requestAnimationFrame(() => {
-      const container = links.current.closest('aside') ?? links.current
-      const selected = links.current.querySelector('[aria-current]')
-      if (!selected || !container.clientHeight || expanded !== current.id) return
+      const list = links.current
+      if (!list?.isConnected) return
+      const container = list.closest('aside') ?? list
+      const selected = list.querySelector('[aria-current]')
+      if (!selected || !container.clientHeight) return
       const { top, bottom } = selected.getBoundingClientRect()
       const bounds = container.getBoundingClientRect()
       if (top < bounds.top || bottom > bounds.bottom)
