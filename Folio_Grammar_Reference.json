@@ -371,58 +371,131 @@
       "title": "Các thì trong tiếng Anh",
       "sections": [
         {
-          "title": "13–16. Hiện tại và quá khứ",
+          "topic": 13,
+          "title": "13. Hiện tại đơn",
           "blocks": [
             {
               "columns": [
-                "Thì",
-                "Khẳng định",
-                "Phủ định",
-                "Câu hỏi"
+                "Dạng câu",
+                "Công thức"
               ],
               "rows": [
                 [
-                  "13. Hiện tại đơn",
-                  "S + V(s/es)",
-                  "S + don’t / doesn’t + V",
+                  "Khẳng định",
+                  "S + V(s/es)"
+                ],
+                [
+                  "Phủ định",
+                  "S + don’t / doesn’t + V"
+                ],
+                [
+                  "Câu hỏi",
                   "Do/Does + S + V?"
-                ],
-                [
-                  "14. Hiện tại tiếp diễn",
-                  "S + am/is/are + V-ing",
-                  "S + am/is/are + not + V-ing",
-                  "Am/Is/Are + S + V-ing?"
-                ],
-                [
-                  "15. Quá khứ đơn",
-                  "S + V2",
-                  "S + didn’t + V",
-                  "Did + S + V?"
-                ],
-                [
-                  "16. Quá khứ tiếp diễn",
-                  "S + was/were + V-ing",
-                  "S + was/were + not + V-ing",
-                  "Was/Were + S + V-ing?"
                 ]
-              ],
-              "topics": {
-                "0": 13,
-                "1": 14,
-                "2": 15,
-                "3": 16
-              }
+              ]
             },
-            "Hiện tại đơn diễn tả thói quen, sự thật, lịch trình và trạng thái. He/she/it thêm -s hoặc -es. Phụ âm + y đổi thành -ies. Ghi nhớ has, does, goes.",
-            "Hiện tại tiếp diễn diễn tả việc đang xảy ra, tình huống tạm thời hoặc lịch hẹn đã sắp xếp. Know, understand, believe, want, need, like thường dùng dạng đơn khi chỉ trạng thái.",
-            "Thêm -ing thường bỏ e câm, đổi ie thành y. Có thể gấp đôi phụ âm cuối khi âm tiết cuối được nhấn và có nguyên âm ngắn, như run → running.",
-            "Quá khứ đơn diễn tả việc đã kết thúc. Quá khứ tiếp diễn mô tả việc đang xảy ra tại một thời điểm. Với be ở dạng đơn, xem mục 3.",
-            "Việc đang diễn ra + when + S + V2. Hai việc cùng diễn ra có thể dùng while + S + was/were + V-ing, S + was/were + V-ing."
+            "Hiện tại đơn diễn tả thói quen, sự thật, lịch trình và trạng thái. He/she/it thêm -s hoặc -es. Phụ âm + y đổi thành -ies. Ghi nhớ has, does, goes."
           ],
           "heading": "Các thì và cách diễn đạt tương lai"
         },
         {
-          "title": "17–18. Tương lai",
+          "topic": 14,
+          "title": "14. Hiện tại tiếp diễn",
+          "blocks": [
+            {
+              "columns": [
+                "Dạng câu",
+                "Công thức"
+              ],
+              "rows": [
+                [
+                  "Khẳng định",
+                  "S + am/is/are + V-ing"
+                ],
+                [
+                  "Phủ định",
+                  "S + am/is/are + not + V-ing"
+                ],
+                [
+                  "Câu hỏi",
+                  "Am/Is/Are + S + V-ing?"
+                ]
+              ]
+            },
+            "Hiện tại tiếp diễn diễn tả việc đang xảy ra, tình huống tạm thời hoặc lịch hẹn đã sắp xếp. Know, understand, believe, want, need, like thường dùng dạng đơn khi chỉ trạng thái.",
+            "Thêm -ing thường bỏ e câm, đổi ie thành y. Có thể gấp đôi phụ âm cuối khi âm tiết cuối được nhấn và có nguyên âm ngắn, như run → running.",
+            {
+              "columns": [
+                "Cấu trúc",
+                "Cách chọn"
+              ],
+              "rows": [
+                [
+                  "S + be + V-ing",
+                  "Lịch hẹn hoặc kế hoạch đã sắp xếp cụ thể."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "topic": 15,
+          "title": "15. Quá khứ đơn",
+          "blocks": [
+            {
+              "columns": [
+                "Dạng câu",
+                "Công thức"
+              ],
+              "rows": [
+                [
+                  "Khẳng định",
+                  "S + V2"
+                ],
+                [
+                  "Phủ định",
+                  "S + didn’t + V"
+                ],
+                [
+                  "Câu hỏi",
+                  "Did + S + V?"
+                ]
+              ]
+            },
+            "Quá khứ đơn diễn tả việc đã kết thúc. Với be ở dạng đơn, xem mục 3."
+          ]
+        },
+        {
+          "topic": 16,
+          "title": "16. Quá khứ tiếp diễn",
+          "blocks": [
+            {
+              "columns": [
+                "Dạng câu",
+                "Công thức"
+              ],
+              "rows": [
+                [
+                  "Khẳng định",
+                  "S + was/were + V-ing"
+                ],
+                [
+                  "Phủ định",
+                  "S + was/were + not + V-ing"
+                ],
+                [
+                  "Câu hỏi",
+                  "Was/Were + S + V-ing?"
+                ]
+              ]
+            },
+            "Quá khứ tiếp diễn mô tả việc đang xảy ra tại một thời điểm.",
+            "Việc đang diễn ra + when + S + V2. Hai việc cùng diễn ra có thể dùng while + S + was/were + V-ing, S + was/were + V-ing."
+          ]
+        },
+        {
+          "topic": 17,
+          "title": "17. Tương lai đơn",
           "blocks": [
             {
               "columns": [
@@ -431,22 +504,28 @@
               ],
               "rows": [
                 [
-                  "17. S + will + V",
+                  "S + will + V",
                   "Quyết định tức thời, lời hứa, đề nghị giúp đỡ, dự đoán. Phủ định dùng won’t. Câu hỏi đảo will lên đầu."
-                ],
-                [
-                  "18. S + be going to + V",
-                  "Dự định từ trước hoặc dự đoán có dấu hiệu hiện tại. Phủ định thêm not sau be. Câu hỏi đảo be lên đầu."
-                ],
-                [
-                  "S + be + V-ing",
-                  "Lịch hẹn hoặc kế hoạch đã sắp xếp cụ thể."
                 ]
+              ]
+            }
+          ]
+        },
+        {
+          "topic": 18,
+          "title": "18. Be going to",
+          "blocks": [
+            {
+              "columns": [
+                "Cấu trúc",
+                "Cách chọn"
               ],
-              "topics": {
-                "0": 17,
-                "1": 18
-              }
+              "rows": [
+                [
+                  "S + be going to + V",
+                  "Dự định từ trước hoặc dự đoán có dấu hiệu hiện tại. Phủ định thêm not sau be. Câu hỏi đảo be lên đầu."
+                ]
+              ]
             }
           ]
         },
@@ -796,7 +875,8 @@
       "title": "Các cấu trúc ngữ pháp thường dùng",
       "sections": [
         {
-          "title": "29–32. Thời gian, chuẩn bị, kinh nghiệm và nhu cầu",
+          "topic": 29,
+          "title": "29. Spend và Take",
           "blocks": [
             {
               "columns": [
@@ -805,7 +885,7 @@
               ],
               "rows": [
                 [
-                  "29. spend + time + V-ing",
+                  "spend + time + V-ing",
                   "dành thời gian làm gì"
                 ],
                 [
@@ -819,9 +899,24 @@
                 [
                   "How long does it take + người + to V?",
                   "hỏi thời gian cần thiết"
-                ],
+                ]
+              ]
+            }
+          ],
+          "heading": "Cấu trúc thường dùng khi đặt câu"
+        },
+        {
+          "topic": 30,
+          "title": "30. Prepare",
+          "blocks": [
+            {
+              "columns": [
+                "Mẫu câu",
+                "Cách dùng"
+              ],
+              "rows": [
                 [
-                  "30. prepare + N",
+                  "prepare + N",
                   "trực tiếp chuẩn bị thứ gì, như prepare dinner"
                 ],
                 [
@@ -831,9 +926,23 @@
                 [
                   "prepare to + V",
                   "chuẩn bị thực hiện hành động, như prepare to leave"
-                ],
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "topic": 31,
+          "title": "31. Experience",
+          "blocks": [
+            {
+              "columns": [
+                "Mẫu câu",
+                "Cách dùng"
+              ],
+              "rows": [
                 [
-                  "31. have experience + V-ing",
+                  "have experience + V-ing",
                   "kinh nghiệm làm gì, như developing web applications"
                 ],
                 [
@@ -847,21 +956,28 @@
                 [
                   "a little / enough experience",
                   "một ít / đủ kinh nghiệm"
-                ],
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "topic": 32,
+          "title": "32. Need và Want",
+          "blocks": [
+            {
+              "columns": [
+                "Mẫu câu",
+                "Cách dùng"
+              ],
+              "rows": [
                 [
-                  "32. need / want",
+                  "need / want",
                   "+ N • + to V • + someone + to V"
                 ]
-              ],
-              "topics": {
-                "0": 29,
-                "4": 30,
-                "7": 31,
-                "11": 32
-              }
+              ]
             }
-          ],
-          "heading": "Cấu trúc thường dùng khi đặt câu"
+          ]
         },
         {
           "title": "33. Động từ và giới từ",

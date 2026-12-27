@@ -48,6 +48,20 @@ export function meanings(w) {
     .map((m) => normalize(m.replace(/\([^)]*\)/g, '')))
     .filter(Boolean)
 }
+export function writingMeaning(words, value) {
+  const key = normalize(value)
+  if (!key) return ''
+  const senses = new Map()
+  for (const word of words) {
+    if (normalize(word.en) !== key) continue
+    // Keep the original glosses, including parenthetical usage notes.
+    for (const sense of word.meaning.split(';')) {
+      const id = normalize(sense)
+      if (id && !senses.has(id)) senses.set(id, sense.trim())
+    }
+  }
+  return [...senses.values()].join('; ')
+}
 export function distinct(a, b) {
   return (
     spelling(a.en) !== spelling(b.en) &&
@@ -103,16 +117,20 @@ export function phraseText(value) {
     .trim()
 }
 
-// Preserve the common beginning and end so insertions don't mark every later word.
 export function phraseDiff(expected, given) {
-  const parts = (text) => phraseText(text).split(' ').filter(Boolean)
+  return wordDiff(phraseText(expected), phraseText(given))
+}
+
+// Preserve the original spelling and punctuation when comparing dictionary entries.
+export function wordDiff(expected, given) {
+  const parts = (text) => text.trim().split(/\s+/).filter(Boolean)
   const a = parts(expected),
     b = parts(given)
   let start = 0,
     tail = 0
   const n = Math.min(a.length, b.length)
-  while (start < n && a[start] === b[start]) start++
-  while (start + tail < n && a.at(-1 - tail) === b.at(-1 - tail)) tail++
+  while (start < n && normalize(a[start]) === normalize(b[start])) start++
+  while (start + tail < n && normalize(a.at(-1 - tail)) === normalize(b.at(-1 - tail))) tail++
   return [a, b].map((row) =>
     [row.slice(0, start), row.slice(start, row.length - tail), row.slice(row.length - tail)].map(
       (tokens) => tokens.join(' '),

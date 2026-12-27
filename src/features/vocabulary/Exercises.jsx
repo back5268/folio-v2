@@ -2,19 +2,27 @@ import { useState } from 'react'
 import { AudioButton, Progress } from '../../components/UI'
 import { useShortcuts } from '../../hooks/useShortcuts'
 import { blankPrompt } from '../../services/combined'
-import { checkWord, phraseDiff } from '../../services/practice'
+import { checkWord, phraseDiff, wordDiff, writingMeaning } from '../../services/practice'
 import { SaveButton } from './WordList'
 
 export function PhraseCorrection({ word, answer }) {
   if (word.contentType !== 'phrase' || !answer || answer.correct) return null
+  return <Correction rows={phraseDiff(word.en, answer.value)} />
+}
+
+function Correction({ rows, meanings }) {
+  const labels = meanings ? ['Đáp án đúng', 'Từ bạn nhập'] : ['Đáp án', 'Bạn viết']
   return (
     <div className="correction">
-      {phraseDiff(word.en, answer.value).map(([before, change, after], i) => (
+      {rows.map(([before, change, after], i) => (
         <div key={i}>
-          {i ? 'Bạn viết' : 'Đáp án'} ·{' '}
+          {labels[i]} ·{' '}
           <span lang="en">
-            {before} <mark>{change || '…'}</mark> {after}
+            {before && before + ' '}
+            {(change || !meanings) && <mark>{change || '…'}</mark>}
+            {after && ' ' + after}
           </span>
+          {meanings && ' — ' + meanings[i]}
         </div>
       ))}
     </div>
@@ -106,6 +114,8 @@ function Question({ session, word, catalog, update, busy }) {
   const english = q.type === 'meaning'
   const test = mode === 'test'
   const result = answers[index]
+  const enteredMeaning =
+    mode === 'writing' && result && !result.correct && writingMeaning(catalog.words, result.value)
   const last = index === questions.length - 1
   const advance = { done: last, index: last ? index : index + 1 }
   function submit(v) {
@@ -216,10 +226,22 @@ function Question({ session, word, catalog, update, busy }) {
       )}
       {result && (
         <div className="feedback" role="status">
-          <p className={result.correct ? 'success' : 'error'}>
-            {result.correct ? 'Chính xác' : 'Chưa đúng'} · {word.en} — {word.meaning}
-          </p>
-          {writing && <PhraseCorrection word={word} answer={result} />}
+          {enteredMeaning ? (
+            <div className="writing-comparison">
+              <p className="error">Chưa đúng</p>
+              <Correction
+                rows={wordDiff(word.en, result.value)}
+                meanings={[word.meaning, enteredMeaning]}
+              />
+            </div>
+          ) : (
+            <>
+              <p className={result.correct ? 'success' : 'error'}>
+                {result.correct ? 'Chính xác' : 'Chưa đúng'} · {word.en} — {word.meaning}
+              </p>
+              {writing && <PhraseCorrection word={word} answer={result} />}
+            </>
+          )}
           <button className="btn" onClick={() => update(advance)}>
             {last ? 'Xem kết quả' : 'Tiếp theo'}
           </button>

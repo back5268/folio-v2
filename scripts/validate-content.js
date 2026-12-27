@@ -8,13 +8,15 @@ const phrases = Object.fromEntries(levels.map((l) => [l, read('Folio_Phrases_' +
 const { words, topics } = readContent(vocabulary, phrases)
 const reference = JSON.parse(read('Folio_Grammar_Reference.json'))
 const groups = indexReference(reference)
-const numbers = groups.slice(0, 12).flatMap((group) => group.topics.map((t) => t.id))
+const sections = groups.flatMap((g) => g.sections).filter((s) => s.number)
 const verbs = groups[12].rows
 const rules = reference.rules.sections.flatMap((g) => g.blocks)
 if (
   groups.length !== 14 ||
-  numbers.length !== 36 ||
-  numbers.some((id, i) => id !== 'topic-' + (i + 1))
+  sections.length !== 36 ||
+  sections.some(
+    (s, i) => s.number !== i + 1 || !s.title.startsWith(s.number + '. ') || !s.blocks.length,
+  )
 )
   throw Error('Thiếu chủ điểm ngữ pháp')
 if (
@@ -39,7 +41,7 @@ console.log({
   topics: topics.length,
   grammar: {
     groups: groups.length,
-    topics: numbers.length,
+    topics: sections.length,
     verbs: verbs.length,
     rules: rules.length,
   },

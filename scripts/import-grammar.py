@@ -65,6 +65,57 @@ def paragraphs(data):
         yield from section["blocks"]
 
 
+# These rows start with a formula in Word instead of a topic name.
+FORMULA_TITLES = {
+    17: "Tương lai đơn",
+    18: "Be going to",
+    29: "Spend và Take",
+    30: "Prepare",
+    31: "Experience",
+    32: "Need và Want",
+}
+
+
+def split_section(section):
+    if "topic" in section:
+        return [section]
+
+    comparison, *notes = section["blocks"]
+    topics = {}
+    for cells in comparison["rows"]:
+        match = re.match(r"^(\d+)\. (.+)$", cells[0])
+        if not match:
+            if not topics:
+                raise ValueError(f"Unnumbered first row: {cells}")
+            block["rows"].append(cells)
+            continue
+
+        number = int(match[1])
+        if number in FORMULA_TITLES:
+            title = f"{number}. {FORMULA_TITLES[number]}"
+            block = dict(columns=comparison["columns"], rows=[[match[2], *cells[1:]]])
+        else:
+            # Turn each tense into a two-column list of the three forms.
+            title = cells[0]
+            forms = comparison["columns"][1:]
+            rows = list(zip(forms, cells[1:], strict=True))
+            block = dict(columns=["Dạng câu", "Công thức"], rows=rows)
+        topics[number] = dict(topic=number, title=title, blocks=[block])
+
+    if "heading" in section:
+        next(iter(topics.values()))["heading"] = section["heading"]
+    if 13 in topics:
+        simple, continuous, spelling, past, when = notes
+        past_simple, past_continuous, be = re.split(r"(?<=\.) ", past)
+        topics[13]["blocks"].append(simple)
+        topics[14]["blocks"].extend([continuous, spelling])
+        topics[15]["blocks"].append(past_simple + " " + be)
+        topics[16]["blocks"].extend([past_continuous, when])
+    elif notes:
+        raise ValueError(f"Unassigned notes: {notes}")
+    return list(topics.values())
+
+
 def convert(path):
     with ZipFile(path) as doc:
         body = ElementTree.fromstring(doc.read("word/document.xml")).find(W + "body")
@@ -86,7 +137,7 @@ def convert(path):
             if "rules" in data:
                 data["rules"]["sections"].append(section)
                 continue
-            number, title = text(node).split(". ", 1)
+            number = text(node).split(". ", 1)[0]
             first = int(number.split("–")[0])
             if first in GROUPS:
                 data["groups"].append(dict(title=GROUPS[first], sections=[]))
@@ -104,12 +155,10 @@ def convert(path):
                 continue
             # 13–16, 17–18 and 29–32 share comparison tables in the source.
             if "topic" not in section:
-                block["topics"] = {}
-                for i, row in enumerate(block["rows"]):
+                for row in block["rows"]:
                     match = re.match(r"^(\d+)\. ", row[0])
                     if match:
                         numbers.append(int(match[1]))
-                        block["topics"][i] = numbers[-1]
             section["blocks"].append(block)
         elif node.tag == W + "p":
             section["blocks"].append(text(node))
@@ -126,6 +175,17 @@ def convert(path):
     rebuilt = list(paragraphs(data))
     if rebuilt != list(map(text, body.iter(W + "p"))):
         raise ValueError("Word text differs from the converted reference")
+    # Verify the exact Word stream first, then publish one section per topic.
+    for group in data["groups"]:
+        group["sections"] = [topic for s in group["sections"] for topic in split_section(s)]
+    topics = {s["topic"]: s for g in data["groups"] for s in g["sections"]}
+    if list(topics) != numbers:
+        raise ValueError("Incorrect topic order after splitting tables")
+    # The last future comparison row describes a present continuous arrangement.
+    future = topics[18]["blocks"][0]
+    if future["rows"][-1][0] != "S + be + V-ing":
+        raise ValueError("Unexpected future comparison")
+    topics[14]["blocks"].append(dict(columns=future["columns"], rows=[future["rows"].pop()]))
     print(len(rebuilt), "paragraphs verified.", hashlib.sha256(path.read_bytes()).hexdigest())
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 

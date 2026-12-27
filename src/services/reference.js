@@ -14,6 +14,31 @@ export function oldTarget(level, lessonId) {
   }
 }
 
+// Previously shared tables also had links to individual examples and notes.
+const formerAnchors = new Map([
+  ['group-4-section-1', 'topic-13'],
+  ['group-4-section-1-1', 'topic-13-1'],
+  ['group-4-section-1-2', 'topic-14-1'],
+  ['group-4-section-1-3', 'topic-14-2'],
+  ['group-4-section-1-4', 'topic-15-1'],
+  ['group-4-section-1-5', 'topic-16-2'],
+  ['group-4-section-2', 'topic-17'],
+  ['group-4-section-2-0-2', 'topic-14-3-0'],
+  ['group-12-section-1', 'topic-29'],
+  ['group-12-section-1-0-1', 'topic-29-0-1'],
+  ['group-12-section-1-0-2', 'topic-29-0-2'],
+  ['group-12-section-1-0-3', 'topic-29-0-3'],
+  ['group-12-section-1-0-5', 'topic-30-0-1'],
+  ['group-12-section-1-0-6', 'topic-30-0-2'],
+  ['group-12-section-1-0-8', 'topic-31-0-1'],
+  ['group-12-section-1-0-9', 'topic-31-0-2'],
+  ['group-12-section-1-0-10', 'topic-31-0-3'],
+])
+
+export function resolveAnchor(id) {
+  return formerAnchors.get(id) ?? id
+}
+
 // Search synonyms only. All displayed explanations and formulas come from Word.
 const english = {
   1: 'sentence structure word order',
@@ -68,44 +93,27 @@ function line(id, cells) {
   return { id, cells, search: cells.map(searchable) }
 }
 
-function indexSection(group, section, index) {
+function indexSection(section, id) {
   const { topic, title } = section
-  const id = topic ? 'topic-' + topic : group.id + '-section-' + (index + 1)
-  const owner = topic || group.rules ? entry(id, title, english[topic]) : group
-  if (owner === group) group.lines.push(line(id, [title]))
-  else group.topics.push(owner)
-
+  const item = entry(id, title, english[topic])
   const blocks = section.blocks.map((block, k) => {
     const blockId = id + '-' + k
     if (typeof block === 'string') {
-      owner.lines.push(line(blockId, [block]))
+      item.lines.push(line(blockId, [block]))
       return { id: blockId, text: block }
     }
-
-    owner.lines.push(line(id, block.columns))
-    // A numbered row starts a topic. Subsequent rows belong to it until
-    // the next number. Notes outside the table still describe the whole section.
-    let current = owner
-    const rows = block.rows.map((cells, r) => {
-      const number = block.topics?.[r]
-      if (number) {
-        current = entry('topic-' + number, cells[0], english[number])
-        group.topics.push(current)
-      }
-      const row = line(number ? current.id : blockId + '-' + r, cells)
-      current.lines.push(row)
-      return { ...row, topic: number }
-    })
+    const rows = block.rows.map((cells, r) => line(blockId + '-' + r, cells))
+    item.lines.push(line(id, block.columns), ...rows)
     return { id: blockId, columns: block.columns, rows }
   })
-  return { id, title, number: topic, blocks }
+  return { ...item, number: topic, blocks }
 }
 
 export function indexReference(reference) {
   const groups = reference.groups.map((source, i) => {
-    const group = { ...entry('group-' + (i + 1), source.title), topics: [] }
+    const group = entry('group-' + (i + 1), source.title)
     if (i === 0) group.lines.push(line(group.id, reference.symbols))
-    group.sections = source.sections.map((section, j) => indexSection(group, section, j))
+    group.sections = source.sections.map((s) => indexSection(s, 'topic-' + s.topic))
     group.single =
       group.sections.length === 1 && group.sections[0].title.endsWith('. ' + group.title)
     return group
@@ -119,28 +127,37 @@ export function indexReference(reference) {
     sections: [],
   }
   verbs.lines.push(line(verbs.id, verbs.columns))
-  verbs.topics = verbs.rows.map((row) => entry(row.id, row.cells.join(' · ')))
+  verbs.entries = verbs.rows.map((row) => entry(row.id, row.cells.join(' · ')))
 
   const rules = {
     ...entry('group-14', 'Quy tắc cần ghi nhớ', 'quick rules'),
-    rules: reference.rules.heading,
-    topics: [],
+    caption: reference.rules.heading,
+    sections: reference.rules.sections.map((s, j) =>
+      indexSection(s, 'group-14-section-' + (j + 1)),
+    ),
   }
-  rules.lines.push(line(rules.id, [rules.rules]))
-  rules.sections = reference.rules.sections.map((section, j) => indexSection(rules, section, j))
-  return [...groups, verbs, rules].map((g, i) => ({ ...g, number: i + 1 }))
+  rules.lines.push(line(rules.id, [rules.caption]))
+  return [...groups, verbs, rules]
 }
 
 export function lookup(groups, query) {
   const needle = searchable(query)
   if (!needle) return []
+  const number = Number(/^(\d+)\.?$/.exec(needle)?.[1])
+  const byNumber = number >= 1 && number <= 36
   const results = []
   for (const group of groups) {
-    for (const item of group.single ? group.topics : [group, ...group.topics]) {
-      const title = item.name.includes(needle) || item.alias.includes(needle)
+    const items = group.entries ?? group.sections
+    for (const item of group.single ? items : [group, ...items]) {
+      if (byNumber && item.number !== number) continue
+      const title = byNumber || item.name.includes(needle) || item.alias.includes(needle)
       const match = item.lines.find((l) => l.search.some((cell) => cell.includes(needle)))
       if (!title && !match) continue
-      const exact = item.name.replace(/^\d+\. /, '') === needle || item.alias === needle
+      const exact =
+        item.name === needle ||
+        item.name.replace(/^\d+\. /, '') === needle ||
+        item.alias === needle ||
+        byNumber
       results.push({
         id: title ? item.id : match.id,
         title: item.title,

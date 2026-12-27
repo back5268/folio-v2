@@ -327,3 +327,59 @@ test('same Vietnamese meaning and length has a disambiguating cue, with strict s
   await button(p, 'Kiểm tra').click()
   await expect(p.locator('.correction mark')).toHaveText(['learn', 'study'])
 })
+
+test('writing compares lend and borrow, keeps the score and restores feedback on reload', async ({
+  page: p,
+}) => {
+  await open(p, '/a2-15')
+  await p.getByRole('searchbox').fill('lend')
+  await p.getByLabel('Chọn lend', { exact: true }).check()
+  await button(p, 'Luyện viết').click()
+  const input = p.locator('.response')
+  const feedback = p.locator('.feedback')
+  await input.fill('  BoRRoW  ')
+  await input.press('Enter')
+  await expect(feedback).toContainText('Chưa đúng')
+  const lines = feedback.locator('.correction div')
+  const comparison = ['Đáp án đúng · lend — cho mượn; cho vay', 'Từ bạn nhập · BoRRoW — mượn; vay']
+  await expect(lines).toHaveText(comparison)
+  await p.reload()
+  await expect(lines).toHaveText(comparison)
+  await button(p, 'Xem kết quả').click()
+  await expect(p.locator('.results h1')).toHaveText('Đúng 0/1 câu')
+  await p.getByText(/Làm lại câu sai/).click()
+  await input.fill(' LEND ')
+  await button(p, 'Kiểm tra').click()
+  await expect(feedback.locator('p')).toHaveText('Chính xác · lend — cho mượn; cho vay')
+  await expect(lines).toHaveCount(0)
+})
+
+test('mobile writing finds other decks, combines meanings and leaves unknown input alone', async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 320, height: 640 })
+  await open(p, '/a1-01/writing')
+  const feedback = p.locator('.feedback')
+  for (const [answer, meaning] of [
+    ['borrow!', null],
+    ['book', 'sách; đặt trước; đặt chỗ'],
+    ['  TAKE   care OF  ', 'chăm sóc'],
+    ['all', 'tất cả; hoàn toàn'],
+  ]) {
+    await p.locator('.response').fill(answer)
+    await button(p, 'Kiểm tra').click()
+    await expect(feedback).toContainText('Chưa đúng')
+    if (meaning) {
+      await expect(feedback.locator('.correction div').last()).toHaveText(
+        'Từ bạn nhập · ' + answer.trim().replace(/\s+/g, ' ') + ' — ' + meaning,
+      )
+    } else {
+      await expect(feedback.locator('p')).toHaveText(
+        'Chưa đúng · a — một (mạo từ bất định trước âm phụ âm)',
+      )
+      await expect(feedback.locator('.correction')).toHaveCount(0)
+    }
+    expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await button(p, 'Tiếp theo').click()
+  }
+})

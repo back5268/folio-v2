@@ -20,6 +20,7 @@ import {
   makeQuestions,
   makeMatches,
   phraseDiff,
+  writingMeaning,
   stats,
   normalize,
 } from '../services/practice'
@@ -71,6 +72,22 @@ test('source identity preserves English homographs and multiword Oxford keys', (
   expect(phrase).toMatchObject({ contentType: 'phrase', level: 'A2', meaning: 'chăm sóc' })
   for (const query of ['take', 'care of', 'cham soc', 'thien nhien'])
     expect(matchesQuery(phrase, query)).toBe(true)
+})
+
+test('writing feedback looks up exact words and phrases across both levels', () => {
+  expect(writingMeaning(words, ' BoRRoW ')).toBe('mượn; vay')
+  expect(writingMeaning(words, 'good   MORNING')).toBe('chào buổi sáng')
+  expect(writingMeaning(words, ' TAKE\t care   OF ')).toBe('chăm sóc')
+  expect(writingMeaning(words, 'ice  cream')).toBe(byId['A1:ice cream'].meaning)
+  expect(writingMeaning(words, 'a')).toBe(byId['A1:a'].meaning)
+  for (const miss of ['', 'borro', 'borrow!', 'bórrow', 'take cares of', 'care of take'])
+    expect(writingMeaning(words, miss)).toBe('')
+})
+
+test('writing feedback combines senses once across parts of speech', () => {
+  expect(writingMeaning(words, 'BOOK')).toBe('sách; đặt trước; đặt chỗ')
+  expect(writingMeaning(words, 'all')).toBe('tất cả; hoàn toàn')
+  expect(writingMeaning(words, 'better')).toBe('tốt hơn')
 })
 
 test('strict phrase spelling, word order and differences', () => {

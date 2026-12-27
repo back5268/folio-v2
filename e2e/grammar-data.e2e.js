@@ -100,7 +100,7 @@ test('global search opens and highlights matching titles, keywords, formulas and
     ['have been', 'topic-19-3'],
     ['might be', 'topic-20-1'],
     ['enough', 'topic-23'],
-    ['prepare for', 'group-12-section-1-0-5'],
+    ['prepare for', 'topic-30-0-1'],
     ['s+have / has+v3', 'topic-19-0'],
     ['tro nen', 'verb-get'],
     ['sau do/does/did', 'group-14-section-1-1'],
@@ -152,13 +152,57 @@ test('filter irregular verbs by any column and jump to an excluded verb from glo
   await expect(rows).toHaveCount(60)
 })
 
-test('scrolling updates the active contents link including individual comparison rows', async ({
+test('all 36 contents links, search results and headings agree and navigate independently', async ({
   page: p,
 }) => {
   await p.goto('./#/grammar')
+  const index = p.locator('.ref-index')
+  const search = p.locator('.ref-search input')
+  const sections = source.groups.flatMap((g) => g.sections)
+  await expect(index.locator('.ref-link > :first-child')).toHaveText([
+    ...source.groups.map((g) => g.title),
+    'Động từ bất quy tắc',
+    'Quy tắc cần ghi nhớ',
+  ])
+  await expect(index.locator('a[href*="to=topic-"]')).toHaveText(sections.map((s) => s.title))
+  const first = button(index, source.groups[0].title)
+  await first.click()
+  await expect(first).toHaveAttribute('aria-expanded', 'false')
+  for (const group of source.groups) {
+    const toggle = button(index, group.title)
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    for (const { topic, title } of group.sections) {
+      const id = 'topic-' + topic
+      const link = index.getByRole('link', { name: title, exact: true })
+      await expect(link).toHaveAttribute('href', '#/grammar?to=' + id)
+      await link.click()
+      await checkPosition(p, id)
+      await expect(
+        p.locator('#' + id).getByRole('heading', { name: title, exact: true }),
+      ).toBeInViewport()
+      await expect(link).toHaveAttribute('aria-current', 'location')
+      await search.fill(String(topic))
+      const hit = p.locator('.ref-results a')
+      await expect(hit).toHaveText(title)
+      await expect(hit).toHaveAttribute('href', '#/grammar?to=' + id)
+      await search.press('Escape')
+    }
+  }
+})
+
+test('former shared-table bookmarks still show the same example', async ({ page: p }) => {
+  await p.goto('./#/grammar?to=group-12-section-1-0-5')
+  const example = p.locator('#topic-30-0-1')
+  await expect(example).toBeFocused()
+  await expect(example).toContainText('prepare for an interview')
+  await expect(p.locator('.ref-index a[aria-current]')).toHaveText('30. Prepare')
+})
+
+test('scrolling opens the current group and highlights the topic', async ({ page: p }) => {
+  await p.goto('./#/grammar')
   const menu = p.locator('.ref-index')
-  await button(menu, 'Chủ điểm trong nhóm 4').click()
-  for (const id of ['topic-14', 'topic-19', 'group-13', 'group-2']) {
+  for (const id of ['topic-14', 'topic-19', 'topic-30', 'group-13', 'topic-6']) {
     await p.locator('#' + id).evaluate((node) => node.scrollIntoView())
     await expect(menu.locator('a[aria-current]')).toHaveAttribute('href', '#/grammar?to=' + id)
     await expect(menu.locator('a[aria-current]')).toBeInViewport()
@@ -185,13 +229,19 @@ for (const [width, height] of [
       await button(p, 'Mục lục').click()
       return p.getByRole('dialog')
     }
-    await (await contents()).getByRole('link', { name: /11 Câu bị động/ }).click()
-    await checkPosition(p, 'group-11')
+    const first = await contents()
+    await button(first, 'Câu bị động').click()
+    await first.getByRole('link', { name: '28. Câu bị động' }).click()
+    await checkPosition(p, 'topic-28')
     const menu = await contents()
-    await button(menu, 'Chủ điểm trong nhóm 4').click()
+    await expect(menu.getByRole('link', { name: '28. Câu bị động' })).toHaveAttribute(
+      'aria-current',
+      'location',
+    )
+    await button(menu, 'Các thì trong tiếng Anh').click()
     await menu.getByRole('link', { name: '14. Hiện tại tiếp diễn' }).click()
     await checkPosition(p, 'topic-14')
-    await (await contents()).getByRole('link', { name: /13 Động từ bất quy tắc/ }).click()
+    await (await contents()).getByRole('link', { name: 'Động từ bất quy tắc' }).click()
     await checkPosition(p, 'group-13')
     expect(
       await p.locator('.ref-verbs .ref-scroll').evaluate((el) => el.scrollWidth <= el.clientWidth),
@@ -199,6 +249,6 @@ for (const [width, height] of [
     await p.locator('.ref-tools input').fill('prepare for')
     await expect(p.locator('.ref-results')).toBeInViewport()
     await p.locator('.ref-results a').click()
-    await checkPosition(p, 'group-12-section-1-0-5')
+    await checkPosition(p, 'topic-30-0-1')
   })
 }

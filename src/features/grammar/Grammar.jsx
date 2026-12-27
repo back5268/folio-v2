@@ -2,7 +2,13 @@ import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronDown, List } from 'lucide-react'
 import { Dialog, Search } from '../../components/UI'
-import { filterVerbs, indexReference, lookup, oldTarget } from '../../services/reference'
+import {
+  filterVerbs,
+  indexReference,
+  lookup,
+  oldTarget,
+  resolveAnchor,
+} from '../../services/reference'
 import reference from '../../../Folio_Grammar_Reference.json'
 import './grammar.css'
 
@@ -11,55 +17,76 @@ const url = (id) => '/grammar?to=' + id
 const symbols = reference.symbols.flatMap((line) => line.split(' • ').map((s) => s.split(' = ')))
 
 function Contents({ active, close }) {
-  const [expanded, toggle] = useState(null)
+  const current = groups.find((g) => g.id === active || g.sections.some((s) => s.id === active))
+  const { key } = useLocation()
+  const [expanded, toggle] = useState(current.id)
   const links = useRef(null)
+  useLayoutEffect(() => {
+    toggle(current.id)
+  }, [current, key])
   useEffect(() => {
-    const container = links.current.closest('aside, dialog')
-    const selected = links.current.querySelector('[aria-current]')
-    if (!selected || !container.clientHeight) return
-    const { top, bottom } = selected.getBoundingClientRect()
-    const bounds = container.getBoundingClientRect()
-    if (top < bounds.top || bottom > bounds.bottom)
-      container.scrollTop += top - bounds.top - container.clientHeight / 2
-  }, [active])
+    const frame = requestAnimationFrame(() => {
+      const container = links.current.closest('aside') ?? links.current
+      const selected = links.current.querySelector('[aria-current]')
+      if (!selected || !container.clientHeight || expanded !== current.id) return
+      const { top, bottom } = selected.getBoundingClientRect()
+      const bounds = container.getBoundingClientRect()
+      if (top < bounds.top || bottom > bounds.bottom)
+        container.scrollTop += top - bounds.top - container.clientHeight / 2
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [active, current, expanded])
   return (
     <div className="ref-links" ref={links}>
       {groups.map((group) => {
+        const selected = current === group
         const open = expanded === group.id
-        const selected = group.id === active || group.topics.some((t) => t.id === active)
+        const appendix = group.rows || group.caption
+        const expand = () => toggle(open ? null : group.id)
+        const location = selected && (!open || active === group.id) ? 'location' : undefined
         return (
-          <div key={group.id}>
+          <div key={group.id} className={group.rows ? 'ref-appendix' : undefined}>
             <div className="ref-link" data-current={selected}>
-              <Link
-                to={url(group.id)}
-                onClick={close}
-                aria-current={selected && (!open || active === group.id) ? 'location' : undefined}
-              >
-                <span>{String(group.number).padStart(2, '0')}</span>
-                {group.title}
-              </Link>
-              {!group.rows && group.topics.length > 1 && (
+              {appendix ? (
+                <>
+                  <Link to={url(group.id)} onClick={close} aria-current={location}>
+                    {group.title}
+                  </Link>
+                  {group.caption && (
+                    <button
+                      type="button"
+                      className="ref-expand"
+                      aria-label={group.title}
+                      aria-expanded={open}
+                      onClick={expand}
+                    >
+                      <ChevronDown size={16} />
+                    </button>
+                  )}
+                </>
+              ) : (
                 <button
-                  className="ref-expand"
                   type="button"
+                  className="ref-expand"
                   aria-expanded={open}
-                  aria-label={'Chủ điểm trong nhóm ' + group.number}
-                  onClick={() => toggle(open ? null : group.id)}
+                  aria-current={location}
+                  onClick={expand}
                 >
+                  {group.title}
                   <ChevronDown size={16} />
                 </button>
               )}
             </div>
-            {open && (
-              <div className="ref-sub">
-                {group.topics.map((t) => (
+            {group.sections.length > 0 && (
+              <div className="ref-sub" hidden={!open}>
+                {group.sections.map((section) => (
                   <Link
-                    key={t.id}
-                    to={url(t.id)}
+                    key={section.id}
+                    to={url(section.id)}
                     onClick={close}
-                    aria-current={active === t.id ? 'location' : undefined}
+                    aria-current={open && active === section.id ? 'location' : undefined}
                   >
-                    {t.title}
+                    {section.title}
                   </Link>
                 ))}
               </div>
@@ -127,8 +154,8 @@ function Table({ columns, rows, title, verbs = false }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ id, cells, topic }) => (
-            <tr key={id} id={id} data-topic={topic} tabIndex={-1}>
+          {rows.map(({ id, cells }) => (
+            <tr key={id} id={id} tabIndex={-1}>
               {cells.map((cell, i) => {
                 const Cell = i ? 'td' : 'th'
                 const formula =
@@ -203,7 +230,7 @@ const Book = memo(function Book({ pageKey }) {
             aria-label={group.title}
           >
             {!single && <h2>{group.title}</h2>}
-            {group.number === 1 && (
+            {group === groups[0] && (
               <dl className="ref-key">
                 {symbols.map(([term, value]) => (
                   <div key={term}>
@@ -214,13 +241,13 @@ const Book = memo(function Book({ pageKey }) {
               </dl>
             )}
             {group.rows && <Verbs key={pageKey} group={group} />}
-            {group.rules && <p className="ref-caption">{group.rules}</p>}
+            {group.caption && <p className="ref-caption">{group.caption}</p>}
             {group.sections.map((section) => (
               <Section
                 key={section.id}
                 section={section}
                 single={single}
-                rules={group.rules ? true : undefined}
+                rules={group.caption ? true : undefined}
               />
             ))}
           </section>
@@ -233,7 +260,9 @@ const Book = memo(function Book({ pageKey }) {
 export default function Grammar() {
   const { level, lessonId } = useParams()
   const { search, key } = useLocation()
-  const target = new URLSearchParams(search).get('to') || oldTarget(level?.toUpperCase(), lessonId)
+  const target =
+    resolveAnchor(new URLSearchParams(search).get('to')) ||
+    oldTarget(level?.toUpperCase(), lessonId)
   const [modal, show] = useState(false)
   const [active, setActive] = useState(groups[0].id)
   const tools = useRef(null)

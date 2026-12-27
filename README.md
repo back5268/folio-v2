@@ -26,8 +26,8 @@ Bản build dùng đường dẫn gốc `/folio-v2/` và HashRouter để cho ph
 
 Mở **Ngữ pháp** để đọc liên tục 36 chủ điểm, bảng 60 động từ bất quy tắc và 20 quy tắc ôn nhanh.
 
-- Chọn nhóm trong **Mục lục** để cuộn tới nội dung. Dùng mũi tên cạnh tên nhóm để chọn từng chủ điểm. Trên điện thoại, mở **Mục lục** bên cạnh tiêu đề.
-- Tìm theo tên tiếng Anh hoặc tiếng Việt, công thức và từ khóa, chẳng hạn `present perfect`, `hien tai hoan thanh`, `S + have/has + V3` hoặc `prepare for`. Chọn kết quả để xem phần được tô sáng. Có thể lưu liên kết trực tiếp như `#/grammar?to=topic-19`.
+- Chọn tên nhóm trong **Mục lục** để mở hoặc thu gọn danh sách. Chọn một chủ điểm để cuộn tới tiêu đề tương ứng. Trên điện thoại, mở **Mục lục** bên cạnh tiêu đề.
+- Tìm theo số chủ điểm (1–36), tên tiếng Anh hoặc tiếng Việt, công thức và từ khóa, chẳng hạn `present perfect`, `hien tai hoan thanh`, `S + have/has + V3` hoặc `prepare for`. Chọn kết quả để xem phần được tô sáng. Có thể lưu liên kết trực tiếp như `#/grammar?to=topic-19`.
 - Trong bảng động từ, nhập V1, V2, V3 hoặc nghĩa tiếng Việt để lọc nhanh.
 - Đọc hoặc tìm kiếm không tạo tiến độ. Các liên kết bài học cũ trỏ đến phần gần nhất trong sổ tay. Ghi chú cũ vẫn đọc và sửa được ở **Sổ tay**.
 

@@ -606,6 +606,15 @@ kbd {
   line-height: 1.42;
   overflow-wrap: anywhere;
 }
+.writing-comparison {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+.writing-comparison .correction {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+}
 .correction {
   width: 100%;
   font-size: 0.94rem;

@@ -45,26 +45,24 @@
   color: var(--brand);
   font-weight: 620;
 }
-.ref-link a {
-  flex: 1;
+.ref-link > * {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
   text-align: left;
   gap: 10px;
-  padding: 10px 0 10px 8px;
+  padding: 10px;
 }
-.ref-link span {
-  font-weight: 600;
-  font-size: 0.8rem;
-  color: var(--brand);
-  font-variant-numeric: tabular-nums;
+.ref-link > :first-child {
+  flex: 1;
 }
-.ref-expand {
-  width: 36px;
-  display: grid;
-  place-content: center;
+.ref-expand svg {
   color: var(--muted);
-  border-radius: 10px;
+}
+.ref-appendix {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
 }
 .ref-link a:hover,
 .ref-sub a:hover {
@@ -73,6 +71,7 @@
   text-underline-offset: 3px;
 }
 .ref-expand:hover {
+  border-radius: 12px;
   background: var(--soft);
 }
 .ref-expand[aria-expanded='true'] svg {
@@ -87,7 +86,8 @@
   display: block;
   width: 100%;
   text-align: left;
-  padding: 7px 2px;
+  padding: 7px 9px;
+  border-radius: 9px;
   color: var(--muted);
   font-size: 0.86rem;
 }
@@ -97,10 +97,8 @@
   background: var(--paper);
 }
 
-.ref-link span {
-  white-space: nowrap;
-}
 .ref-sub a[aria-current] {
+  background: var(--soft);
   color: var(--brand);
   font-weight: 650;
 }
@@ -188,7 +186,7 @@
   font-weight: 660;
 }
 .ref-group:not(.ref-single) .ref-section {
-  padding-top: 26px;
+  margin-top: 26px;
 }
 .ref-group h3 {
   font-size: 1.14rem;
@@ -288,8 +286,17 @@
   .ref-sub a {
     font-size: 0.95rem;
   }
+  .ref-dialog .popup-inner {
+    display: flex;
+    flex-direction: column;
+    max-height: 88dvh;
+  }
+  .ref-dialog .ref-links {
+    overflow-y: auto;
+    margin-inline: -6px;
+    padding-inline: 6px;
+  }
   .ref-dialog .ref-expand {
-    width: 42px;
     min-height: 44px;
   }
   .ref-dialog .ref-sub a {

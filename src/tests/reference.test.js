@@ -26,12 +26,55 @@ const testCatalog = {
 
 test('the handbook has the full numbered sequence, without exercises or progress', () => {
   expect(groups).toHaveLength(14)
-  const ids = groups.slice(0, 12).flatMap((g) => g.topics.map((t) => t.id))
+  const ids = groups.slice(0, 12).flatMap((g) => g.sections.map((t) => t.id))
   expect(ids).toEqual(Array.from({ length: 36 }, (_, i) => 'topic-' + (i + 1)))
   for (const { level, id } of oldLessons) expect(ids).toContain(oldTarget(level, id))
   expect(groups[12].rows).toHaveLength(60)
   expect(groups[13].sections.flatMap((s) => s.blocks)).toHaveLength(20)
   expect(JSON.stringify(reference)).not.toMatch(/"(questions|final|progress|level)":/)
+})
+
+test('each title and number resolves to its own complete topic', () => {
+  const topics = groups.flatMap((g) => g.sections).filter((s) => s.number)
+  expect(topics).toHaveLength(36)
+  for (const { id, title, number, blocks } of topics) {
+    expect(title).toMatch(new RegExp('^' + number + '[.] .+'))
+    expect(blocks.length).toBeGreaterThan(0)
+    for (const query of [String(number), title, title.split('. ')[1]]) {
+      expect(lookup(groups, query)[0], query).toMatchObject({ id, title })
+    }
+  }
+  expect(topics.slice(12, 18).map((t) => t.title)).toEqual([
+    '13. Hiện tại đơn',
+    '14. Hiện tại tiếp diễn',
+    '15. Quá khứ đơn',
+    '16. Quá khứ tiếp diễn',
+    '17. Tương lai đơn',
+    '18. Be going to',
+  ])
+  expect(topics.slice(28, 32).map((t) => t.title)).toEqual([
+    '29. Spend và Take',
+    '30. Prepare',
+    '31. Experience',
+    '32. Need và Want',
+  ])
+  for (const [query, n] of [
+    ['lịch trình', 13],
+    ['run → running', 14],
+    ['lịch hẹn hoặc kế hoạch', 14],
+    ['đã kết thúc', 15],
+    ['hai việc cùng diễn ra', 16],
+    ['lời hứa', 17],
+    ['dự định từ trước', 18],
+    ['how long does it take + người', 29],
+    ['prepare for', 30],
+    ['experience with', 31],
+    ['need / want', 32],
+  ])
+    expect(
+      lookup(groups, query).map((r) => r.title),
+      query,
+    ).toContain(topics[n - 1].title)
 })
 
 test('lookup finds titles, aliases, formulas, table rows and notes across the handbook', () => {
@@ -43,9 +86,9 @@ test('lookup finds titles, aliases, formulas, table rows and notes across the ha
     ['have been', 'topic-19-3'],
     ['might be', 'topic-20-1'],
     ['enough', 'topic-23'],
-    ['prepare for', 'group-12-section-1-0-5'],
-    ["didn't", 'topic-15'],
-    ['phu am + y', 'group-4-section-1-1'],
+    ['prepare for', 'topic-30-0-1'],
+    ["didn't", 'topic-15-0-1'],
+    ['phu am + y', 'topic-13-1'],
     ['irregular verbs', 'group-13'],
     ['thuc day', 'verb-wake'],
     ['chủ ngữ', 'group-1'],
