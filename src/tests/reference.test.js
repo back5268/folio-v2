@@ -2,7 +2,13 @@ import 'fake-indexeddb/auto'
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import reference from '../../Folio_Grammar_Reference.json'
-import { filterVerbs, indexReference, lookup, oldTarget } from '../services/reference'
+import {
+  filterVerbs,
+  indexReference,
+  lookup,
+  oldTarget,
+  resolveAnchor,
+} from '../services/reference'
 import { oldLessons, oldPatterns } from '../services/legacy'
 import { readCatalog } from '../database/catalog'
 import { db, seed, editEntry } from '../database/db'
@@ -24,40 +30,75 @@ const testCatalog = {
   words: [...catalog.words, retired],
 }
 
-test('the handbook has the full numbered sequence, without exercises or progress', () => {
-  expect(groups).toHaveLength(14)
-  const ids = groups.slice(0, 12).flatMap((g) => g.sections.map((t) => t.id))
-  expect(ids).toEqual(Array.from({ length: 36 }, (_, i) => 'topic-' + (i + 1)))
+const topics = groups.flatMap((g) => g.sections).filter((s) => s.number)
+test('the handbook has stable IDs, a full sequence, and no exercises or progress', () => {
+  const ids = topics.map((s) => s.id)
+  expect(ids).toEqual(reference.groups.flatMap((g) => g.sections.map((s) => s.id)))
+  expect(new Set(ids).size).toBe(ids.length)
   for (const { level, id } of oldLessons) expect(ids).toContain(oldTarget(level, id))
-  expect(groups[12].rows).toHaveLength(60)
-  expect(groups[13].sections.flatMap((s) => s.blocks)).toHaveLength(20)
+  expect(groups.find((g) => g.rows).rows).toHaveLength(60)
+  expect(groups.find((g) => g.caption).sections.flatMap((s) => s.blocks)).toHaveLength(20)
   expect(JSON.stringify(reference)).not.toMatch(/"(questions|final|progress|level)":/)
+  expect(Object.keys(reference.symbols)).toEqual([
+    'S',
+    'V',
+    'O',
+    'N',
+    'Adj',
+    'Adv',
+    'V1',
+    'V2',
+    'V3',
+    'V-ing',
+  ])
 })
 
-test('each title and number resolves to its own complete topic', () => {
-  const topics = groups.flatMap((g) => g.sections).filter((s) => s.number)
-  expect(topics).toHaveLength(36)
-  for (const { id, title, number, blocks } of topics) {
-    expect(title).toMatch(new RegExp('^' + number + '[.] .+'))
+test('each bilingual title and display number resolves to its own complete topic', () => {
+  for (const [i, { id, title, english, number, blocks }] of topics.entries()) {
+    expect(number).toBe(i + 1)
+    expect(title.startsWith(number + '. ')).toBe(true)
+    expect(english).toBeTruthy()
     expect(blocks.length).toBeGreaterThan(0)
-    for (const query of [String(number), title, title.split('. ')[1]]) {
+    for (const query of [String(number), title, title.split('. ')[1], english]) {
       expect(lookup(groups, query)[0], query).toMatchObject({ id, title })
     }
   }
-  expect(topics.slice(12, 18).map((t) => t.title)).toEqual([
-    '13. Hiện tại đơn',
-    '14. Hiện tại tiếp diễn',
-    '15. Quá khứ đơn',
-    '16. Quá khứ tiếp diễn',
-    '17. Tương lai đơn',
-    '18. Be going to',
-  ])
-  expect(topics.slice(28, 32).map((t) => t.title)).toEqual([
-    '29. Spend và Take',
-    '30. Prepare',
-    '31. Experience',
-    '32. Need và Want',
-  ])
+  const reordered = structuredClone(reference)
+  reordered.groups.reverse()
+  const next = indexReference(reordered)
+  expect(lookup(next, 'present perfect')[0].id).toBe('topic-19')
+  expect(lookup(next, '1')[0].id).toBe(reordered.groups[0].sections[0].id)
+})
+
+test('tenses have distinct affirmative, negative and interrogative rows', () => {
+  for (const topic of groups.find((g) => g.id === 'group-4').sections) {
+    expect(topic.blocks[0].type).toBe('forms')
+    expect(topic.blocks[0].rows.map((r) => r.cells[0])).toEqual([
+      'Khẳng định',
+      'Phủ định',
+      'Nghi vấn',
+    ])
+  }
+})
+
+test('exact titles and whole phrases come before partial matches', () => {
+  for (const [q, id] of [
+    ['đại từ bất định', 'topic-indefinite-pronouns'],
+    ['dai tu bat dinh', 'topic-indefinite-pronouns'],
+    ['Indefinite pronouns', 'topic-indefinite-pronouns'],
+    ['something new', 'something-new'],
+    ['have got', 'topic-have-got'],
+    ['present perfect', 'topic-19'],
+    ['prepare for', 'topic-30-0-1'],
+    ['be', 'verb-be'],
+    ['S+have / has+V3', 'topic-19-0'],
+  ]) {
+    expect(lookup(groups, q)[0].id, q).toBe(id)
+  }
+  expect(resolveAnchor('group-4-section-1-4')).toBe('topic-15-1')
+})
+
+test('existing examples remain searchable under their stable IDs', () => {
   for (const [query, n] of [
     ['lịch trình', 13],
     ['run → running', 14],
@@ -74,7 +115,7 @@ test('each title and number resolves to its own complete topic', () => {
     expect(
       lookup(groups, query).map((r) => r.title),
       query,
-    ).toContain(topics[n - 1].title)
+    ).toContain(topics.find((s) => s.id === 'topic-' + n).title)
 })
 
 test('lookup finds titles, aliases, formulas, table rows and notes across the handbook', () => {
@@ -88,7 +129,7 @@ test('lookup finds titles, aliases, formulas, table rows and notes across the ha
     ['enough', 'topic-23'],
     ['prepare for', 'topic-30-0-1'],
     ["didn't", 'topic-15-0-1'],
-    ['phu am + y', 'topic-13-1'],
+    ['phu am + y', 'simple-s-2'],
     ['irregular verbs', 'group-13'],
     ['thuc day', 'verb-wake'],
     ['chủ ngữ', 'group-1'],
@@ -103,7 +144,7 @@ test('lookup finds titles, aliases, formulas, table rows and notes across the ha
 })
 
 test('each irregular verb can be found from every cell', () => {
-  const { rows } = groups[12]
+  const { rows } = groups.find((g) => g.rows)
   for (const row of rows) {
     for (const cell of row.cells) {
       expect(filterVerbs(rows, cell)).toContain(row)

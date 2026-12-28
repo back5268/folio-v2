@@ -1,4 +1,4 @@
-"""Convert the Folio handbook and verify every Word paragraph in reading order."""
+"""Audit the original Word edition or extract it for comparison with the edited handbook."""
 import argparse
 import hashlib
 import json
@@ -166,7 +166,7 @@ def convert(path):
             raise ValueError(node.tag)
 
     rules = [int(s.split(". ")[0]) for g in data["rules"]["sections"] for s in g["blocks"]]
-    if numbers != list(range(1, 37)) or rules != list(range(1, 21)):
+    if numbers != list(range(1, len(numbers) + 1)) or rules != list(range(1, 21)):
         raise ValueError("Incomplete topic or rule sequence")
     if sum(len(p["rows"]) for p in data["verbs"]) != 60 or any(
         p["columns"] != ["V1", "V2", "V3", "Nghĩa"] for p in data["verbs"]
@@ -187,7 +187,36 @@ def convert(path):
         raise ValueError("Unexpected future comparison")
     topics[14]["blocks"].append(dict(columns=future["columns"], rows=[future["rows"].pop()]))
     print(len(rebuilt), "paragraphs verified.", hashlib.sha256(path.read_bytes()).hexdigest())
-    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    return data
+
+
+def verify_edition(path, original):
+    handbook = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    if handbook["sources"]["word"] != hashlib.sha256(path.read_bytes()).hexdigest():
+        raise ValueError("Word source changed. Review differences before editing the handbook.")
+    # The edited edition reorganises tables. Every original bookmark must still resolve.
+    sections = {s["id"]: s for group in handbook["groups"] for s in group["sections"]}
+    group_ids = {g["id"] for g in handbook["groups"]}
+    for number, group in enumerate(original["groups"], 1):
+        if f"group-{number}" not in group_ids:
+            raise ValueError(f"Missing group-{number}")
+        for source in group["sections"]:
+            prefix = f'topic-{source["topic"]}'
+            anchors = {block["id"] for block in sections[prefix]["blocks"]}
+            anchors.update(row["id"] for b in sections[prefix]["blocks"] for row in b.get("rows", []))
+            for index, block in enumerate(source["blocks"]):
+                key = f"{prefix}-{index}"
+                expected = {key} if isinstance(block, str) else {
+                    f"{key}-{r}" for r in range(len(block["rows"]))
+                }
+                if not expected <= anchors:
+                    raise ValueError(f"Missing bookmarks: {expected - anchors}")
+    if handbook["verbs"]["rows"] != [r for page in original["verbs"] for r in page["rows"]]:
+        raise ValueError("Check irregular verbs against Word")
+    if [b["text"] for s in handbook["rules"]["sections"] for b in s["blocks"]] != [
+        b for s in original["rules"]["sections"] for b in s["blocks"]
+    ]:
+        raise ValueError("Check quick rules against Word")
 
 
 if __name__ == "__main__":
@@ -197,7 +226,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     content = convert(args.docx)
     if args.check:
-        if OUTPUT.read_text(encoding="utf-8") != content:
-            raise SystemExit(f"{OUTPUT.name} does not match the source")
+        verify_edition(args.docx, content)
     else:
-        OUTPUT.write_text(content, encoding="utf-8")
+        # Do not replace the curated handbook with the historic source.
+        preview = OUTPUT.with_suffix(".word.json")
+        preview.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("Word snapshot:", preview)

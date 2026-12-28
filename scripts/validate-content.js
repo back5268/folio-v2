@@ -9,16 +9,37 @@ const { words, topics } = readContent(vocabulary, phrases)
 const reference = JSON.parse(read('Folio_Grammar_Reference.json'))
 const groups = indexReference(reference)
 const sections = groups.flatMap((g) => g.sections).filter((s) => s.number)
-const verbs = groups[12].rows
-const rules = reference.rules.sections.flatMap((g) => g.blocks)
-if (
-  groups.length !== 14 ||
-  sections.length !== 36 ||
-  sections.some(
-    (s, i) => s.number !== i + 1 || !s.title.startsWith(s.number + '. ') || !s.blocks.length,
-  )
-)
-  throw Error('Thiếu chủ điểm ngữ pháp')
+const verbs = groups.find((g) => g.rows).rows
+const rules = reference.rules.sections.flatMap((g) => g.blocks.map((b) => b.text))
+const anchors = new Set()
+function checkId(id) {
+  if (typeof id !== 'string' || !/^[a-z][a-z0-9-]*$/.test(id) || anchors.has(id))
+    throw Error('ID ngữ pháp trùng hoặc không hợp lệ ' + id)
+  anchors.add(id)
+}
+for (const group of groups) {
+  checkId(group.id)
+  checkId(group.id + '-title')
+  for (const section of group.sections) {
+    checkId(section.id)
+    checkId(section.id + '-title')
+    if (!section.blocks.length || !section.title || (section.number && !section.english))
+      throw Error('Thiếu nội dung ' + section.id)
+    for (const block of section.blocks) {
+      checkId(block.id)
+      if (['table', 'forms'].includes(block.type)) {
+        if (!block.rows.length || !block.columns.length) throw Error(block.id)
+        for (const row of block.rows) {
+          checkId(row.id)
+          if (row.cells.length !== block.columns.length || row.cells.some((c) => !c.trim()))
+            throw Error(row.id)
+        }
+      } else if (!['note', 'formula', 'text'].includes(block.type) || !block.text.trim())
+        throw Error(block.id)
+    }
+  }
+}
+for (const verb of verbs) checkId(verb.id)
 if (
   verbs.length !== 60 ||
   new Set(verbs.map((r) => r.id)).size !== 60 ||

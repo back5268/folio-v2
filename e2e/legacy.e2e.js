@@ -85,7 +85,8 @@ test('retired filters and URLs never start a new deck or hide the existing vocab
     await expect(p.locator('.flash-face,.exercise,.modes')).toHaveCount(0)
   }
   await p.goto('./#/grammar')
-  await expect(p.locator('.ref-group')).toHaveCount(14)
+  await expect(p.locator('#topic-19')).toBeVisible()
+  await expect(p.locator('.ref-verbs')).toBeVisible()
   await expect(p.locator('main')).not.toContainText('Cấu trúc vận dụng')
 })
 

@@ -61,7 +61,7 @@ Playwright tự khởi động preview riêng ở cổng 4188 khi không đặt 
 
 - Mở Từ vựng trên màn hình rộng và hẹp. Kiểm tra tranh chủ đề ở cả hai loại nội dung, lật thẻ, lưu từ, ghi chú, tự đánh giá rồi tải lại. Kiểm tra lại Sổ tay và hạn ôn.
 - [catalog.js](src/database/catalog.js) nhập bốn tệp TSV vào thư viện. Kiểm tra 1.767 từ và 536 cụm từ trong 55 chủ đề.
-- Tải lại trực tiếp `#/grammar?to=topic-19` dưới đường dẫn gốc `/folio-v2/`. Kiểm tra vị trí mục Hiện tại hoàn thành, tìm theo công thức, chọn **Động từ bất quy tắc** trong mục lục và lọc bảng động từ bằng `wrote`. Bản build dùng [dữ liệu tra cứu](Folio_Grammar_Reference.json) đã chuyển từ Word.
+- Tải lại trực tiếp `#/grammar?to=topic-19` dưới đường dẫn gốc `/folio-v2/`. Kiểm tra vị trí mục Hiện tại hoàn thành, tìm theo công thức, chọn **Động từ bất quy tắc** trong mục lục và lọc bảng động từ bằng `wrote`. Bản build dùng [dữ liệu tra cứu](Folio_Grammar_Reference.json) đã biên tập. ID trong URL được giữ khi số thứ tự thay đổi.
 - Xem **DevTools → Console** và **Network**. Kiểm tra JavaScript, CSS, phông chữ, biểu tượng và tranh. [check-pages.js](scripts/check-pages.js) kiểm tra đường dẫn HTML/CSS và chặn tệp ngoài danh sách xuất bản, kể cả bản sao JSON. Nếu chủ động thêm loại tài nguyên mới, kiểm tra nội dung trước khi mở rộng danh sách.
 
 ## Cập nhật repository

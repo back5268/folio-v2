@@ -2,20 +2,13 @@ import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronDown, List } from 'lucide-react'
 import { Dialog, Search } from '../../components/UI'
-import {
-  filterVerbs,
-  indexReference,
-  lookup,
-  oldTarget,
-  resolveAnchor,
-} from '../../services/reference'
+import { indexReference, lookup, oldTarget, resolveAnchor } from '../../services/reference'
 import reference from '../../../Folio_Grammar_Reference.json'
+import GrammarSection from './GrammarSection'
 import './grammar.css'
 
 const groups = indexReference(reference)
 const url = (id) => '/grammar?to=' + id
-const symbols = reference.symbols.flatMap((line) => line.split(' • ').map((s) => s.split(' = ')))
-
 function Contents({ active, close }) {
   const current = groups.find((g) => g.id === active || g.sections.some((s) => s.id === active))
   const { key } = useLocation()
@@ -143,119 +136,17 @@ function ReferenceSearch() {
   )
 }
 
-function Table({ columns, rows, title, verbs = false }) {
-  return (
-    <div className="ref-scroll">
-      <table className="ref-table" data-columns={columns.length} aria-label={title}>
-        <thead>
-          <tr>
-            {columns.map((column) => (
-              <th key={column} scope="col">
-                {column}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(({ id, cells }) => (
-            <tr key={id} id={id} tabIndex={-1}>
-              {cells.map((cell, i) => {
-                const Cell = i ? 'td' : 'th'
-                const formula =
-                  !verbs &&
-                  (columns[i] === 'Công thức' || (cell.includes(' + ') && cell.length < 85))
-                return (
-                  <Cell
-                    key={i}
-                    scope={i ? undefined : 'row'}
-                    data-label={columns[i]}
-                    className={formula ? 'ref-formula' : undefined}
-                  >
-                    {cell}
-                  </Cell>
-                )
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
-function Verbs({ group }) {
-  const [query, setQuery] = useState('')
-  const rows = filterVerbs(group.rows, query)
-  return (
-    <div className="ref-verbs">
-      <Search value={query} setValue={setQuery} placeholder="Tìm V1, V2, V3 hoặc nghĩa…" />
-      <Table {...group} rows={rows} verbs />
-      {!rows.length && <p role="status">Không tìm thấy động từ</p>}
-    </div>
-  )
-}
-
-function Section({ section, single, rules }) {
-  const Heading = single ? 'h2' : 'h3'
-  const { id, title, number, blocks } = section
-  return (
-    <section className="ref-section" id={id} tabIndex={-1} data-topic={number} data-rule={rules}>
-      <Heading>{title}</Heading>
-      {blocks.map((block) =>
-        block.columns ? (
-          <Table key={block.id} {...block} title={title} />
-        ) : (
-          <p
-            key={block.id}
-            id={block.id}
-            tabIndex={-1}
-            className={block.text.startsWith('S + ') ? 'ref-formula' : undefined}
-          >
-            {block.text}
-          </p>
-        ),
-      )}
-    </section>
-  )
-}
-
 const Book = memo(function Book({ pageKey }) {
   return (
     <article className="paper ref-book" aria-label="Sổ tay ngữ pháp">
-      {groups.map((group) => {
-        const { single } = group
-        return (
-          <section
-            key={group.id}
-            className={'ref-group' + (single ? ' ref-single' : '')}
-            id={group.id}
-            tabIndex={-1}
-            aria-label={group.title}
-          >
-            {!single && <h2>{group.title}</h2>}
-            {group === groups[0] && (
-              <dl className="ref-key">
-                {symbols.map(([term, value]) => (
-                  <div key={term}>
-                    <dt>{term}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            {group.rows && <Verbs key={pageKey} group={group} />}
-            {group.caption && <p className="ref-caption">{group.caption}</p>}
-            {group.sections.map((section) => (
-              <Section
-                key={section.id}
-                section={section}
-                single={single}
-                rules={group.caption ? true : undefined}
-              />
-            ))}
-          </section>
-        )
-      })}
+      {groups.map((group, i) => (
+        <GrammarSection
+          key={group.id}
+          group={group}
+          symbols={i === 0 ? reference.symbols : undefined}
+          pageKey={pageKey}
+        />
+      ))}
     </article>
   )
 })
@@ -288,7 +179,14 @@ export default function Grammar() {
   }, [target, key])
   useLayoutEffect(() => {
     const toolbar = tools.current
-    const sections = toolbar.parentElement.querySelectorAll('.ref-group, [data-topic], [data-rule]')
+    const root = toolbar.parentElement
+    const sections = root.querySelectorAll('.ref-group, [data-topic], [data-rule]')
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty('--ref-top', toolbar.offsetHeight + 8 + 'px')
+      track()
+    })
+    observer.observe(toolbar)
+    observer.observe(root.querySelector('.ref-book'))
     function track() {
       const top = toolbar.offsetHeight + 58
       let id = sections[0].id
@@ -302,6 +200,7 @@ export default function Grammar() {
     window.addEventListener('scroll', track, { passive: true })
     window.addEventListener('resize', track)
     return () => {
+      observer.disconnect()
       window.removeEventListener('scroll', track)
       window.removeEventListener('resize', track)
     }

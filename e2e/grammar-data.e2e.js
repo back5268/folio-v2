@@ -3,6 +3,13 @@ import fs from 'node:fs'
 
 const source = JSON.parse(fs.readFileSync('Folio_Grammar_Reference.json', 'utf8'))
 const button = (p, name) => p.getByRole('button', { name, exact: true })
+let sequence = 0
+const groups = source.groups.map((g) => ({
+  ...g,
+  sections: g.sections.map((s) => ({ ...s, number: ++sequence, title: sequence + '. ' + s.title })),
+}))
+const topics = groups.flatMap((g) => g.sections)
+const titleFor = (id) => topics.find((s) => s.id === id).title
 const errors = new WeakMap()
 test.beforeEach(({ page }) => {
   errors.set(page, [])
@@ -15,30 +22,44 @@ test('one handbook renders every topic, paragraph, table cell, verb and rule in 
 }) => {
   await p.goto('./#/grammar')
   const book = p.locator('.ref-book')
-  await expect(book.locator('.ref-group')).toHaveCount(14)
-  await expect(book.locator('[data-topic]')).toHaveCount(36)
+  await expect(book.locator('.ref-group > h2')).toHaveText([
+    ...groups.map((g) => g.title),
+    source.verbs.title,
+    source.rules.title,
+  ])
+  await expect(book.locator('[data-topic] > h3')).toHaveText(topics.map((s) => s.title))
+  await expect(book.locator('[data-topic] .ref-english')).toHaveText(topics.map((s) => s.english))
   const anchors = await book.locator('[data-topic]').evaluateAll((nodes) => nodes.map((n) => n.id))
-  expect(anchors).toEqual(Array.from({ length: 36 }, (_, i) => 'topic-' + (i + 1)))
-  const sectionText = (s) => [
-    s.title,
-    ...s.blocks.flatMap((b) => (typeof b === 'string' ? [b] : [...b.columns, ...b.rows.flat()])),
-  ]
+  expect(anchors).toEqual(topics.map((s) => s.id))
   expect(await book.locator('dt,dd').allTextContents()).toEqual(
-    source.symbols.flatMap((s) => s.split(' • ').flatMap((t) => t.split(' = '))),
+    Object.entries(source.symbols).flat(),
   )
   const content = await book
-    .locator('.ref-section h3,.ref-section h2,.ref-section p, th,td,.ref-caption')
+    .locator('.ref-block h4,.ref-block p, th,td,.ref-caption')
     .allTextContents()
+  const sectionText = (s) =>
+    s.blocks.flatMap((b) => [
+      ...(b.label ? [b.label] : []),
+      ...(b.text ? [b.text] : [...b.columns, ...b.rows.flatMap((r) => r.cells)]),
+    ])
   expect(content).toEqual([
-    ...source.groups.flatMap((g) => g.sections.flatMap(sectionText)),
-    'V1',
-    'V2',
-    'V3',
-    'Nghĩa tiếng Việt',
-    ...source.verbs.flatMap((v) => v.rows.flat()),
-    source.rules.heading,
+    ...topics.flatMap(sectionText),
+    ...source.verbs.columns,
+    ...source.verbs.rows.flat(),
+    source.rules.caption,
     ...source.rules.sections.flatMap(sectionText),
   ])
+  const styles = await book.locator('[data-topic] > h3').evaluateAll((nodes) =>
+    nodes.map((n) => {
+      const { fontSize, fontWeight, fontFamily } = getComputedStyle(n)
+      return [fontSize, fontWeight, fontFamily]
+    }),
+  )
+  expect(new Set(styles.map((s) => s.join())).size).toBe(1)
+  expect(styles[0][0]).toBe('20px')
+  expect(styles[0][2]).toContain('Inter')
+  await expect(book.locator('h2').first()).toHaveCSS('font-size', '24px')
+  await expect(book.locator('[data-topic] h2')).toHaveCount(0)
   await expect(p.locator('main')).not.toContainText(/\bA[12]\b/)
   await expect(
     p.locator(
@@ -94,6 +115,11 @@ test('global search opens and highlights matching titles, keywords, formulas and
   await p.goto('./#/grammar')
   const search = p.locator('.ref-search input')
   for (const [query, id] of [
+    ['đại từ bất định', 'topic-indefinite-pronouns'],
+    ['dai tu bat dinh', 'topic-indefinite-pronouns'],
+    ['indefinite pronouns', 'topic-indefinite-pronouns'],
+    ['something new', 'something-new'],
+    ['have got', 'topic-have-got'],
     ['present perfect', 'topic-19'],
     ['hiện tại hoàn thành', 'topic-19'],
     ['HIEN TAI HOAN THANH', 'topic-19'],
@@ -116,7 +142,7 @@ test('global search opens and highlights matching titles, keywords, formulas and
       }),
     ).not.toEqual('rgba(0, 0, 0, 0)')
     await expect(p.locator('.ref-results')).toHaveCount(0)
-    await expect(p.locator('.ref-group')).toHaveCount(14)
+    await expect(p.locator('.ref-group')).toHaveCount(groups.length + 2)
   }
   await search.fill('foobarnothing')
   await expect(p.locator('.ref-results')).toContainText('Không tìm thấy')
@@ -152,13 +178,13 @@ test('filter irregular verbs by any column and jump to an excluded verb from glo
   await expect(rows).toHaveCount(60)
 })
 
-test('all 36 contents links, search results and headings agree and navigate independently', async ({
+test('all contents links, search results and headings agree and navigate independently', async ({
   page: p,
 }) => {
   await p.goto('./#/grammar')
   const index = p.locator('.ref-index')
   const search = p.locator('.ref-search input')
-  const sections = source.groups.flatMap((g) => g.sections)
+  const sections = topics
   await expect(index.locator('.ref-link > :first-child')).toHaveText([
     ...source.groups.map((g) => g.title),
     'Động từ bất quy tắc',
@@ -168,12 +194,11 @@ test('all 36 contents links, search results and headings agree and navigate inde
   const first = button(index, source.groups[0].title)
   await first.click()
   await expect(first).toHaveAttribute('aria-expanded', 'false')
-  for (const group of source.groups) {
+  for (const group of groups) {
     const toggle = button(index, group.title)
     await toggle.click()
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    for (const { topic, title } of group.sections) {
-      const id = 'topic-' + topic
+    for (const { number, id, title } of group.sections) {
       const link = index.getByRole('link', { name: title, exact: true })
       await expect(link).toHaveAttribute('href', '#/grammar?to=' + id)
       await link.click()
@@ -182,7 +207,7 @@ test('all 36 contents links, search results and headings agree and navigate inde
         p.locator('#' + id).getByRole('heading', { name: title, exact: true }),
       ).toBeInViewport()
       await expect(link).toHaveAttribute('aria-current', 'location')
-      await search.fill(String(topic))
+      await search.fill(String(number))
       const hit = p.locator('.ref-results a')
       await expect(hit).toHaveText(title)
       await expect(hit).toHaveAttribute('href', '#/grammar?to=' + id)
@@ -196,7 +221,7 @@ test('former shared-table bookmarks still show the same example', async ({ page:
   const example = p.locator('#topic-30-0-1')
   await expect(example).toBeFocused()
   await expect(example).toContainText('prepare for an interview')
-  await expect(p.locator('.ref-index a[aria-current]')).toHaveText('30. Prepare')
+  await expect(p.locator('.ref-index a[aria-current]')).toHaveText(titleFor('topic-30'))
 })
 
 test('scrolling opens the current group and highlights the topic', async ({ page: p }) => {
@@ -224,22 +249,34 @@ for (const [width, height] of [
     await p.goto('./#/grammar')
     await expect(p.locator('.ref-book')).toBeVisible()
     await p.evaluate(() => document.fonts.ready)
+    expect(
+      await p
+        .locator('.ref-scroll')
+        .evaluateAll((nodes) =>
+          nodes.filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.id),
+        ),
+    ).toEqual([])
+    expect(
+      await p
+        .locator('.ref-section h3')
+        .evaluateAll((nodes) => new Set(nodes.map((n) => getComputedStyle(n).fontSize)).size),
+    ).toBe(1)
     const contents = async () => {
       if (width > 900) return p.locator('.ref-index')
       await button(p, 'Mục lục').click()
       return p.getByRole('dialog')
     }
     const first = await contents()
-    await button(first, 'Câu bị động').click()
-    await first.getByRole('link', { name: '28. Câu bị động' }).click()
+    await button(first, groups.find((g) => g.id === 'group-11').title).click()
+    await first.getByRole('link', { name: titleFor('topic-28') }).click()
     await checkPosition(p, 'topic-28')
     const menu = await contents()
-    await expect(menu.getByRole('link', { name: '28. Câu bị động' })).toHaveAttribute(
+    await expect(menu.getByRole('link', { name: titleFor('topic-28') })).toHaveAttribute(
       'aria-current',
       'location',
     )
     await button(menu, 'Các thì trong tiếng Anh').click()
-    await menu.getByRole('link', { name: '14. Hiện tại tiếp diễn' }).click()
+    await menu.getByRole('link', { name: titleFor('topic-14') }).click()
     await checkPosition(p, 'topic-14')
     await (await contents()).getByRole('link', { name: 'Động từ bất quy tắc' }).click()
     await checkPosition(p, 'group-13')

@@ -146,11 +146,11 @@
   outline: none;
 }
 .ref-book :is(.ref-group, .ref-section):focus > :is(h2, h3),
-.ref-single:focus h2,
+.ref-scroll:focus thead th,
 .ref-book tr:focus > *,
 .ref-book p:focus {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: color-mix(in srgb, var(--brand) 13%, var(--paper));
+  color: var(--ink);
 }
 .ref-group + .ref-group {
   margin-top: 38px;
@@ -159,7 +159,7 @@
 }
 .ref-group h2 {
   font-family: var(--display);
-  font-size: clamp(1.45rem, 2.1vw, 1.8rem);
+  font-size: 1.5rem;
   font-weight: 600;
   color: var(--brand);
   line-height: 1.4;
@@ -182,20 +182,50 @@
 }
 .ref-key dt {
   color: var(--brand);
-  min-width: 2.2em;
+  min-width: 3.4em;
   font-weight: 660;
 }
-.ref-group:not(.ref-single) .ref-section {
-  margin-top: 26px;
+.ref-section {
+  margin-top: 24px;
+}
+.ref-section + .ref-section {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
 }
 .ref-group h3 {
-  font-size: 1.14rem;
+  font-family: var(--font);
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.ref-english {
+  font-size: 0.91rem;
+  color: var(--muted);
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+.ref-block {
+  margin-top: 12px;
+}
+.ref-block h4 {
+  font: 650 0.97rem/1.5 var(--font);
+  margin-block: 18px 6px;
+  color: var(--brand);
+  overflow-wrap: anywhere;
 }
 .ref-section p {
   color: var(--ink);
-  margin-top: 12px;
 }
-.ref-table .ref-formula,
+.ref-section .ref-note {
+  border-inline-start: 3px solid var(--tint);
+  padding-inline-start: 12px;
+}
+.ref-block .ref-scroll {
+  margin-top: 0;
+}
+.ref-block :is(p, .ref-scroll, tr) {
+  scroll-margin-top: calc(var(--ref-top) + 2.25rem);
+}
 .ref-section .ref-formula {
   color: var(--brand);
   font-weight: 610;
@@ -227,7 +257,7 @@
 .ref-table thead th {
   background: var(--soft);
   color: var(--brand);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
 }
 .ref-table thead th:first-child {
   border-radius: 10px 0 0 10px;
@@ -310,13 +340,13 @@
     line-height: 1.65;
   }
   .ref-group h2 {
-    font-size: 1.32rem;
+    font-size: 1.4rem;
   }
   .ref-group h3 {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
   }
   .ref-key {
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     padding: 10px;
     gap: 6px 8px;
   }
@@ -325,43 +355,76 @@
   }
   .ref-table,
   .ref-table thead th {
-    font-size: 0.84rem;
+    font-size: 0.875rem;
   }
   .ref-table :is(th, td) {
     padding: 9px 6px;
   }
   /* Keep labels beside each value when the comparison is too wide. */
-  .ref-section .ref-table:is([data-columns='4'], [data-columns='5']) {
+  .ref-section .ref-table:is([data-columns='3'], [data-columns='5']) {
     display: block;
   }
-  .ref-section :is([data-columns='4'], [data-columns='5']) thead {
+  .ref-section :is([data-columns='3'], [data-columns='5']) thead {
     position: absolute;
     clip-path: inset(50%);
     width: 1px;
     height: 1px;
     overflow: hidden;
   }
-  .ref-section :is([data-columns='4'], [data-columns='5']) :is(tbody, tr, th) {
+  .ref-section :is([data-columns='3'], [data-columns='5']) :is(tbody, tr, th) {
     display: block;
   }
-  .ref-section :is([data-columns='4'], [data-columns='5']) tbody th {
+  .ref-section :is([data-columns='3'], [data-columns='5']) tbody tr:not(:focus) th {
     background: var(--soft);
   }
-  .ref-section :is([data-columns='4'], [data-columns='5']) td {
+  .ref-scroll:focus :is([data-columns='3'], [data-columns='5']) tbody tr:first-child th {
+    background: color-mix(in srgb, var(--brand) 13%, var(--paper));
+  }
+  .ref-section :is([data-columns='3'], [data-columns='5']) tbody :is(th, td) {
     display: grid;
     grid-template-columns: 34% 1fr;
     gap: 6px;
   }
-  .ref-section :is([data-columns='4'], [data-columns='5']) td::before {
+  .ref-section :is([data-columns='3'], [data-columns='5']) tbody :is(th, td)::before {
     content: attr(data-label);
     font-weight: 480;
     color: var(--muted);
   }
-  .ref-section :is([data-columns='4'], [data-columns='5']) tr:focus td::before {
+  .ref-section :is([data-columns='3'], [data-columns='5']) tr:focus :is(th, td)::before {
     color: inherit;
   }
   .ref-verbs :is(th, td) {
-    font-size: 0.79rem;
+    font-size: 0.875rem;
     padding: 7px 3px;
+  }
+}
+@media (max-width: 480px) {
+  .ref-verbs input::placeholder {
+    font-size: 0.875rem;
+  }
+  .ref-verbs :is(table, thead, tbody) {
+    display: block;
+  }
+  .ref-verbs tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ref-verbs thead th:last-child {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .ref-verbs thead th:nth-child(3) {
+    border-radius: 0 10px 10px 0;
+  }
+  .ref-verbs tbody :is(th, td) {
+    padding: 7px 2px 2px;
+  }
+  .ref-verbs tbody td:last-child {
+    grid-column: 1 / -1;
+    padding-block: 0 7px;
+    color: var(--muted);
   }
 }

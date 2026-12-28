@@ -24,10 +24,10 @@ Bản build dùng đường dẫn gốc `/folio-v2/` và HashRouter để cho ph
 
 ## Tra cứu ngữ pháp
 
-Mở **Ngữ pháp** để đọc liên tục 36 chủ điểm, bảng 60 động từ bất quy tắc và 20 quy tắc ôn nhanh.
+Mở **Ngữ pháp** để đọc liên tục 46 chủ điểm, bảng 60 động từ bất quy tắc và 20 quy tắc ôn nhanh.
 
 - Chọn tên nhóm trong **Mục lục** để mở hoặc thu gọn danh sách. Chọn một chủ điểm để cuộn tới tiêu đề tương ứng. Trên điện thoại, mở **Mục lục** bên cạnh tiêu đề.
-- Tìm theo số chủ điểm (1–36), tên tiếng Anh hoặc tiếng Việt, công thức và từ khóa, chẳng hạn `present perfect`, `hien tai hoan thanh`, `S + have/has + V3` hoặc `prepare for`. Chọn kết quả để xem phần được tô sáng. Có thể lưu liên kết trực tiếp như `#/grammar?to=topic-19`.
+- Tìm theo số thứ tự hiện trên mục lục, tên tiếng Anh hoặc tiếng Việt, công thức và từ khóa, chẳng hạn `present perfect`, `hien tai hoan thanh`, `S + have/has + V3` hoặc `prepare for`. Chọn kết quả để xem phần được tô sáng. Liên kết dùng ID ổn định, độc lập với số hiển thị. Ví dụ, `#/grammar?to=topic-19` luôn mở **Hiện tại hoàn thành**.
 - Trong bảng động từ, nhập V1, V2, V3 hoặc nghĩa tiếng Việt để lọc nhanh.
 - Đọc hoặc tìm kiếm không tạo tiến độ. Các liên kết bài học cũ trỏ đến phần gần nhất trong sổ tay. Ghi chú cũ vẫn đọc và sửa được ở **Sổ tay**.
 
@@ -58,7 +58,11 @@ Trong **Cài đặt → Dữ liệu**, chọn **Sao lưu** để lấy tệp JSO
 
 Hai tệp Oxford và hai tệp Folio_Phrases dùng UTF-8 và phân cột bằng tab. Nguồn tệp quyết định loại nội dung, kể cả khi mục Oxford có khoảng trắng. Folio giữ riêng từng hệ chủ đề. Xem [bảng đối chiếu bản ghi](DUPLICATES.md) để kiểm tra các trường dữ liệu, các mục cùng cách viết và các bản dịch trùng nhau.
 
-[Folio_Grammar_Reference.json](Folio_Grammar_Reference.json) được chuyển từ `Ngu_phap_A1_A2_25-12-2026.docx`. Vite chỉ tải sổ tay khi mở Ngữ pháp. Dùng Python 3 để đối chiếu lại 703 đoạn (gồm các ô trong 25 bảng) của tệp Word với JSON. Bỏ `--check` để tạo lại JSON từ bản Word đã chỉnh sửa.
+[Folio_Grammar_Reference.json](Folio_Grammar_Reference.json) là nguồn chung cho nội dung, mục lục và tìm kiếm. Vite chỉ tải sổ tay khi mở Ngữ pháp. Khi biên tập, giữ nguyên ID nhóm, chủ điểm, đoạn và hàng của bảng. Thứ tự trong `groups[].sections` quyết định số hiển thị. Thêm tên tiếng Anh vào `english` và các cách tìm khác vào `aliases`.
+
+Bản biên tập dựa trên `Ngu_phap_A1_A2_25-12-2026.docx`, đối chiếu với phần Language specifications trong [Cambridge A2 Key Handbook](https://www.cambridgeenglish.org/images/168163-cambridge-english-key-handbook-for-teachers.pdf#page=51) và [British Council A1–A2 Grammar](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2).
+
+Lệnh sau kiểm tra 703 đoạn của bản Word gốc khi chuyển đổi, mã SHA-256 của tài liệu, các điểm neo cũ, bảng động từ và quy tắc ôn nhanh. Bỏ `--check` để xuất riêng `Folio_Grammar_Reference.word.json` phục vụ đối chiếu. Cách này giữ nguyên bản đã biên tập.
 
 ```sh
 python3 scripts/import-grammar.py --check Ngu_phap_A1_A2_25-12-2026.docx
