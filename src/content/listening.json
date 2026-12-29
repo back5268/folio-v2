@@ -1,0 +1,1230 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "a1-introducing-yourself",
+      "title": "Introducing Yourself",
+      "titleVi": "Giới thiệu bản thân",
+      "level": "A1",
+      "topic": "Personal Life",
+      "type": "monologue",
+      "speakers": [
+        {
+          "id": "minh",
+          "name": "Minh",
+          "gender": "male",
+          "locale": "en-US"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s01",
+          "speakerId": "minh",
+          "text": "Hi, my name is Minh.",
+          "translation": "Chào bạn, mình tên là Minh."
+        },
+        {
+          "id": "s02",
+          "speakerId": "minh",
+          "text": "I'm twenty-four years old.",
+          "translation": "Mình hai mươi tư tuổi.",
+          "acceptedAnswers": ["I'm 24 years old."]
+        },
+        {
+          "id": "s03",
+          "speakerId": "minh",
+          "text": "I live in Hanoi with a friend.",
+          "translation": "Mình sống ở Hà Nội cùng một người bạn."
+        },
+        {
+          "id": "s04",
+          "speakerId": "minh",
+          "text": "Our flat is near a small lake.",
+          "translation": "Căn hộ của bọn mình ở gần một hồ nước nhỏ.",
+          "notes": ["flat — căn hộ"]
+        },
+        {
+          "id": "s05",
+          "speakerId": "minh",
+          "text": "I'm a programmer at a small company.",
+          "translation": "Mình là lập trình viên ở một công ty nhỏ."
+        },
+        {
+          "id": "s06",
+          "speakerId": "minh",
+          "text": "I make websites for local shops.",
+          "translation": "Mình làm trang web cho các cửa hàng trong vùng."
+        },
+        {
+          "id": "s07",
+          "speakerId": "minh",
+          "text": "My office is close to home.",
+          "translation": "Văn phòng của mình ở gần nhà."
+        },
+        {
+          "id": "s08",
+          "speakerId": "minh",
+          "text": "I often walk there with my friend.",
+          "translation": "Mình thường đi bộ đến đó với bạn mình."
+        },
+        {
+          "id": "s09",
+          "speakerId": "minh",
+          "text": "After work, I like taking photos.",
+          "translation": "Sau giờ làm, mình thích chụp ảnh."
+        },
+        {
+          "id": "s10",
+          "speakerId": "minh",
+          "text": "My favourite place is the lake.",
+          "translation": "Nơi mình thích nhất là hồ nước ấy.",
+          "acceptedAnswers": ["My favorite place is the lake."]
+        }
+      ]
+    },
+    {
+      "id": "a1-daily-routine",
+      "title": "My Daily Routine",
+      "titleVi": "Thói quen hằng ngày",
+      "level": "A1",
+      "topic": "Daily Life",
+      "type": "monologue",
+      "speakers": [
+        {
+          "id": "minh",
+          "name": "Minh",
+          "gender": "male",
+          "locale": "en-US"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s01",
+          "speakerId": "minh",
+          "text": "I wake up at six every morning.",
+          "translation": "Sáng nào mình cũng thức dậy lúc sáu giờ.",
+          "acceptedAnswers": ["I wake up at 6 every morning."],
+          "notes": ["wake up — thức dậy"]
+        },
+        {
+          "id": "s02",
+          "speakerId": "minh",
+          "text": "First, I open my bedroom window.",
+          "translation": "Đầu tiên, mình mở cửa sổ phòng ngủ."
+        },
+        {
+          "id": "s03",
+          "speakerId": "minh",
+          "text": "Then I water the plants outside.",
+          "translation": "Sau đó mình tưới cây bên ngoài."
+        },
+        {
+          "id": "s04",
+          "speakerId": "minh",
+          "text": "I have eggs and bread for breakfast.",
+          "translation": "Mình ăn trứng và bánh mì vào bữa sáng."
+        },
+        {
+          "id": "s05",
+          "speakerId": "minh",
+          "text": "I ride my bike to work.",
+          "translation": "Mình đạp xe đi làm.",
+          "notes": ["ride my bike — đạp xe"]
+        },
+        {
+          "id": "s06",
+          "speakerId": "minh",
+          "text": "The ride takes about twenty minutes.",
+          "translation": "Đi xe mất khoảng hai mươi phút.",
+          "acceptedAnswers": ["The ride takes about 20 minutes."]
+        },
+        {
+          "id": "s07",
+          "speakerId": "minh",
+          "text": "I start work at eight.",
+          "translation": "Mình bắt đầu làm việc lúc tám giờ.",
+          "acceptedAnswers": ["I start work at 8."]
+        },
+        {
+          "id": "s08",
+          "speakerId": "minh",
+          "text": "At noon, I have lunch with my team.",
+          "translation": "Buổi trưa, mình ăn cùng nhóm."
+        },
+        {
+          "id": "s09",
+          "speakerId": "minh",
+          "text": "I get home at half past five.",
+          "translation": "Mình về đến nhà lúc năm giờ rưỡi.",
+          "acceptedAnswers": ["I get home at 5:30."]
+        },
+        {
+          "id": "s10",
+          "speakerId": "minh",
+          "text": "After dinner, I study English.",
+          "translation": "Sau bữa tối, mình học tiếng Anh."
+        },
+        {
+          "id": "s11",
+          "speakerId": "minh",
+          "text": "I listen to a short story.",
+          "translation": "Mình nghe một câu chuyện ngắn."
+        },
+        {
+          "id": "s12",
+          "speakerId": "minh",
+          "text": "I go to bed at ten.",
+          "translation": "Mình đi ngủ lúc mười giờ.",
+          "acceptedAnswers": ["I go to bed at 10."]
+        }
+      ],
+      "equivalents": [
+        {
+          "written": "5:30",
+          "spoken": "half past five"
+        },
+        {
+          "written": "6:00",
+          "spoken": "six"
+        },
+        {
+          "written": "8:00",
+          "spoken": "eight"
+        }
+      ]
+    },
+    {
+      "id": "a1-hobbies",
+      "title": "Talking About Hobbies",
+      "titleVi": "Trò chuyện về sở thích",
+      "level": "A1",
+      "topic": "Personal Life",
+      "type": "dialogue",
+      "speakers": [
+        {
+          "id": "anna",
+          "name": "Anna",
+          "gender": "female",
+          "locale": "en-US"
+        },
+        {
+          "id": "ben",
+          "name": "Ben",
+          "gender": "male",
+          "locale": "en-US"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s01",
+          "speakerId": "anna",
+          "text": "What do you do for fun, Ben?",
+          "translation": "Ben này, bạn thường làm gì để giải trí?",
+          "notes": ["for fun — để giải trí"]
+        },
+        {
+          "id": "s02",
+          "speakerId": "ben",
+          "text": "I like taking photos of birds.",
+          "translation": "Mình thích chụp ảnh chim."
+        },
+        {
+          "id": "s03",
+          "speakerId": "anna",
+          "text": "Where do you find them?",
+          "translation": "Bạn tìm thấy chúng ở đâu?"
+        },
+        {
+          "id": "s04",
+          "speakerId": "ben",
+          "text": "There are lots of birds in the park.",
+          "translation": "Trong công viên có nhiều chim lắm."
+        },
+        {
+          "id": "s05",
+          "speakerId": "anna",
+          "text": "Do you go there every day?",
+          "translation": "Ngày nào bạn cũng đến đó à?"
+        },
+        {
+          "id": "s06",
+          "speakerId": "ben",
+          "text": "No, only on Sunday mornings.",
+          "translation": "Không, mình chỉ đi vào sáng Chủ nhật."
+        },
+        {
+          "id": "s07",
+          "speakerId": "anna",
+          "text": "I often draw in that park.",
+          "translation": "Mình thường vẽ ở công viên đó."
+        },
+        {
+          "id": "s08",
+          "speakerId": "ben",
+          "text": "What do you like to draw?",
+          "translation": "Bạn thích vẽ gì?"
+        },
+        {
+          "id": "s09",
+          "speakerId": "anna",
+          "text": "I love drawing trees and flowers.",
+          "translation": "Mình rất thích vẽ cây và hoa."
+        },
+        {
+          "id": "s10",
+          "speakerId": "ben",
+          "text": "Would you like to come with me?",
+          "translation": "Bạn có muốn đi cùng mình không?"
+        },
+        {
+          "id": "s11",
+          "speakerId": "anna",
+          "text": "Sure. What time shall we meet?",
+          "translation": "Được chứ, mấy giờ mình gặp nhau?"
+        },
+        {
+          "id": "s12",
+          "speakerId": "ben",
+          "text": "Let's meet at the gate at eight.",
+          "translation": "Tám giờ gặp nhau ở cổng nhé.",
+          "acceptedAnswers": ["Let's meet at the gate at 8."]
+        }
+      ]
+    },
+    {
+      "id": "a1-family",
+      "title": "My Family",
+      "titleVi": "Gia đình tôi",
+      "level": "A1",
+      "topic": "Personal Life",
+      "type": "monologue",
+      "speakers": [
+        {
+          "id": "anna",
+          "name": "Anna",
+          "gender": "female",
+          "locale": "en-US"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s01",
+          "speakerId": "anna",
+          "text": "There are four people in my family.",
+          "translation": "Gia đình mình có bốn người.",
+          "acceptedAnswers": ["There are 4 people in my family."]
+        },
+        {
+          "id": "s02",
+          "speakerId": "anna",
+          "text": "My parents live in a small town.",
+          "translation": "Bố mẹ mình sống ở một thị trấn nhỏ."
+        },
+        {
+          "id": "s03",
+          "speakerId": "anna",
+          "text": "My mother works at a school.",
+          "translation": "Mẹ mình làm việc ở một trường học."
+        },
+        {
+          "id": "s04",
+          "speakerId": "anna",
+          "text": "She teaches music to young children.",
+          "translation": "Mẹ dạy nhạc cho trẻ nhỏ."
+        },
+        {
+          "id": "s05",
+          "speakerId": "anna",
+          "text": "My father has a bike shop.",
+          "translation": "Bố mình có một cửa hàng xe đạp."
+        },
+        {
+          "id": "s06",
+          "speakerId": "anna",
+          "text": "My little brother helps him on Saturdays.",
+          "translation": "Em trai mình giúp bố vào thứ Bảy."
+        },
+        {
+          "id": "s07",
+          "speakerId": "anna",
+          "text": "I live in the city now.",
+          "translation": "Hiện giờ mình sống ở thành phố."
+        },
+        {
+          "id": "s08",
+          "speakerId": "anna",
+          "text": "I visit my family every Sunday.",
+          "translation": "Chủ nhật nào mình cũng về thăm gia đình."
+        },
+        {
+          "id": "s09",
+          "speakerId": "anna",
+          "text": "We cook lunch and eat together.",
+          "translation": "Cả nhà cùng nấu và ăn trưa."
+        },
+        {
+          "id": "s10",
+          "speakerId": "anna",
+          "text": "After lunch, we play cards.",
+          "translation": "Sau bữa trưa, cả nhà chơi bài."
+        }
+      ]
+    },
+    {
+      "id": "a1-coffee-shop",
+      "title": "At a Coffee Shop",
+      "titleVi": "Gọi đồ uống",
+      "level": "A1",
+      "topic": "Food and Drink",
+      "type": "dialogue",
+      "speakers": [
+        {
+          "id": "lucy",
+          "name": "Lucy",
+          "gender": "female",
+          "locale": "en-US"
+        },
+        {
+          "id": "tom",
+          "name": "Tom",
+          "gender": "male",
+          "locale": "en-US"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s01",
+          "speakerId": "lucy",
+          "text": "Good morning. what would you like?",
+          "translation": "Chào buổi sáng, anh muốn dùng gì ạ?"
+        },
+        {
+          "id": "s02",
+          "speakerId": "tom",
+          "text": "Can I have a coffee, please?",
+          "translation": "Cho tôi một ly cà phê nhé."
+        },
+        {
+          "id": "s03",
+          "speakerId": "lucy",
+          "text": "Would you like it hot or cold?",
+          "translation": "Anh muốn uống nóng hay lạnh ạ?"
+        },
+        {
+          "id": "s04",
+          "speakerId": "tom",
+          "text": "Cold, with a little milk, please.",
+          "translation": "Cho tôi cà phê lạnh với một chút sữa."
+        },
+        {
+          "id": "s05",
+          "speakerId": "lucy",
+          "text": "What size would you like?",
+          "translation": "Anh muốn cỡ nào ạ?"
+        },
+        {
+          "id": "s06",
+          "speakerId": "tom",
+          "text": "A small one is fine.",
+          "translation": "Cỡ nhỏ là được rồi."
+        },
+        {
+          "id": "s07",
+          "speakerId": "lucy",
+          "text": "Would you like anything else?",
+          "translation": "Anh có muốn dùng thêm gì không ạ?"
+        },
+        {
+          "id": "s08",
+          "speakerId": "tom",
+          "text": "Yes, a piece of chocolate cake.",
+          "translation": "Có, cho tôi một miếng bánh sô cô la."
+        },
+        {
+          "id": "s09",
+          "speakerId": "lucy",
+          "text": "Is that for here or to go?",
+          "translation": "Anh dùng tại đây hay mang đi ạ?",
+          "notes": ["to go — mang đi"]
+        },
+        {
+          "id": "s10",
+          "speakerId": "tom",
+          "text": "I'll have it here, thanks.",
+          "translation": "Tôi dùng ở đây, cảm ơn."
+        },
+        {
+          "id": "s11",
+          "speakerId": "lucy",
+          "text": "That's five dollars, please.",
+          "translation": "Tổng cộng là năm đô la ạ.",
+          "acceptedAnswers": ["That's 5 dollars, please."]
+        },
+        {
+          "id": "s12",
+          "speakerId": "tom",
+          "text": "Here you are. thank you.",
+          "translation": "Gửi bạn tiền, cảm ơn nhé."
+        }
+      ]
+    },
+    {
+      "id": "a1-directions",
+      "title": "Asking for Directions",
+      "titleVi": "Hỏi đường",
+      "level": "A1",
+      "topic": "Travel",
+      "type": "dialogue",
+      "speakers": [
+        {
+          "id": "anna",
+          "name": "Anna",
+          "gender": "female",
+          "locale": "en-US"
+        },
+        {
+          "id": "sam",
+          "name": "Sam",
+          "gender": "male",
+          "locale": "en-US"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s01",
+          "speakerId": "anna",
+          "text": "Excuse me. Where is the train station?",
+          "translation": "Xin lỗi, ga tàu ở đâu vậy ạ?"
+        },
+        {
+          "id": "s02",
+          "speakerId": "sam",
+          "text": "It's near the river.",
+          "translation": "Ga ở gần sông.",
+          "expandItIs": true
+        },
+        {
+          "id": "s03",
+          "speakerId": "anna",
+          "text": "Can I walk there from here?",
+          "translation": "Từ đây tôi đi bộ đến đó được không?"
+        },
+        {
+          "id": "s04",
+          "speakerId": "sam",
+          "text": "Yes, it takes about ten minutes.",
+          "translation": "Được, đi mất khoảng mười phút.",
+          "acceptedAnswers": ["Yes, it takes about 10 minutes."]
+        },
+        {
+          "id": "s05",
+          "speakerId": "anna",
+          "text": "Which way should I go?",
+          "translation": "Tôi nên đi đường nào?"
+        },
+        {
+          "id": "s06",
+          "speakerId": "sam",
+          "text": "Go straight to the traffic lights.",
+          "translation": "Cứ đi thẳng đến chỗ đèn giao thông.",
+          "notes": ["traffic lights — đèn giao thông"]
+        },
+        {
+          "id": "s07",
+          "speakerId": "anna",
+          "text": "Do I turn left there?",
+          "translation": "Đến đó tôi rẽ trái à?"
+        },
+        {
+          "id": "s08",
+          "speakerId": "sam",
+          "text": "No, turn right at the lights.",
+          "translation": "Không, chị rẽ phải ở chỗ đèn giao thông.",
+          "notes": ["turn right — rẽ phải"]
+        },
+        {
+          "id": "s09",
+          "speakerId": "anna",
+          "text": "Do I need to cross the bridge?",
+          "translation": "Tôi có cần qua cầu không?"
+        },
+        {
+          "id": "s10",
+          "speakerId": "sam",
+          "text": "Yes, the station is on your left.",
+          "translation": "Có, nhà ga ở bên trái chị."
+        },
+        {
+          "id": "s11",
+          "speakerId": "anna",
+          "text": "Thank you for your help.",
+          "translation": "Cảm ơn anh đã chỉ đường."
+        },
+        {
+          "id": "s12",
+          "speakerId": "sam",
+          "text": "You're welcome. Have a good trip!",
+          "translation": "Không có gì, chúc chị đi vui nhé!"
+        }
+      ]
+    },
+    {
+      "id": "a2-yesterday",
+      "title": "What Did You Do Yesterday?",
+      "titleVi": "Hôm qua bạn đã làm gì?",
+      "level": "A2",
+      "topic": "Daily Life",
+      "type": "dialogue",
+      "speakers": [
+        {
+          "id": "emma",
+          "name": "Emma",
+          "gender": "female",
+          "locale": "en-US"
+        },
+        {
+          "id": "david",
+          "name": "David",
+          "gender": "male",
+          "locale": "en-US"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s01",
+          "speakerId": "emma",
+          "text": "What did you do yesterday, David?",
+          "translation": "David này, hôm qua bạn đã làm gì?"
+        },
+        {
+          "id": "s02",
+          "speakerId": "david",
+          "text": "I helped my sister move into her new flat.",
+          "translation": "Mình giúp chị gái chuyển đến căn hộ mới.",
+          "notes": ["flat — căn hộ"]
+        },
+        {
+          "id": "s03",
+          "speakerId": "emma",
+          "text": "Did you have to carry much furniture?",
+          "translation": "Bạn có phải khuân nhiều đồ đạc không?"
+        },
+        {
+          "id": "s04",
+          "speakerId": "david",
+          "text": "Yes, and the sofa was very heavy.",
+          "translation": "Có, mà cái ghế sofa thì nặng lắm."
+        },
+        {
+          "id": "s05",
+          "speakerId": "emma",
+          "text": "Was there a lift in the building?",
+          "translation": "Tòa nhà có thang máy không?"
+        },
+        {
+          "id": "s06",
+          "speakerId": "david",
+          "text": "There was, but the sofa was too big.",
+          "translation": "Có, nhưng cái ghế to quá."
+        },
+        {
+          "id": "s07",
+          "speakerId": "emma",
+          "text": "How did you get it upstairs?",
+          "translation": "Vậy bạn đưa nó lên tầng bằng cách nào?",
+          "notes": ["upstairs — lên tầng trên"]
+        },
+        {
+          "id": "s08",
+          "speakerId": "david",
+          "text": "Two neighbours helped us carry it up the stairs.",
+          "translation": "Hai người hàng xóm giúp bọn mình khiêng nó lên cầu thang.",
+          "acceptedAnswers": [
+            "Two neighbors helped us carry it up the stairs.",
+            "2 neighbors helped us carry it up the stairs.",
+            "2 neighbours helped us carry it up the stairs."
+          ]
+        },
+        {
+          "id": "s09",
+          "speakerId": "emma",
+          "text": "That was very kind of them.",
+          "translation": "Họ tốt bụng thật đấy."
+        },
+        {
+          "id": "s10",
+          "speakerId": "david",
+          "text": "We bought them some lunch to say thank you.",
+          "translation": "Bọn mình mua bữa trưa mời họ để cảm ơn."
+        },
+        {
+          "id": "s11",
+          "speakerId": "emma",
+          "text": "Did you finish everything before dinner?",
+          "translation": "Các bạn xong hết trước bữa tối chứ?"
+        },
+        {
+          "id": "s12",
+          "speakerId": "david",
+          "text": "No, we still had some boxes to open.",
+          "translation": "Chưa, bọn mình vẫn còn vài thùng đồ phải mở."
+        },
+        {
+          "id": "s13",
+          "speakerId": "emma",
+          "text": "Are you going back to help today?",
+          "translation": "Hôm nay bạn có quay lại giúp chị không?"
+        },
+        {
+          "id": "s14",
+          "speakerId": "david",
+          "text": "Yes, I'm going there after work.",
+          "translation": "Có, mình sẽ đến đó sau giờ làm."
+        }
+      ]
+    },
+    {
+      "id": "a2-ninh-binh",
+      "title": "A Trip to Ninh Binh",
+      "titleVi": "Chuyến đi Ninh Bình",
+      "level": "A2",
+      "topic": "Travel",
+      "type": "monologue",
+      "speakers": [
+        {
+          "id": "minh",
+          "name": "Minh",
+          "gender": "male",
+          "locale": "en-US"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s01",
+          "speakerId": "minh",
+          "text": "Last weekend, I went to Ninh Binh with two friends.",
+          "translation": "Cuối tuần trước, mình đến Ninh Bình cùng hai người bạn.",
+          "acceptedAnswers": ["Last weekend, I went to Ninh Binh with 2 friends."]
+        },
+        {
+          "id": "s02",
+          "speakerId": "minh",
+          "text": "We took an early train from Hanoi.",
+          "translation": "Bọn mình đi chuyến tàu sớm từ Hà Nội."
+        },
+        {
+          "id": "s03",
+          "speakerId": "minh",
+          "text": "We arrived just before nine in the morning.",
+          "translation": "Bọn mình đến nơi lúc gần chín giờ sáng.",
+          "acceptedAnswers": ["We arrived just before 9 in the morning."]
+        },
+        {
+          "id": "s04",
+          "speakerId": "minh",
+          "text": "Our hotel was next to a green rice field.",
+          "translation": "Khách sạn của bọn mình nằm cạnh một cánh đồng lúa xanh."
+        },
+        {
+          "id": "s05",
+          "speakerId": "minh",
+          "text": "We left our bags there and rented bikes.",
+          "translation": "Bọn mình để hành lý ở đó rồi thuê xe đạp."
+        },
+        {
+          "id": "s06",
+          "speakerId": "minh",
+          "text": "The road between the fields was quiet.",
+          "translation": "Con đường giữa những cánh đồng rất yên tĩnh."
+        },
+        {
+          "id": "s07",
+          "speakerId": "minh",
+          "text": "We stopped for lunch near a small river.",
+          "translation": "Bọn mình dừng lại ăn trưa gần một con sông nhỏ."
+        },
+        {
+          "id": "s08",
+          "speakerId": "minh",
+          "text": "In the afternoon, we took a boat trip.",
+          "translation": "Buổi chiều, bọn mình đi thuyền."
+        },
+        {
+          "id": "s09",
+          "speakerId": "minh",
+          "text": "Our boat passed through three dark caves.",
+          "translation": "Thuyền đi qua ba hang động tối.",
+          "acceptedAnswers": ["Our boat passed through 3 dark caves."]
+        },
+        {
+          "id": "s10",
+          "speakerId": "minh",
+          "text": "I saw tall mountains on both sides of the river.",
+          "translation": "Mình thấy những ngọn núi cao ở hai bên bờ sông."
+        },
+        {
+          "id": "s11",
+          "speakerId": "minh",
+          "text": "On Sunday, we bought some local food for our families.",
+          "translation": "Chủ nhật, bọn mình mua ít đặc sản địa phương về cho gia đình."
+        },
+        {
+          "id": "s12",
+          "speakerId": "minh",
+          "text": "We felt tired but happy on the way home.",
+          "translation": "Trên đường về bọn mình thấy mệt nhưng rất vui.",
+          "notes": ["on the way home — trên đường về"]
+        }
+      ]
+    },
+    {
+      "id": "a2-learning-english",
+      "title": "Learning English",
+      "titleVi": "Học tiếng Anh",
+      "level": "A2",
+      "topic": "Education",
+      "type": "dialogue",
+      "speakers": [
+        {
+          "id": "emma",
+          "name": "Emma",
+          "gender": "female",
+          "locale": "en-US"
+        },
+        {
+          "id": "minh",
+          "name": "Minh",
+          "gender": "male",
+          "locale": "en-US"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s01",
+          "speakerId": "emma",
+          "text": "Why are you learning English at the moment?",
+          "translation": "Dạo này bạn học tiếng Anh vì lý do gì?"
+        },
+        {
+          "id": "s02",
+          "speakerId": "minh",
+          "text": "I want to speak to customers at work.",
+          "translation": "Mình muốn nói chuyện với khách hàng ở chỗ làm."
+        },
+        {
+          "id": "s03",
+          "speakerId": "emma",
+          "text": "What do you find difficult about that?",
+          "translation": "Bạn thấy việc đó khó ở điểm nào?"
+        },
+        {
+          "id": "s04",
+          "speakerId": "minh",
+          "text": "I understand emails, but phone calls are hard.",
+          "translation": "Mình hiểu email nhưng nghe điện thoại thì khó."
+        },
+        {
+          "id": "s05",
+          "speakerId": "emma",
+          "text": "Do people speak too fast for you?",
+          "translation": "Mọi người nói quá nhanh với bạn à?"
+        },
+        {
+          "id": "s06",
+          "speakerId": "minh",
+          "text": "Yes, and I often miss important numbers.",
+          "translation": "Đúng, mình còn hay nghe sót những con số quan trọng."
+        },
+        {
+          "id": "s07",
+          "speakerId": "emma",
+          "text": "Have you tried writing down what you hear?",
+          "translation": "Bạn đã thử viết lại những gì nghe được chưa?"
+        },
+        {
+          "id": "s08",
+          "speakerId": "minh",
+          "text": "I tried once, but the recording was too long.",
+          "translation": "Mình thử một lần rồi nhưng bản ghi dài quá."
+        },
+        {
+          "id": "s09",
+          "speakerId": "emma",
+          "text": "Why don't you start with one short sentence?",
+          "translation": "Sao bạn không bắt đầu với một câu ngắn?"
+        },
+        {
+          "id": "s10",
+          "speakerId": "minh",
+          "text": "Should I read the words before I listen?",
+          "translation": "Mình có nên đọc lời trước khi nghe không?"
+        },
+        {
+          "id": "s11",
+          "speakerId": "emma",
+          "text": "Try listening first and check the words later.",
+          "translation": "Hãy thử nghe trước rồi kiểm tra lời sau."
+        },
+        {
+          "id": "s12",
+          "speakerId": "minh",
+          "text": "I can do that during my lunch break.",
+          "translation": "Mình có thể làm thế trong giờ nghỉ trưa."
+        },
+        {
+          "id": "s13",
+          "speakerId": "emma",
+          "text": "We can also practise a call together tomorrow.",
+          "translation": "Ngày mai mình cũng có thể cùng tập gọi điện.",
+          "acceptedAnswers": ["We can also practice a call together tomorrow."]
+        },
+        {
+          "id": "s14",
+          "speakerId": "minh",
+          "text": "Great. Let's talk about a new order.",
+          "translation": "Hay đấy, mình nói về một đơn hàng mới nhé."
+        }
+      ]
+    },
+    {
+      "id": "a2-previous-job",
+      "title": "My Previous Job",
+      "titleVi": "Công việc trước đây của tôi",
+      "level": "A2",
+      "topic": "Work",
+      "type": "monologue",
+      "speakers": [
+        {
+          "id": "minh",
+          "name": "Minh",
+          "gender": "male",
+          "locale": "en-US"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s01",
+          "speakerId": "minh",
+          "text": "My first job was at a small software company.",
+          "translation": "Công việc đầu tiên của mình là ở một công ty phần mềm nhỏ."
+        },
+        {
+          "id": "s02",
+          "speakerId": "minh",
+          "text": "I worked there for nearly two years.",
+          "translation": "Mình làm ở đó gần hai năm.",
+          "acceptedAnswers": ["I worked there for nearly 2 years."]
+        },
+        {
+          "id": "s03",
+          "speakerId": "minh",
+          "text": "Our team built websites for local restaurants.",
+          "translation": "Nhóm mình xây dựng trang web cho các nhà hàng địa phương."
+        },
+        {
+          "id": "s04",
+          "speakerId": "minh",
+          "text": "I used JavaScript to add new features.",
+          "translation": "Mình dùng JavaScript để thêm tính năng mới."
+        },
+        {
+          "id": "s05",
+          "speakerId": "minh",
+          "text": "I also built order forms with React.",
+          "translation": "Mình cũng xây dựng biểu mẫu đặt hàng bằng React."
+        },
+        {
+          "id": "s06",
+          "speakerId": "minh",
+          "text": "Another developer showed me how to use Node.js.",
+          "translation": "Một lập trình viên khác chỉ mình cách dùng Node.js.",
+          "acceptedAnswers": ["Another developer showed me how to use Node JS."]
+        },
+        {
+          "id": "s07",
+          "speakerId": "minh",
+          "text": "We stored customer orders in two databases.",
+          "translation": "Bọn mình lưu đơn hàng của khách trong hai cơ sở dữ liệu.",
+          "acceptedAnswers": ["We stored customer orders in 2 databases."]
+        },
+        {
+          "id": "s08",
+          "speakerId": "minh",
+          "text": "Every morning, we had a short team meeting.",
+          "translation": "Sáng nào cả nhóm cũng họp ngắn."
+        },
+        {
+          "id": "s09",
+          "speakerId": "minh",
+          "text": "We talked about problems and shared our plans.",
+          "translation": "Bọn mình trao đổi về các vấn đề và chia sẻ kế hoạch."
+        },
+        {
+          "id": "s10",
+          "speakerId": "minh",
+          "text": "One day, the order page stopped working.",
+          "translation": "Một hôm, trang đặt hàng ngừng hoạt động."
+        },
+        {
+          "id": "s11",
+          "speakerId": "minh",
+          "text": "We found the problem and fixed it together.",
+          "translation": "Bọn mình tìm ra vấn đề và cùng nhau khắc phục."
+        },
+        {
+          "id": "s12",
+          "speakerId": "minh",
+          "text": "That day taught me the value of teamwork.",
+          "translation": "Hôm đó mình hiểu được giá trị của việc làm việc nhóm.",
+          "notes": ["teamwork — làm việc nhóm"]
+        }
+      ]
+    },
+    {
+      "id": "a2-job-interview",
+      "title": "A Simple Job Interview",
+      "titleVi": "Phỏng vấn lập trình viên",
+      "level": "A2",
+      "topic": "Work",
+      "type": "dialogue",
+      "speakers": [
+        {
+          "id": "sarah",
+          "name": "Sarah",
+          "gender": "female",
+          "locale": "en-US"
+        },
+        {
+          "id": "minh",
+          "name": "Minh",
+          "gender": "male",
+          "locale": "en-US"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s01",
+          "speakerId": "sarah",
+          "text": "Welcome. Could you tell me about yourself?",
+          "translation": "Chào bạn, bạn có thể giới thiệu đôi chút về mình không?"
+        },
+        {
+          "id": "s02",
+          "speakerId": "minh",
+          "text": "I'm a web developer with two years of experience.",
+          "translation": "Tôi là lập trình viên web với hai năm kinh nghiệm.",
+          "acceptedAnswers": ["I'm a web developer with 2 years of experience."],
+          "notes": ["years of experience — năm kinh nghiệm"]
+        },
+        {
+          "id": "s03",
+          "speakerId": "sarah",
+          "text": "What did you do in your last job?",
+          "translation": "Bạn đã làm gì ở công việc gần nhất?"
+        },
+        {
+          "id": "s04",
+          "speakerId": "minh",
+          "text": "I built websites for shops and restaurants.",
+          "translation": "Tôi xây dựng trang web cho các cửa hàng và nhà hàng."
+        },
+        {
+          "id": "s05",
+          "speakerId": "sarah",
+          "text": "Which tools did you use most often?",
+          "translation": "Bạn dùng những công cụ nào thường xuyên nhất?"
+        },
+        {
+          "id": "s06",
+          "speakerId": "minh",
+          "text": "I worked with JavaScript and React every day.",
+          "translation": "Tôi làm việc với JavaScript và React mỗi ngày."
+        },
+        {
+          "id": "s07",
+          "speakerId": "sarah",
+          "text": "Can you describe a problem you solved?",
+          "translation": "Bạn có thể kể về một vấn đề mà bạn đã giải quyết không?"
+        },
+        {
+          "id": "s08",
+          "speakerId": "minh",
+          "text": "One customer couldn't open our menu on her phone.",
+          "translation": "Một khách hàng không mở được thực đơn của chúng tôi trên điện thoại."
+        },
+        {
+          "id": "s09",
+          "speakerId": "sarah",
+          "text": "How did you find the cause?",
+          "translation": "Bạn tìm ra nguyên nhân bằng cách nào?"
+        },
+        {
+          "id": "s10",
+          "speakerId": "minh",
+          "text": "I tested the page on several different phones.",
+          "translation": "Tôi kiểm tra trang trên vài điện thoại khác nhau."
+        },
+        {
+          "id": "s11",
+          "speakerId": "sarah",
+          "text": "What did you change after the tests?",
+          "translation": "Sau khi kiểm tra bạn đã thay đổi những gì?"
+        },
+        {
+          "id": "s12",
+          "speakerId": "minh",
+          "text": "I made the images smaller so the page loaded faster.",
+          "translation": "Tôi giảm kích thước ảnh để trang tải nhanh hơn."
+        },
+        {
+          "id": "s13",
+          "speakerId": "sarah",
+          "text": "Why would you like to join our team?",
+          "translation": "Vì sao bạn muốn gia nhập nhóm của chúng tôi?"
+        },
+        {
+          "id": "s14",
+          "speakerId": "minh",
+          "text": "I want to work on larger projects.",
+          "translation": "Tôi muốn tham gia các dự án lớn hơn."
+        },
+        {
+          "id": "s15",
+          "speakerId": "sarah",
+          "text": "When would you be able to start?",
+          "translation": "Khi nào bạn có thể bắt đầu?"
+        },
+        {
+          "id": "s16",
+          "speakerId": "minh",
+          "text": "I can start on the first Monday of next month.",
+          "translation": "Tôi có thể bắt đầu vào thứ Hai đầu tiên của tháng tới."
+        }
+      ]
+    },
+    {
+      "id": "a2-customer",
+      "title": "Talking to a Customer",
+      "titleVi": "Trao đổi với khách hàng",
+      "level": "A2",
+      "topic": "Work",
+      "type": "dialogue",
+      "speakers": [
+        {
+          "id": "lucy",
+          "name": "Lucy",
+          "gender": "female",
+          "locale": "en-US"
+        },
+        {
+          "id": "minh",
+          "name": "Minh",
+          "gender": "male",
+          "locale": "en-US"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s01",
+          "speakerId": "lucy",
+          "text": "I need a new website for my flower shop.",
+          "translation": "Tôi cần một trang web mới cho cửa hàng hoa của mình."
+        },
+        {
+          "id": "s02",
+          "speakerId": "minh",
+          "text": "What would you like people to do on the site?",
+          "translation": "Chị muốn mọi người làm gì trên trang web?"
+        },
+        {
+          "id": "s03",
+          "speakerId": "lucy",
+          "text": "They should see our flowers and check the prices.",
+          "translation": "Tôi muốn họ xem được hoa và giá bán."
+        },
+        {
+          "id": "s04",
+          "speakerId": "minh",
+          "text": "Do you want to take orders online too?",
+          "translation": "Chị có muốn nhận đơn trực tuyến luôn không?",
+          "notes": ["take orders — nhận đơn hàng"]
+        },
+        {
+          "id": "s05",
+          "speakerId": "lucy",
+          "text": "Not yet, I prefer to take orders by phone.",
+          "translation": "Chưa, tôi thích nhận đơn qua điện thoại hơn.",
+          "notes": ["take orders — nhận đơn hàng"]
+        },
+        {
+          "id": "s06",
+          "speakerId": "minh",
+          "text": "Shall I put a call button on each page?",
+          "translation": "Tôi đặt nút gọi điện trên mỗi trang nhé?"
+        },
+        {
+          "id": "s07",
+          "speakerId": "lucy",
+          "text": "Yes, and please add our opening hours.",
+          "translation": "Được, anh thêm cả giờ mở cửa giúp tôi nhé.",
+          "notes": ["opening hours — giờ mở cửa"]
+        },
+        {
+          "id": "s08",
+          "speakerId": "minh",
+          "text": "Do you already have photos of the flowers?",
+          "translation": "Chị có sẵn ảnh hoa chưa?"
+        },
+        {
+          "id": "s09",
+          "speakerId": "lucy",
+          "text": "Yes, I can send them to you tonight.",
+          "translation": "Có, tối nay tôi có thể gửi cho anh."
+        },
+        {
+          "id": "s10",
+          "speakerId": "minh",
+          "text": "Great. I'll also need your address and phone number.",
+          "translation": "Tốt quá, tôi cũng cần địa chỉ và số điện thoại của chị."
+        },
+        {
+          "id": "s11",
+          "speakerId": "lucy",
+          "text": "I'll include those details in my email.",
+          "translation": "Tôi sẽ ghi những thông tin đó trong email."
+        },
+        {
+          "id": "s12",
+          "speakerId": "minh",
+          "text": "So you need photos, prices, contact details and opening hours.",
+          "translation": "Vậy chị cần ảnh, giá bán, thông tin liên hệ và giờ mở cửa.",
+          "notes": ["opening hours — giờ mở cửa"]
+        },
+        {
+          "id": "s13",
+          "speakerId": "lucy",
+          "text": "That's right. When can I see the first version?",
+          "translation": "Đúng rồi, khi nào tôi có thể xem bản đầu tiên?"
+        },
+        {
+          "id": "s14",
+          "speakerId": "minh",
+          "text": "I can show you the first version on Friday.",
+          "translation": "Tôi có thể cho chị xem bản đầu tiên vào thứ Sáu."
+        },
+        {
+          "id": "s15",
+          "speakerId": "lucy",
+          "text": "Can we have the full site ready by next Wednesday?",
+          "translation": "Mình hoàn thành toàn bộ trang web trước hoặc trong thứ Tư tới được không?"
+        },
+        {
+          "id": "s16",
+          "speakerId": "minh",
+          "text": "Yes, if you send me your changes on Monday.",
+          "translation": "Được, nếu chị gửi cho tôi những chỉnh sửa vào thứ Hai."
+        }
+      ]
+    }
+  ]
+}

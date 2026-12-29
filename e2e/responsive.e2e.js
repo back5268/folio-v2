@@ -22,7 +22,7 @@ for (const [width, height] of sizes) {
     await p.setViewportSize({ width, height })
     await p.goto('./')
     await expect(p.locator('.topic')).toHaveCount(28)
-    await expect(p.getByRole('navigation').getByRole('link')).toHaveCount(3)
+    await expect(p.getByRole('navigation').getByRole('link')).toHaveCount(4)
     const mobile = width < 741
     const nav = await p.locator('nav').boundingBox()
     if (mobile) expect(Math.round(nav.y + nav.height)).toBe(height)

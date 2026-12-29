@@ -7,10 +7,14 @@ import { useFolio } from './stores/useFolio'
 import { armFeedback } from './services/feedback'
 import { stopSpeech } from './services/speech'
 import Vocabulary from './features/vocabulary/Vocabulary'
+import { useMini } from './features/listening/miniStore'
+const MiniPlayer = lazy(() => import('./features/listening/MiniPlayer'))
+const Listening = lazy(() => import('./features/listening/Listening'))
 const Grammar = lazy(() => import('./features/grammar/Grammar'))
 const Notebook = lazy(() => import('./features/notebook/Notebook'))
 const Study = lazy(() => import('./features/vocabulary/Study'))
 export default function App() {
+  const hasPlaylist = useMini((s) => !!s.track)
   const { pathname } = useLocation()
   const { theme, scale, reduce, speed } = useFolio((s) => s.preferences)
   useLayoutEffect(() => {
@@ -56,6 +60,7 @@ export default function App() {
             <Routes>
               <Route path="vocabulary/:topicId?" element={<Vocabulary />} />
               <Route path="vocabulary/:topicId/:mode" element={<Study />} />
+              <Route path="listening/:lessonId?/:mode?" element={<Listening />} />
               <Route path="grammar/:level?/:lessonId?" element={<Grammar />} />
               <Route path="notebook" element={<Notebook />} />
               <Route path="*" element={<Navigate to="/vocabulary" replace />} />
@@ -63,6 +68,11 @@ export default function App() {
           </m.div>
         </Suspense>
       </main>
+      {hasPlaylist && (
+        <Suspense fallback={null}>
+          <MiniPlayer />
+        </Suspense>
+      )}
       <Toast />
     </LazyMotion>
   )

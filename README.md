@@ -22,6 +22,10 @@ Bản build dùng đường dẫn gốc `/folio-v2/` và HashRouter để cho ph
 - Mỗi chủ đề lưu buổi gần nhất cho từng chế độ. **Tiếp tục học** mở lại buổi dở gần nhất. Khi chủ động bắt đầu nhóm khác trong cùng chế độ và chủ đề, vị trí của nhóm mới thay thế vị trí cũ. Tiến độ từng từ vẫn còn.
 - Một từ được tính vào số đã học sau khi có câu trả lời hoặc tự đánh giá. Trạng thái ghi nhớ và lịch ôn dùng riêng kết quả tự đánh giá. Trong Sổ tay, có thể tìm theo từ, nghĩa và nội dung ghi chú. Xem ghi chú dài trên thẻ ở **Chi tiết**.
 
+## Luyện nghe
+
+Mở **Listening** để nghe toàn bài, chép chính tả, nói theo hoặc đóng vai. Có 12 bài mẫu song ngữ và hỗ trợ nhập bài A1–B1. Xem [cách học, cấu hình giọng đọc và nhập JSON kèm MP3 hoặc WAV](LISTENING.md). Bài tự tạo và tiến độ nghe lưu riêng trên thiết bị. Bản sao lưu chung trong Cài đặt chưa bao gồm kho Listening.
+
 ## Tra cứu ngữ pháp
 
 Mở **Ngữ pháp** để đọc liên tục 46 chủ điểm, bảng 60 động từ bất quy tắc và 20 quy tắc ôn nhanh.

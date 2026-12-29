@@ -8,6 +8,7 @@ export function stopSpeech() {
 export function playSpeech(text, preferences, notify, setSpeaking) {
   stopSpeech()
   if (!preferences.speechVolume) return
+  window.dispatchEvent?.(new Event('folio:pronounce'))
   const synth = window.speechSynthesis
   const fail = () =>
     notify(
