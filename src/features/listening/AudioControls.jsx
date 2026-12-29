@@ -31,7 +31,6 @@ export function AudioControls({
   const { phase, owner: source } = usePlayback()
   const active = source === owner
   const paused = active && phase === 'paused'
-  const waiting = active && phase === 'waiting'
   return (
     <div className="ear-controls">
       <IconButton label="Phát lại" disabled={blocked} onClick={play}>
