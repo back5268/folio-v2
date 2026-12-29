@@ -1,65 +1,197 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useMemo } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Dialog, Progress } from '../../components/UI'
-import { db } from '../../database/db'
+import { Dialog, Progress, Loading } from '../../components/UI'
 import { listeningDB as store } from '../../database/listening'
-import { onFailure } from '../../stores/useFolio'
-import { useToday, Pause } from './Clock'
-import { configureClock } from './tracking'
-import { clock, dayOf, shift, start, totals, names } from './time'
-
-function Goals({ close, config: c }) {
+import { notify, onFailure } from '../../stores/useFolio'
+import { useFocus } from './Clock'
+import { elapsed, portions } from './focus'
+import { useNoise, playNoise, tune, silence } from './noise'
+import { clock, dayOf, shift, initial, totals, names } from './time'
+const date = (ms) => new Date(ms).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
+const skills = Object.entries(names).filter(([key]) => key !== 'notebook')
+function Goals({ config, close }) {
+  function save(e) {
+    e.preventDefault()
+    const data = new FormData(e.target)
+    const value = {
+      ...config,
+      enabled: data.has('enabled'),
+      goals: config.goals.map((_, i) => +data.get('day' + i)),
+    }
+    store.settings.put({ id: 'clock', value }).then(close).catch(onFailure)
+  }
   return (
-    <Dialog title="Mục tiêu và đồng hồ" onClose={close}>
-      {['enabled', 'include', 'manual'].map((key, i) => (
-        <label className="setting" key={key}>
-          {
-            ['Bật mục tiêu', 'Tính thời gian nghe thụ động không trùng', 'Cộng thời gian nhập tay'][
-              i
-            ]
-          }
+    <Dialog title="Mục tiêu học" onClose={close}>
+      <form onSubmit={save}>
+        <label className="setting">
+          Bật mục tiêu
+          <input type="checkbox" name="enabled" defaultChecked={config.enabled} />
+        </label>
+        <p>Nhập số phút mỗi ngày. Đặt 0 cho ngày nghỉ.</p>
+        {[1, 2, 3, 4, 5, 6, 0].map((i) => (
+          <label key={i} className="setting">
+            {i ? 'Thứ ' + (i + 1) : 'Chủ nhật'}
+            <input
+              type="number"
+              required
+              min="0"
+              max="1440"
+              name={'day' + i}
+              defaultValue={config.goals[i]}
+            />
+          </label>
+        ))}
+        <button className="btn mt-3">Lưu mục tiêu</button>
+      </form>
+    </Dialog>
+  )
+}
+function Editor({ row, act, close }) {
+  const [busy, set] = useState(false)
+  const draft = row.id === 'current'
+  const original = row.duration ?? elapsed(row)
+  async function save(e) {
+    e.preventDefault()
+    if (busy) return
+    const data = new FormData(e.target)
+    const [h, m, s] = data.get('duration').split(':').map(Number)
+    const duration =
+      data.get('duration') === clock(original) ? original : (h * 3600 + m * 60 + s) * 1000
+    if (!Number.isSafeInteger(duration) || duration <= 0) return notify('Thời lượng cần lớn hơn 0.')
+    set(true)
+    const values = { duration, module: data.get('module'), note: data.get('note').trim() }
+    try {
+      const ok = draft ? await act('save', values) : await store.focus.update(row.id, values)
+      if (ok) close()
+      else set(false)
+    } catch (e) {
+      set(false)
+      onFailure(e)
+    }
+  }
+  return (
+    <Dialog title={draft ? 'Lưu phiên Focus' : 'Sửa phiên Focus'} onClose={close}>
+      <form className="v-form" onSubmit={save}>
+        <div>
+          Bắt đầu · {date(row.startedAt)}
+          <br />
+          Kết thúc · {date(row.endedAt)}
+          <br />
+          Tổng thời gian · {clock(original)}
+        </div>
+        <label>
+          Thời lượng (HH:MM:SS)
+          <input
+            name="duration"
+            required
+            pattern="[0-9]{1,9}:[0-5][0-9]:[0-5][0-9]"
+            defaultValue={clock(original)}
+          />
+        </label>
+        <label>
+          Kỹ năng
+          <select name="module" required defaultValue={row.module ?? ''}>
+            <option value="" disabled>
+              Chọn kỹ năng
+            </option>
+            {skills.map(([id, label]) => (
+              <option value={id} key={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Ghi chú
+          <input name="note" defaultValue={row.note} maxLength={250} />
+        </label>
+        <button className="btn" disabled={busy}>
+          Xác nhận lưu
+        </button>
+        {!draft && (
+          <button
+            type="button"
+            className="text-link error"
+            onClick={() => {
+              if (confirm('Xóa phiên Focus này?'))
+                store.focus.delete(row.id).then(close).catch(onFailure)
+            }}
+          >
+            Xóa phiên
+          </button>
+        )}
+      </form>
+    </Dialog>
+  )
+}
+function Sounds({ audio: saved, running }) {
+  const [audio, edit] = useState(saved)
+  const [previous, sync] = useState(saved)
+  if (previous !== saved) {
+    sync(saved)
+    edit(saved)
+  }
+  const { playing, error } = useNoise()
+  function change(patch) {
+    const next = { ...audio, ...patch }
+    if (!next.enabled) silence()
+    else if (running && (patch.enabled || (playing && patch.kind))) playNoise(next)
+    else tune(next)
+    edit(next)
+    store.settings.put(next).catch((error) => {
+      edit(saved)
+      onFailure(error)
+    })
+  }
+  return (
+    <div className="focus-audio">
+      <div className="v-row">
+        <label>
           <input
             type="checkbox"
-            checked={c[key]}
-            onChange={(e) => configureClock({ [key]: e.target.checked })}
-          />
+            checked={audio.enabled}
+            onChange={(e) => change({ enabled: e.target.checked })}
+          />{' '}
+          Âm thanh tập trung
         </label>
-      ))}
-      <label className="setting">
-        Tạm dừng sau
-        <select value={c.idle} onChange={(e) => configureClock({ idle: +e.target.value })}>
-          {[1, 2, 3, 5, 10].map((v) => (
-            <option key={v} value={v}>
-              {v} phút
-            </option>
-          ))}
-        </select>
-      </label>
-      <p>Mục tiêu theo phút · 0 là ngày nghỉ</p>
-      {[1, 2, 3, 4, 5, 6, 0].map((i) => (
-        <label className="setting" key={i}>
-          {i ? 'Thứ ' + (i + 1) : 'Chủ nhật'}
+        {audio.enabled && (
+          <button
+            className="text-link"
+            disabled={!running}
+            onClick={() => (playing ? silence() : playNoise(audio))}
+          >
+            {playing ? 'Tạm dừng âm thanh' : 'Phát âm thanh'}
+          </button>
+        )}
+      </div>
+      {audio.enabled && (
+        <div className="v-row">
+          <select
+            aria-label="Loại âm thanh"
+            value={audio.kind}
+            onChange={(e) => change({ kind: e.target.value })}
+          >
+            <option value="brown">Brown noise</option>
+            <option value="white">White noise</option>
+          </select>
           <input
-            type="number"
-            min={0}
-            max={1440}
-            value={c.goals[i] || ''}
-            placeholder="Nghỉ"
-            onChange={(e) =>
-              configureClock({
-                goals: c.goals.map((v, j) =>
-                  i === j ? Math.min(1440, Math.max(0, Math.round(+e.target.value))) : v,
-                ),
-              })
-            }
+            aria-label="Âm lượng tập trung"
+            type="range"
+            value={audio.volume}
+            onChange={(e) => change({ volume: +e.target.value })}
           />
-        </label>
-      ))}
-      <button className="btn mt-3" onClick={close}>
-        Xong
-      </button>
-    </Dialog>
+          <label>
+            <input
+              type="checkbox"
+              checked={audio.loop}
+              onChange={(e) => change({ loop: e.target.checked })}
+            />{' '}
+            Lặp
+          </label>
+        </div>
+      )}
+      {error && audio.enabled && <small role="status">{error}</small>}
+    </div>
   )
 }
 function Manual({ row, close }) {
@@ -87,7 +219,7 @@ function Manual({ row, close }) {
         <label>
           Kỹ năng
           <select name="module" defaultValue={row?.module}>
-            {Object.entries(names).map(([key, n]) => (
+            {(row?.module === 'notebook' ? Object.entries(names) : skills).map(([key, n]) => (
               <option key={key} value={key}>
                 {n}
               </option>
@@ -136,368 +268,206 @@ function Manual({ row, close }) {
     </Dialog>
   )
 }
-const pct = (rows) =>
-  rows.length
-    ? Math.round((rows.reduce((a, r) => a + Number(r.correct), 0) * 100) / rows.length) + '%'
-    : ''
-const unique = (a) => new Set(a.filter(Boolean)).size
-function metrics(data) {
-  const { attempts, reviews, events, speech, rows } = data
-  const words = [...reviews.map((r) => r.cardId), ...attempts.map((r) => r.wordId)]
-  const dict = events.filter((r) => r.type === 'dictation')
-  const first = dict.filter((r) => r.first)
-  const latestSpeech = new Map(speech.map((r) => [r.item, r]))
-  const count = unique(
-    rows
-      .filter((r) => r.module === 'listening' && !r.passive && r.lessonId !== 'review')
-      .map((r) => r.lessonId),
+function summary(data, from, to) {
+  const within = (r) => r.day >= from && r.day <= to
+  const rows = data.old.filter(within)
+  const manual = data.manual.filter(within)
+  const entries = data.saved.filter((r) => r.parts.some(within))
+  const total = totals(rows, [...manual, ...entries.flatMap((r) => r.parts.filter(within))], {
+    manual: true,
+    include: data.config.include,
+  })
+  const history = [...entries, ...rows, ...manual].sort(
+    (a, b) => (b.startedAt ?? Date.parse(b.day)) - (a.startedAt ?? Date.parse(a.day)),
   )
-  return {
-    vocabulary:
-      words.length &&
-      [
-        words.length + ' lượt ôn',
-        unique(words) + ' từ khác nhau',
-        attempts.length + ' lượt trả lời',
-        pct(attempts),
-      ]
-        .filter(Boolean)
-        .join(' · '),
-    grammar:
-      unique(events.filter((e) => e.type === 'grammar').map((r) => r.topic)) + ' chủ điểm đã mở',
-    listening:
-      count +
-      ' bài · ' +
-      unique(dict.map((e) => e.lessonId + ':' + e.sentenceId)) +
-      ' câu · ' +
-      dict.length +
-      ' lượt chép' +
-      (first.length
-        ? ' · Lần đầu ' + Math.round(first.reduce((s, r) => s + r.accuracy, 0) / first.length) + '%'
-        : ''),
-    speaking:
-      speech.length +
-      ' lượt · ' +
-      unique(speech.map((r) => r.item)) +
-      ' mục · ' +
-      [...latestSpeech.values()].filter((r) => r.review).length +
-      ' cần ôn · Thu ' +
-      clock(speech.reduce((n, r) => n + r.duration, 0)),
-  }
-}
-async function read(from, to) {
-  const range = (t) => t.where('day').between(from, to, true, true).toArray()
-  const at = (t) =>
-    t
-      .where('at')
-      .between(start(from), start(to) + 86400000, true, false)
-      .toArray()
-  return {
-    rows: await range(store.study),
-    manual: await range(store.manual),
-    events: await range(store.events),
-    speech: await at(store.speaking),
-    reviews: await at(db.reviews),
-    attempts: await at(db.attempts),
-  }
-}
-function History({ day, config, edit }) {
-  const [range, pick] = useState('7'),
-    [month, m] = useState(day.slice(0, 7)),
-    [a, A] = useState(day),
-    [b, B] = useState(day)
-  const from =
-    range === 'custom' ? a : range === 'month' ? month + '-01' : shift(day, 1 - Number(range))
-  const to =
-    range === 'custom'
-      ? b
-      : range === 'month' && month
-        ? dayOf(Date.UTC(+month.slice(0, 4), +month.slice(5), 0))
-        : day
-  const valid = !!from && !!to && from <= to && from <= day && Number.isFinite(start(from))
-  const data = useLiveQuery(async () => (valid ? read(from, to) : null), [from, to, valid])
-  const [detail, select] = useState(null)
-  const full = data && totals(data.rows, data.manual, config)
-  const days = [...new Set([...(data?.rows ?? []), ...(data?.manual ?? [])].map((r) => r.day))]
-    .sort()
-    .map((day) => ({
-      day,
-      ...totals(
-        data.rows.filter((r) => r.day === day),
-        data.manual.filter((r) => r.day === day),
-        config,
-      ),
-    }))
-  const max = Math.max(1, ...days.map((d) => d.total))
-  const info = data && metrics(data)
-  const activeDays = days.filter((d) => d.total > 0)
-  let streak = 0
-  for (
-    let i = activeDays.length - 1;
-    i >= 0 && activeDays[i].day === shift(to > day ? day : to, -streak);
-    i--
-  )
-    streak++
-  return (
-    <section className="paper v-panel">
-      <div className="v-row">
-        <h2>Lịch sử học</h2>
-        <select
-          aria-label="Khoảng thống kê"
-          value={range}
-          onChange={(e) => {
-            pick(e.target.value)
-            select(null)
-          }}
-        >
-          {Object.entries({
-            1: 'Hôm nay',
-            7: '7 ngày',
-            30: '30 ngày',
-            month: 'Theo tháng',
-            custom: 'Tùy chọn',
-          }).map(([v, n]) => (
-            <option key={v} value={v}>
-              {n}
-            </option>
-          ))}
-        </select>
-      </div>
-      {range === 'month' && (
-        <input
-          aria-label="Tháng"
-          type="month"
-          max={day.slice(0, 7)}
-          value={month}
-          onChange={(e) => m(e.target.value)}
-        />
-      )}
-      {range === 'custom' && (
-        <div className="v-row">
-          <input
-            type="date"
-            aria-label="Từ ngày"
-            value={a}
-            max={b}
-            onChange={(e) => A(e.target.value)}
-          />
-          <input
-            type="date"
-            value={b}
-            aria-label="Đến ngày"
-            min={a}
-            max={day}
-            onChange={(e) => B(e.target.value)}
-          />
-        </div>
-      )}
-      <div className="v-row">
-        <label>
-          <input
-            type="checkbox"
-            checked={config.manual}
-            onChange={(e) => configureClock({ manual: e.target.checked })}
-          />{' '}
-          Gồm thời gian nhập tay
-        </label>
-        <button className="text-link" onClick={() => edit({})}>
-          + Thêm thời gian học
-        </button>
-      </div>
-      {full && (
-        <>
-          <p>
-            Folio {clock(full.active)} · Nhập tay {clock(full.manual)} · Nghe thụ động{' '}
-            {clock(full.passive)}
-          </p>
-          {days.length ? (
-            <>
-              <h3 className="mt-4">
-                Tổng {clock(full.total)} · {activeDays.length} ngày học
-              </h3>
-              <p>
-                Trung bình{' '}
-                {clock(full.total / (1 + (start(to > day ? day : to) - start(from)) / 86400000))}
-                /ngày · {streak} ngày liên tiếp đến cuối kỳ
-              </p>
-              <div className="v-bars">
-                {days.map((d) => (
-                  <button
-                    key={d.day}
-                    onClick={() => select(d.day)}
-                    aria-pressed={detail === d.day}
-                    title={d.day + ' · ' + clock(d.total)}
-                  >
-                    <small>{clock(d.total).slice(0, 5)}</small>
-                    <span style={{ height: Math.max(2, (100 * d.total) / max) + 'px' }} />
-                    {d.day.slice(5).split('-').reverse().join('/')}
-                  </button>
-                ))}
-              </div>
-              {detail && (
-                <div>
-                  <strong>{detail}</strong>
-                  {data.rows
-                    .filter((r) => r.day === detail)
-                    .map((r) => (
-                      <p key={r.id}>
-                        {new Date(r.startedAt).toLocaleTimeString('vi-VN', {
-                          timeZone: 'Asia/Ho_Chi_Minh',
-                        })}{' '}
-                        · {r.passive ? 'Thụ động' : names[r.module]} · {r.activity} ·{' '}
-                        {clock(r.endedAt - r.startedAt)}
-                      </p>
-                    ))}
-                </div>
-              )}
-              {data.manual.map((r) => (
-                <div key={r.id} className="v-row">
-                  <p>
-                    {r.day} · {names[r.module]} · {r.source} · {clock(r.duration)} {r.note}
-                  </p>
-                  <button className="text-link" onClick={() => edit(r)}>
-                    Sửa
-                  </button>
-                </div>
-              ))}
-            </>
-          ) : (
-            <p className="my-4">Chưa ghi nhận thời gian học trong khoảng này.</p>
-          )}
-          <h3 className="mt-4">Theo kỹ năng</h3>
-          {Object.keys(names)
-            .filter((k) => k !== 'writing' || full.skills[k])
-            .map((k) => (
-              <div className="v-stat" key={k}>
-                <div className="v-row">
-                  <strong>{names[k]}</strong>
-                  {clock(full.skills[k] ?? 0)}
-                </div>
-                <Progress label={names[k]} value={full.skills[k] ?? 0} total={full.total || 1} />
-                <small>
-                  {info[k] || ''}
-                  {k === 'listening' && ' · Dictation ' + clock(full.activities.dictation ?? 0)}
-                </small>
-              </div>
-            ))}
-        </>
-      )}
-    </section>
-  )
-}
-function Continue() {
-  const links = useLiveQuery(async () => {
-    const result = new Map()
-    const recent = await store.study.orderBy('startedAt').reverse().toArray()
-    for (const r of recent) {
-      if (
-        r.passive ||
-        !r.route ||
-        result.has(r.module) ||
-        r.lessonId === 'review' ||
-        r.route.includes('@set')
-      )
-        continue
-      if (
-        r.module === 'listening' &&
-        (await store.progress.get(r.lessonId))?.summary &&
-        r.activity === 'dictation'
-      )
-        continue
-      result.set(r.module, r.route)
-    }
-    const vocab = await db.sessions
-      .orderBy('updated')
-      .reverse()
-      .filter((r) => !r.done)
-      .first()
-    if (vocab) result.set('vocabulary', '/vocabulary/' + vocab.id)
-    const g = await store.settings.get('lastGrammar')
-    if (g) result.set('grammar', '/grammar?to=' + g.topic)
-    const unfinished = [...(await store.progress.toArray()), ...(await store.partial.toArray())]
-      .filter((r) => !r.summary && r.startedAt && !r.lessonId.startsWith('review:'))
-      .sort((a, b) => b.startedAt - a.startedAt)[0]
-    if (
-      unfinished &&
-      (!result.has('listening') || result.get('listening').includes('/dictation'))
-    ) {
-      const [id, level] = unfinished.lessonId.split(':')
-      result.set('listening', '/listening/' + id + '/dictation' + (level ? '?level=' + level : ''))
-    }
-    const speaking = await store.settings.get('lastSpeaking')
-    if (speaking) result.set('speaking', speaking.route)
-    return [...result]
-  }, [])
-  return links?.length ? (
-    <section className="v-links">
-      <h2>Tiếp tục học</h2>
-      {links.map(([key, path]) => (
-        <Link className="btn secondary" key={key} to={path}>
-          {names[key]} →
-        </Link>
-      ))}
-    </section>
-  ) : null
+  return { ...total, history }
 }
 export default function Dashboard() {
-  const { day, config, today, running } = useToday()
-  const [modal, set] = useState(null)
+  const { draft, day, ready, act, time, running, audio } = useFocus()
+  const [modal, show] = useState(null),
+    [range, pick] = useState(7)
+  const close = () => show(null)
+  const data = useLiveQuery(async () => {
+    const range = (table) => table.where('day').between(shift(day, -29), day, true, true).toArray()
+    const config = { ...initial, ...(await store.settings.get('clock'))?.value }
+    const saved = (await store.focus.toArray())
+      .filter((r) => r.id !== 'current')
+      .map((row) => ({ ...row, parts: portions(row) }))
+    return { saved, old: await range(store.study), manual: await range(store.manual), config }
+  }, [day])
+  const days = useMemo(
+    () =>
+      data &&
+      Array.from({ length: 7 }, (_, i) => {
+        const d = shift(day, i - 6)
+        return { day: d, value: summary(data, d, d).total }
+      }),
+    [data, day],
+  )
+  const report = useMemo(
+    () => data && summary(data, shift(day, 1 - range), day),
+    [data, day, range],
+  )
+  if (!ready || !data) return <Loading />
+  const { config } = data
+  const max = Math.max(1, ...days.map((d) => d.value))
+  const today = days.at(-1).value
   const goal = config.enabled ? config.goals[new Date(day).getUTCDay()] * 60000 : 0
-  const close = () => set(null)
+  const pending = modal?.id === 'current' && modal.rev === draft?.rev
+  async function open() {
+    const row = running ? await act('pause') : draft
+    if (row) show(row)
+  }
   return (
     <div className="dashboard">
       <div className="page-heading">
         <h1>Trang chủ</h1>
-        <p>
-          {new Date(start(day)).toLocaleDateString('vi-VN', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-            timeZone: 'Asia/Ho_Chi_Minh',
-          })}
-        </p>
+        <p>{day.split('-').reverse().join('/')}</p>
       </div>
       <div className="v-grid">
         <div>
           <section className="surface v-panel">
             <div className="v-row">
-              <h2>Học chủ động hôm nay</h2>
-              <small>{running ? 'Đang học' : 'Tạm dừng'}</small>
+              <h2>Focus Mode</h2>
+              <small>
+                {pending
+                  ? 'Chờ lưu'
+                  : running
+                    ? 'Đang tập trung'
+                    : draft
+                      ? 'Tạm dừng'
+                      : 'Chưa bắt đầu'}
+              </small>
             </div>
-            <div className="v-time">{clock(today.active)}</div>
+            <div className="v-time">{time}</div>
+            <div className="v-row focus-actions">
+              <button
+                className="btn"
+                onClick={() => act(!draft ? 'start' : running ? 'pause' : 'resume')}
+              >
+                {!draft ? 'Bắt đầu' : running ? 'Tạm dừng' : 'Tiếp tục'}
+              </button>
+              {draft && (
+                <>
+                  <button className="text-link" onClick={open}>
+                    Lưu phiên
+                  </button>
+                  <button
+                    className="text-link"
+                    onClick={() => {
+                      if (confirm('Hủy phiên này và bỏ thời gian chưa lưu?')) act('cancel')
+                    }}
+                  >
+                    Hủy phiên
+                  </button>
+                </>
+              )}
+            </div>
+            <Sounds audio={audio} running={running} />
+          </section>
+          <section className="paper v-panel mt-5">
+            <div className="v-row">
+              <h2>Hôm nay</h2>
+              <button className="text-link" onClick={() => show('goals')}>
+                Đặt mục tiêu
+              </button>
+            </div>
+            <strong className="focus-total">{clock(today)}</strong>
             {goal ? (
               <>
                 <div className="v-row">
                   <span>Mục tiêu {clock(goal)}</span>
-                  <b>{Math.floor((today.total / goal) * 100)}%</b>
+                  <b>{Math.floor((100 * today) / goal)}%</b>
                 </div>
-                <Progress value={Math.min(goal, today.total)} total={goal} label="Mục tiêu ngày" />
-                <p>
-                  {today.total >= goal ? 'Đã đạt mục tiêu' : 'Còn ' + clock(goal - today.total)}
-                </p>
+                <Progress value={Math.min(today, goal)} total={goal} label="Mục tiêu ngày" />
               </>
             ) : (
               <p>{config.enabled ? 'Ngày nghỉ' : 'Đã tắt mục tiêu'}</p>
             )}
-            <p>
-              Tổng {clock(today.total)} · Nhập tay {clock(today.manual)}
-            </p>
-            <div className="v-row">
-              <button className="text-link" onClick={() => set('goals')}>
-                Đặt mục tiêu
-              </button>
-              <Pause />
-            </div>
+            <button className="text-link mt-3" onClick={() => show({})}>
+              + Thêm thời gian học
+            </button>
           </section>
-          <Continue />
         </div>
-        <History day={day} config={config} edit={set} />
+        <section className="paper v-panel">
+          <h2>7 ngày gần nhất</h2>
+          <div className="v-bars">
+            {days.map((r) => (
+              <div key={r.day} title={clock(r.value)}>
+                <small>{clock(r.value).slice(0, -3)}</small>
+                <span style={{ height: (100 * r.value) / max }} />
+                {r.day.slice(5).split('-').reverse().join('/')}
+              </div>
+            ))}
+          </div>
+          <div className="v-row">
+            <h2>Theo kỹ năng</h2>
+            <select
+              aria-label="Khoảng thống kê"
+              value={range}
+              onChange={(e) => pick(+e.target.value)}
+            >
+              {[1, 7, 30].map((n) => (
+                <option value={n} key={n}>
+                  {n === 1 ? 'Hôm nay' : n + ' ngày'}
+                </option>
+              ))}
+            </select>
+          </div>
+          {Object.entries(report.skills).map(([key, value]) => (
+            <div className="v-stat" key={key}>
+              <div className="v-row">
+                <span>{names[key]}</span>
+                {clock(value)}
+              </div>
+              <Progress value={value} total={report.total || 1} label={names[key]} />
+            </div>
+          ))}
+          <div className="v-row mt-4">
+            <strong>Tổng đã lưu</strong>
+            {clock(report.total)}
+          </div>
+          <h2 className="mt-6">Lịch sử phiên</h2>
+          {!report.history.length && <p className="mt-3">Chưa có phiên đã lưu trong khoảng này.</p>}
+          {report.history.map((r) => (
+            <div key={r.id} className="focus-row">
+              <div className="v-row">
+                <strong>
+                  {names[r.module]} · {clock(r.duration ?? r.endedAt - r.startedAt)}
+                </strong>
+                {(r.parts || r.source) && (
+                  <button className="text-link" onClick={() => show(r)}>
+                    Sửa
+                  </button>
+                )}
+              </div>
+              <small>
+                {r.parts
+                  ? 'Focus'
+                  : r.source
+                    ? 'Nhập tay · ' + r.source
+                    : r.passive
+                      ? 'Nghe thụ động cũ'
+                      : 'Tự động cũ'}{' '}
+                · {r.startedAt ? date(r.startedAt) : r.day}
+                {r.parts && ' – ' + date(r.endedAt)}
+              </small>
+              {r.note && <p>{r.note}</p>}
+            </div>
+          ))}
+        </section>
       </div>
       {modal === 'goals' ? (
-        <Goals close={close} config={config} />
+        <Goals config={config} close={close} />
       ) : (
-        modal && <Manual row={modal} close={close} />
+        modal &&
+        (modal.id === 'current' ? (
+          pending && <Editor row={modal} act={act} close={close} />
+        ) : modal.parts ? (
+          <Editor row={modal} close={close} />
+        ) : (
+          <Manual row={modal} close={close} />
+        ))
       )}
     </div>
   )

@@ -15,12 +15,20 @@ const session = z.looseObject({
   review: z.array(id).nullable(),
 })
 const setting = z.discriminatedUnion('id', [
+  z.object({ id: z.literal('dictationMode'), value: z.enum(['word', 'full']) }),
+  z.object({
+    id: z.literal('focusAudio'),
+    enabled: z.boolean(),
+    volume: num.max(100),
+    loop: z.boolean(),
+    kind: z.enum(['white', 'brown']),
+  }),
   z.looseObject({
     id: z.literal('clock'),
     value: z.looseObject({
-      idle: num.min(1).max(10),
+      idle: num.min(1).max(10).optional(),
       goals: z.array(num.max(1440)).length(7),
-      paused: z.boolean(),
+      paused: z.boolean().optional(),
     }),
   }),
   z.looseObject({
@@ -49,7 +57,34 @@ const setting = z.discriminatedUnion('id', [
     }),
   }),
 ])
+const stamp = num.max(8640000000000000)
+const focus = z
+  .looseObject({
+    id,
+    sessionId: id,
+    rev: id,
+    startedAt: stamp,
+    since: stamp.nullable(),
+    endedAt: stamp.optional(),
+    spans: z.array(z.tuple([stamp, stamp])),
+    duration: num.positive().optional(),
+    module: skill.optional(),
+    note: z.string().optional(),
+  })
+  .refine((r) => {
+    let cursor = r.startedAt
+    for (const [a, b] of r.spans) {
+      if (a < cursor || b < a) return false
+      cursor = b
+    }
+    if (r.since != null) return r.id === 'current' && r.since >= cursor
+    return (
+      r.endedAt === cursor &&
+      (r.id === 'current' || (r.id === r.sessionId && r.duration && r.module))
+    )
+  })
 const schemas = {
+  focus,
   lessons: z.looseObject({ id }),
   progress: session,
   partial: session,
@@ -113,8 +148,15 @@ export function snapshot() {
   )
 }
 export function checkExtensions(value) {
-  const tables = z.object(Object.fromEntries(keys.map((k) => [k, schemas[k].array()]))).parse(value)
+  const tables = z
+    .object(
+      Object.fromEntries(
+        keys.map((k) => [k, k === 'focus' ? focus.array().optional() : schemas[k].array()]),
+      ),
+    )
+    .parse(value)
   for (const k of keys) {
+    if (!tables[k]) continue
     const key = db[k].schema.primKey.keyPath
     if (new Set(tables[k].map((r) => r[key])).size !== tables[k].length)
       throw Error('Trùng ID trong ' + k)
@@ -128,6 +170,7 @@ export async function writeTables(db, names, tables, policy) {
     for (const name of names) {
       const table = db[name]
       let rows = tables[name]
+      if (!rows) continue
       if (policy === 'replace') await table.clear()
       else if (policy === 'skip') {
         const ids = new Set(await table.toCollection().primaryKeys())

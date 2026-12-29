@@ -558,3 +558,28 @@ body:has(.ear-mini) main.container-folio {
   padding: 8px 4px;
   border-bottom: 1px solid var(--border);
 }
+.ear-switch {
+  background: var(--soft);
+  border-radius: 30px;
+  padding: 4px;
+  display: inline-flex;
+}
+.ear-switch button {
+  border-radius: 25px;
+  min-height: 40px;
+  padding-inline: 14px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.ear .ear-switch button[aria-pressed='true'] {
+  background: var(--brand);
+  color: var(--paper);
+}
+.v-blanks input[aria-invalid='true'] {
+  border: 2px dashed var(--error);
+  text-decoration: underline wavy;
+}
+.v-blanks input[aria-invalid='false'] {
+  border: 2px solid var(--success);
+  color: var(--success);
+}

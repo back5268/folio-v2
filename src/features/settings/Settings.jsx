@@ -188,7 +188,8 @@ function Data() {
       <h3>Dữ liệu</h3>
       <p className="tip">
         Dữ liệu chỉ lưu trong trình duyệt này. Hãy sao lưu trước khi đổi thiết bị hoặc xóa dữ liệu
-        trang web. Tệp JSON không gồm âm thanh. Tải bản thu riêng trong lịch sử Speaking.
+        trang web. Tệp JSON không gồm âm thanh. Tải bản thu riêng trong lịch sử bản thu của
+        Listening.
       </p>
       <input type="file" ref={input} className="hidden" accept=".json" onChange={inspect} />
       <div className="row mt-3">

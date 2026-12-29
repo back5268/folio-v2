@@ -4,8 +4,8 @@ Mở `#/listening`, chọn tên bài và chế độ. Bộ [30 bài mẫu](src/c
 
 ## Luyện tập
 
-- **Nghe hiểu** có 5 câu hỏi mỗi bài mẫu. Practice cho phép nghe lại, mở transcript và nghĩa câu hỏi. Test mặc định có 2 lượt nghe. Sau khi nộp, bạn có thể nghe lại các câu bằng chứng. Vào **Ôn lỗi** để chọn nhiều bài và làm lại các câu hỏi đã sai hoặc chép câu bằng chứng.
-- **Dictation** lưu riêng ba mức Easy, Normal và Full. Hai mức đầu ẩn khoảng 30% và 60% số từ. Dùng Tab để chuyển ô. Full mặc định ẩn cả câu. Chọn gợi ý tăng dần hoặc **Hiện đáp án** để xem lời thoại, bản dịch và bảng lỗi. Chạm từ để tra nghĩa hoặc nghe lại từ mẫu. Nhãn lỗi chỉ là gợi ý dựa trên khác biệt văn bản.
+- **Dictation** ghi nhớ lựa chọn gần nhất. **Chép từ** phát cả câu và để trống một hoặc hai từ. Dùng Tab để đổi ô, Enter để kiểm tra, Ctrl + Space để nghe lại. Điểm chỉ tính theo các ô trống. Có thể sửa từng ô trước khi xem câu hoàn chỉnh. **Chép cả câu** ẩn lời thoại, đối chiếu toàn câu và cho phép tra nghĩa từng từ. Cả hai đều có gợi ý và nút hiện đáp án. Kết quả được lưu riêng, bao gồm cả lịch sử Easy và Normal cũ.
+- **Q&A** dùng câu hỏi có sẵn trong bài. Bấm **Nghe câu hỏi**, suy nghĩ rồi tự bắt đầu và dừng thu. Mở phần câu hỏi hoặc gợi ý khi cần. Folio lưu thứ tự sau khi trộn và câu đang chọn. Câu trả lời tự do không được chấm theo mẫu.
 - **Nghe toàn bài**. Bật hoặc tắt lời tiếng Anh và bản dịch riêng rẽ. Chạm một câu để nghe từ đó. Chọn lặp câu hoặc lặp bài nếu cần.
 - **Shadowing** cho phép nghe rồi nhắc lại, nói đồng thời với mẫu hoặc nghe, ghi và so sánh. Nên đeo tai nghe khi nói đồng thời. Chế độ này bỏ qua đối chiếu transcript để tránh lẫn giọng mẫu.
 - **Role Play**. Với hội thoại, chọn vai và mức Guided hoặc Independent. Ở lượt của bạn, Folio chờ tới khi bạn bấm **Tiếp tục**. Bạn có thể nghe lại người đối thoại hoặc yêu cầu câu mẫu. Bạn có thể ghi âm từng lượt, phát lại hội thoại xen kẽ mẫu và bản thu, rồi lưu phiên để nghe lại.
@@ -23,7 +23,7 @@ Trình duyệt và bộ gõ có thể giữ một số tổ hợp phím. Các n�
 
 ## Luyện nói
 
-Vào `#/speaking`, chọn chế độ, lọc theo trình độ, chủ đề và tình trạng học. Chọn bộ bài hoặc bấm **Ngẫu nhiên**. Read Aloud dùng từng câu hoặc cả bài nghe và nhận đoạn tự nhập. Chọn Recall để ẩn bài. Quick Response dùng chung 150 câu hỏi của Listening. Thời gian tùy chọn tính từ cuối câu hỏi đến lúc bắt đầu ghi âm. Chế độ luyện dịch có 100 câu. Với 20 chủ đề nói, thời lượng chỉ để nhắc. 30 câu phỏng vấn có ví dụ hư cấu và chế độ phỏng vấn thử.
+Chọn **Đọc đoạn tự nhập** trong Listening. Nhập một câu, một đoạn hoặc hội thoại với mỗi lượt trên một dòng, chẳng hạn `Mia: Good morning!`. **Luyện ngay** giữ nội dung trong phiên của tab hiện tại. **Lưu vào thư viện** thêm một bài cá nhân. Chọn cả đoạn hoặc từng câu để nghe mẫu và thu âm. Bỏ chọn Transcript nếu muốn ẩn văn bản. Có thể chuyển sang Shadowing hoặc Dictation để luyện tiếp.
 
 Mở **Cài đặt → Microphone và bản thu** trên HTTPS hoặc localhost để chọn ngôn ngữ, thiết bị sau khi cấp quyền, cách lưu và thử mic. Bấm **Bắt đầu thu âm**, cho phép trình duyệt dùng mic rồi bấm **Dừng thu** khi xong. Nhận diện có thể dùng dịch vụ trực tuyến của trình duyệt, nghe sai hoặc ngắt khi im lặng. Có thể tắt nhận diện. Ghi âm hoạt động độc lập. Chỉ đối chiếu văn bản khi đọc theo mẫu, không đánh giá phát âm. Nút **Compare** phát mẫu và bản thu cách nhau 0,7 giây.
 
@@ -48,7 +48,7 @@ Khi chỉnh sửa, giữ nguyên ID của bài và câu. Câu giữ nguyên ID, 
 
 Xem [JSON Schema 2020-12](listening.schema.json). Tệp có `schemaVersion` bằng 1 hoặc 2 và mảng `lessons` có ít nhất một bài. Mỗi bài cần `id`, `title`, `level`, `topic`, `type` và `sentences`.
 
-Chọn gói Listening, Speaking hoặc Combined khi tạo prompt. Có thể dùng `type` bằng `speaking` cho bộ riêng, với `sentences` rỗng và ít nhất một mảng bài nói có dữ liệu. [Ví dụ Speaking](src/content/speaking.json) gồm `sentencePractice`, `speakingTopics` và `interviewQuestions`. [Ví dụ kết hợp](src/content/listening.json) gồm `comprehensionQuestions` và `speakingQuestions`. ID bằng chứng phải trỏ đến câu trong cùng bài. Với trắc nghiệm, `correctOptionId` phải trỏ đến lựa chọn hợp lệ. Đúng sai dùng `correct` dạng boolean và câu trả lời ngắn dùng `acceptedAnswers`.
+Prompt mặc định tạo bài nghe và số câu Q&A đã chọn trong `speakingQuestions`. Trường tùy chọn `targetWords` trong mỗi câu chỉ định một hoặc hai từ khác nhau có trong câu để luyện chép. Câu ngắn chỉ ẩn một từ. File cũ có `comprehensionQuestions` và các mảng luyện nói vẫn được chấp nhận. Các bộ riêng có `type` bằng `speaking` vẫn được sao lưu và tạm ẩn khỏi thư viện.
 
 ```json
 {
@@ -98,9 +98,9 @@ Chọn gói Listening, Speaking hoặc Combined khi tạo prompt. Có thể dùn
 
 ## Điểm và dữ liệu cá nhân
 
-Folio căn chỉnh theo từ sau chuẩn hóa. Mỗi lần thêm, thiếu hoặc thay một từ tính một lỗi. Điểm bằng `max(0, 1 − số lỗi / số từ chuẩn) × 100`. Nếu có nhiều đáp án, dùng cách khớp tốt nhất. Điểm trung bình dùng toàn bộ số câu, câu chưa chép tính 0%. Lần đầu được lưu riêng trước khi sửa. Câu đã xem đáp án, bỏ qua hoặc dùng gợi ý đi vào danh sách ôn. Lượt ôn giữ nguyên điểm lượt chính. Nghe thụ động không tính là chép đúng. Thời gian thực hành là ước tính khi trang hiển thị và có tương tác gần đây.
+Folio căn chỉnh theo từ sau chuẩn hóa. Mỗi lần thêm, thiếu hoặc thay một từ tính một lỗi. Điểm bằng `max(0, 1 − số lỗi / số từ chuẩn) × 100`. Nếu có nhiều đáp án, dùng cách khớp tốt nhất. Điểm trung bình dùng toàn bộ số câu, câu chưa chép tính 0%. Lần đầu được lưu riêng trước khi sửa. Câu đã xem đáp án, bỏ qua hoặc dùng gợi ý đi vào danh sách ôn. Lượt ôn giữ nguyên điểm lượt chính. Nghe thụ động không tính là chép đúng. Để tính giờ học, hãy chủ động bắt đầu và lưu phiên Focus.
 
-Kho `folio-listening` dùng Dexie v2. Bài mẫu đi cùng bản dựng và giữ nguyên ID 12 bài cũ. Sao lưu chung trong Cài đặt bao gồm tiến độ nghe, bài nhập, đánh dấu, lịch sử nói, cài đặt và thời gian. JSON không chứa Blob âm thanh. Giữ tệp MP3 hoặc WAV gốc và tải bản thu riêng.
+Kho `folio-listening` dùng IndexedDB phiên bản 3 qua Dexie. Bản nâng cấp thêm bảng `focus`, giữ lại các bảng cũ và ID của 30 bài mẫu. Sao lưu chung trong Cài đặt bao gồm tiến độ nghe, bài nhập, đánh dấu, lịch sử nói, cài đặt và thời gian. JSON không chứa Blob âm thanh. Giữ tệp MP3 hoặc WAV gốc và tải bản thu riêng.
 
 ## Phát triển
 

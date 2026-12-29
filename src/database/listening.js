@@ -19,3 +19,5 @@ listeningDB.version(2).stores({
   speaking: 'id,at,sessionId,item',
   recordings: 'id,item',
 })
+// The singleton "current" and committed sessions share a transactional store.
+listeningDB.version(3).stores({ focus: 'id,startedAt' })

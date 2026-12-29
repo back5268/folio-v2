@@ -10,7 +10,7 @@ import { recognize } from '../services/speaking/capture'
 import { seeds, readLibrary } from '../services/listening/repository'
 import { validateBook, asJson } from '../services/listening/exchange'
 import { mask, baseForms, classifyError, gradeQuestion } from '../services/listening/analysis'
-import { score } from '../services/listening/scoring'
+import { score, gradeSlots } from '../services/listening/scoring'
 import { newSession, practice } from '../services/listening/progress'
 import speaking from '../content/speaking.json'
 test('the 30 bilingual texts and all evidence references, answers and prompts round-trip', async () => {
@@ -67,10 +67,66 @@ test('error labels require evidence and hidden slots are stable', () => {
       .filter((d) => d.type !== 'correct')
       .map((d) => classifyError(d, [{ en: 'programmer', part: 'noun' }])),
   ).toEqual(['Chính tả', 'Khác giới từ'])
-  expect(mask(sentence, 'easy').hidden).toHaveLength(2)
-  expect(mask(sentence, 'normal').hidden).toHaveLength(4)
-  expect(mask(sentence, 'normal')).toEqual(mask({ ...sentence }, 'normal'))
+  expect(mask(sentence).hidden).toHaveLength(2)
+  expect(mask(sentence)).toEqual(mask({ ...sentence }))
+  expect(mask({ text: 'We went home.' }).hidden).toHaveLength(1)
+  const sample = {
+    text: 'I usually spend an hour learning English.',
+    targetWords: ['spend', 'learning'],
+  }
+  expect(mask(sample).hidden).toEqual([2, 5])
+  expect(gradeSlots(sample.targetWords, ['spend', ''])).toMatchObject({
+    accuracy: 50,
+    correct: false,
+  })
+  expect(gradeSlots(sample.targetWords, ['spend learning', ''])).toMatchObject({
+    accuracy: 0,
+    correct: false,
+  })
+  expect(gradeSlots(sample.targetWords, ['Spend', 'learning'])).toMatchObject({
+    accuracy: 100,
+    correct: true,
+  })
   expect(baseForms('running', [{ en: 'run', part: 'verb' }])).toEqual(['run'])
+})
+test('Word uses one or two slots across the library and retains first-attempt errors', () => {
+  for (const l of seeds)
+    for (const sentence of l.sentences) {
+      const result = mask(sentence)
+      expect(result.hidden.length).toBe(result.list.length < 6 ? 1 : 2)
+    }
+  const lesson = seeds[0]
+  const sentence = { ...lesson.sentences[0], slots: ['spend', 'learning'] }
+  let s = newSession(lesson)
+  for (const [action, value] of [
+    ['listen'],
+    ['hint', 's'],
+    ['blanks', ['spend', 'learn']],
+    ['check'],
+    ['listen'],
+    ['blanks', ['spend', 'learning']],
+    ['check'],
+  ])
+    s = practice(s, sentence, action, value)
+  expect(s.records[sentence.id]).toMatchObject({
+    firstAttemptAccuracy: 50,
+    latestAccuracy: 100,
+    reviewWords: ['learning'],
+    attemptCount: 2,
+    listenCount: 2,
+    hintUsed: true,
+    completed: true,
+  })
+  const book = {
+    schemaVersion: 2,
+    lessons: [
+      {
+        ...lesson,
+        sentences: lesson.sentences.map((s, i) => (i ? s : { ...s, targetWords: ['unrelated'] })),
+      },
+    ],
+  }
+  expect(() => validateBook(book)).toThrow(/targetWords/)
 })
 test('silence restarts recognition without double append, stale results or retry after errors', () => {
   vi.useFakeTimers()
@@ -131,7 +187,36 @@ test('upgrade v1 in place and restore V2 or V3 backups with skip/update policies
   const manual = { id: 'm', module: 'speaking', day: '2026-12-29', source: 'BBC', duration: 60000 }
   await listeningDB.manual.put(manual)
   await listeningDB.recordings.put({ id: 'a', blob: new Blob(['a']) })
+  const oldPartial = { ...session, lessonId: l.id + ':easy' }
+  const oldQuiz = { id: 'quiz', lessonId: l.id, at: 1, wrong: [], answers: {} }
+  const oldSpeech = {
+    id: 'a',
+    item: 'a',
+    lessonId: l.id,
+    questionId: 'q',
+    sessionId: 's',
+    type: 'quick',
+    topic: 'test',
+    at: 1,
+    duration: 10,
+    transcript: 'Hello.',
+  }
+  await listeningDB.partial.put(oldPartial)
+  await listeningDB.comprehension.put(oldQuiz)
+  await listeningDB.speaking.put(oldSpeech)
+  const draft = { id: 'current', rev: 'r', sessionId: 'f', startedAt: 1, since: 1, spans: [] }
+  await listeningDB.focus.put(draft)
   const data = JSON.parse(JSON.stringify(await backup()))
+  const legacy = structuredClone(data)
+  delete legacy.extensions.focus
+  await restore(legacy, 'replace')
+  expect(await listeningDB.focus.get('current')).toEqual(draft)
+  await listeningDB.focus.clear()
+  await restore(data, 'replace')
+  expect(await listeningDB.focus.get('current')).toEqual(draft)
+  expect(await listeningDB.partial.get(oldPartial.lessonId)).toEqual(oldPartial)
+  expect(await listeningDB.comprehension.get('quiz')).toEqual(oldQuiz)
+  expect(await listeningDB.speaking.get('a')).toEqual(oldSpeech)
   expect(data.extensions.recordings).toBeUndefined()
   await listeningDB.manual.put({ ...manual, duration: 120000 })
   await restore(data, 'skip')

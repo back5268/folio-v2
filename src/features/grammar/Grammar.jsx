@@ -1,5 +1,3 @@
-import { listeningDB } from '../../database/listening'
-import { logEvent } from '../dashboard/tracking'
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronDown, List } from 'lucide-react'
@@ -162,14 +160,6 @@ export default function Grammar() {
   const [modal, show] = useState(false)
   const [active, setActive] = useState(groups[0].id)
   const tools = useRef(null)
-  useEffect(() => {
-    if (!active.startsWith('topic-')) return
-    const t = setTimeout(() => {
-      listeningDB.settings.put({ id: 'lastGrammar', topic: active })
-      logEvent('grammar', { topic: active })
-    }, 700)
-    return () => clearTimeout(t)
-  }, [active])
   useEffect(() => {
     if (!target) return
     // A cold load can change the height of every preceding table when fonts arrive.

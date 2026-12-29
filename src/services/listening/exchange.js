@@ -1,3 +1,4 @@
+import { words } from './normalize.js'
 import { bookModel, jsonSchema } from './model.js'
 export function validateBook(value) {
   const parsed = bookModel.safeParse(value)
@@ -46,6 +47,14 @@ export function validateBook(value) {
     const sentences = lesson.sentences.map((s, j) => {
       if (Object.hasOwn(Object.prototype, s.id)) fail('ID câu dành riêng cho hệ thống.', j)
       if (ids.has(s.id)) fail('Trùng ID ' + s.id, j)
+      if (s.targetWords) {
+        const targets = s.targetWords.map((w) => words(w))
+        if (
+          targets.some((t) => t.length !== 1 || !words(s.text).includes(t[0])) ||
+          new Set(targets.flat()).size !== targets.length
+        )
+          fail('targetWords cần chứa các từ riêng biệt có trong câu.', j)
+      }
       ids.add(s.id)
       const speakerId = s.speakerId ?? (speakers.length === 1 ? speakers[0].id : null)
       if (!speakerIds.has(speakerId)) fail('speakerId không tồn tại.', j)
@@ -110,32 +119,17 @@ export function download(lessons, name = 'folio-listening') {
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
-export function promptFor({
-  topic,
-  level,
-  type,
-  count,
-  people,
-  amount,
-  kind,
-  comprehensionQuestions,
-  speakingQuestions,
-  sentencePractice,
-  speakingTopics,
-  interviewQuestions,
-}) {
-  const listening = kind !== 'Speaking',
-    speaking = kind !== 'Listening'
-  const counts = {
-    comprehensionQuestions: listening ? +comprehensionQuestions : 0,
-    speakingQuestions: +speakingQuestions,
-    sentencePractice: speaking ? +sentencePractice : 0,
-    speakingTopics: speaking ? +speakingTopics : 0,
-    interviewQuestions: speaking ? +interviewQuestions : 0,
-  }
-  if (!listening && !Object.values(counts).some(Boolean))
-    throw Error('Chọn ít nhất một nội dung Speaking.')
-  return `Viết ${amount} bài ${kind} tiếng Anh nguyên bản về ${topic}, đúng CEFR ${level}, type=${listening ? type : 'speaking'}. schemaVersion=2. ${listening ? `Mỗi bài có đúng ${count} câu/lượt lời ngắn tự nhiên, ${people} nhân vật đều có lời thoại. speakerId trỏ tới speakers. Mỗi câu có lời nói tiếng Anh và translation tiếng Việt. Không gắn audio hay timestamp. Câu nghe hiểu phải có evidenceSentenceIds tồn tại, giải thích tiếng Việt, multiple-choice có options và correctOptionId, true-false có correct boolean, short-answer có acceptedAnswers. ` : 'Để sentences rỗng, bỏ speakers và evidenceSentenceIds.'}
- Số lượng mỗi mảng trong mỗi bài ${JSON.stringify(counts)}. ID duy nhất, không trùng. Dịch đầy đủ sang tiếng Việt, có từ khóa, gợi ý cấu trúc. Q&A và phỏng vấn có hai sampleAnswers song ngữ ngắn và mở rộng. Bài nói có 4-6 câu gợi ý, dàn ý, bài mẫu song ngữ 50-100 từ. Chỉ trả JSON hợp lệ theo schema, không Markdown, không giải thích ngoài JSON.
-${JSON.stringify(jsonSchema())}`
+export function promptFor({ topic, level, type, count, people, amount, speakingQuestions }) {
+  const schema = jsonSchema()
+  const fields = schema.properties.lessons.items.properties
+  for (const field of [
+    'comprehensionQuestions',
+    'sentencePractice',
+    'speakingTopics',
+    'interviewQuestions',
+  ])
+    delete fields[field]
+  fields.type.enum = fields.type.enum.filter((t) => t !== 'speaking')
+  return `Viết ${amount} bài nghe tiếng Anh nguyên bản về ${topic}, đúng CEFR ${level}, type=${type}. schemaVersion=2. Mỗi bài có đúng ${count} câu/lượt lời ngắn tự nhiên, ${people} nhân vật đều có lời thoại. speakerId trỏ tới speakers. Mỗi câu có lời nói tiếng Anh và translation tiếng Việt. Không gắn audio hay timestamp. ID duy nhất. ${+speakingQuestions ? 'Tạo ' + speakingQuestions + ' câu Q&A trong speakingQuestions kèm nghĩa tiếng Việt, từ khóa, gợi ý cấu trúc và hai sampleAnswers song ngữ.' : 'Bỏ qua speakingQuestions.'} Chỉ trả JSON hợp lệ theo schema, không Markdown.
+${JSON.stringify(schema)}`
 }

@@ -1,4 +1,4 @@
-import { score } from './scoring.js'
+import { score, gradeSlots } from './scoring.js'
 export function newSession(lesson) {
   return {
     lessonId: lesson.id,
@@ -55,6 +55,7 @@ export function updateRecord(r, sentence, action, value, equivalents) {
       break
     case 'blanks':
       row.blanks = value
+      row.slotResults = null
       row.draft = value.join(' ')
       break
     case 'input':
@@ -69,11 +70,25 @@ export function updateRecord(r, sentence, action, value, equivalents) {
       row.needsReview = true
       break
     case 'reveal':
+      if (sentence.slots) row.reviewWords = sentence.slots
       row.answerRevealed = true
       row.needsReview = true
       break
     case 'check': {
-      const result = score(sentence, row.draft, equivalents)
+      const result = sentence.slots
+        ? gradeSlots(sentence.slots, row.blanks, equivalents)
+        : score(sentence, row.draft, equivalents)
+      if (sentence.slots) {
+        row.slotResults = result.diff.map((r) => r.type === 'correct')
+        row.checkedBlanks = row.blanks
+        if (!row.attemptCount) row.firstBlanks = row.blanks
+        row.reviewWords = [
+          ...new Set([
+            ...(row.reviewWords ?? []),
+            ...result.diff.filter((r) => r.type !== 'correct').map((r) => r.expected),
+          ]),
+        ]
+      }
       if (!row.attemptCount) {
         row.firstAnswer = row.draft
         row.firstAttemptAccuracy = result.accuracy
@@ -156,7 +171,12 @@ export function reconcile(session, before, after) {
     const r = session.records[s.id]
     if (!r) continue
     const old = previous.get(s.id)
-    if (old?.text !== s.text || old.speakerId !== s.speakerId) {
+    if (
+      old?.text !== s.text ||
+      old.speakerId !== s.speakerId ||
+      (session.lessonId.endsWith(':word') &&
+        JSON.stringify(old.targetWords) !== JSON.stringify(s.targetWords))
+    ) {
       records[s.id] = { ...emptyRecord(session, s.id), needsReview: true }
       changed = true
     } else records[s.id] = r

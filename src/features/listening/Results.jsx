@@ -4,7 +4,6 @@ export function Results({ lesson, study }) {
   const { session, retry, restart, back } = study
   const result = stats(lesson, session)
   const pct = (n) => Math.round(n) + '%'
-  const seconds = Math.floor(session.elapsed / 1000)
   const metrics = [
     ['Tổng số câu', result.total],
     ['Đúng ngay lần đầu', result.first],
@@ -15,7 +14,6 @@ export function Results({ lesson, study }) {
     ['Dùng gợi ý', result.hints],
     ['Xem đáp án', result.revealed],
     ['Cần ôn lại', result.review.length],
-    ['Thời gian luyện', Math.floor(seconds / 60) + ' phút ' + (seconds % 60) + ' giây'],
   ]
   return (
     <section className="paper ear-panel ear-stack">

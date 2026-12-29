@@ -26,12 +26,7 @@ function Generator() {
     count: 12,
     people: 2,
     amount: 1,
-    kind: 'Combined',
-    comprehensionQuestions: 5,
     speakingQuestions: 5,
-    sentencePractice: 5,
-    speakingTopics: 1,
-    interviewQuestions: 3,
   })
   function field(key) {
     return {
@@ -59,14 +54,6 @@ function Generator() {
       >
         <div className="ear-fields">
           <label>
-            Gói bài
-            <select {...field('kind')}>
-              <option>Listening</option>
-              <option>Speaking</option>
-              <option>Combined</option>
-            </select>
-          </label>
-          <label>
             Chủ đề
             <input required {...field('topic')} />
           </label>
@@ -78,54 +65,38 @@ function Generator() {
               ))}
             </select>
           </label>
-          {params.kind !== 'Speaking' && (
-            <>
-              <label>
-                Loại bài
-                <select {...field('type')}>
-                  {types.map((l) => (
-                    <option key={l}>{l}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Số câu
-                <input
-                  required
-                  type="number"
-                  min={params.type === 'dialogue' ? 2 : 1}
-                  max="1000"
-                  {...field('count')}
-                />
-              </label>
-              <label>
-                Số nhân vật
-                <input
-                  required
-                  type="number"
-                  min={params.type === 'dialogue' ? 2 : 1}
-                  max={Math.min(+params.count, 20)}
-                  {...field('people')}
-                />
-              </label>
-            </>
-          )}
-          {Object.entries({
-            ...(params.kind !== 'Speaking' ? { comprehensionQuestions: 'Câu nghe hiểu' } : {}),
-            speakingQuestions: 'Câu phản xạ',
-            ...(params.kind !== 'Listening'
-              ? {
-                  sentencePractice: 'Câu dịch Việt → Anh',
-                  speakingTopics: 'Bài nói theo chủ đề',
-                  interviewQuestions: 'Câu phỏng vấn',
-                }
-              : {}),
-          }).map(([k, label]) => (
-            <label key={k}>
-              {label}
-              <input type="number" required min="0" max="100" {...field(k)} />
-            </label>
-          ))}
+          <label>
+            Loại bài
+            <select {...field('type')}>
+              {types.map((l) => (
+                <option key={l}>{l}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Số câu
+            <input
+              required
+              type="number"
+              min={params.type === 'dialogue' ? 2 : 1}
+              max="1000"
+              {...field('count')}
+            />
+          </label>
+          <label>
+            Số nhân vật
+            <input
+              required
+              type="number"
+              min={params.type === 'dialogue' ? 2 : 1}
+              max={Math.min(+params.count, 20)}
+              {...field('people')}
+            />
+          </label>
+          <label>
+            Số câu Q&amp;A
+            <input type="number" required min="0" max="100" {...field('speakingQuestions')} />
+          </label>
           <label>
             Số bài
             <input required type="number" min="1" max="100" {...field('amount')} />
@@ -295,14 +266,7 @@ export default function ImportDialog({ lessons, close, edit, create }) {
                 <strong>{lesson.title}</strong>
                 <p>
                   {lesson.level} · {lesson.type} · {lesson.sentences.length} câu ·{' '}
-                  {lesson.comprehensionQuestions?.length ?? 0} nghe hiểu ·{' '}
-                  {[
-                    'speakingQuestions',
-                    'sentencePractice',
-                    'speakingTopics',
-                    'interviewQuestions',
-                  ].reduce((sum, key) => sum + (lesson[key]?.length ?? 0), 0)}{' '}
-                  mục nói
+                  {lesson.speakingQuestions?.length ?? 0} câu Q&amp;A
                 </p>
                 <small>
                   {lesson.sentences[0]?.text ??

@@ -17,13 +17,15 @@ export async function readLibrary(id) {
       marks: new Map([[id, marks]]),
     }
   }
-  const [custom, progress, marks] = await Promise.all([
+  const [custom, progress, marks, word] = await Promise.all([
     db.lessons.toArray(),
     db.progress.toArray(),
     db.marks.toArray(),
+    db.partial.filter((r) => r.lessonId.endsWith(':word')).toArray(),
   ])
   return {
     lessons: [...seeds, ...custom],
+    word: new Map(word.map((r) => [r.lessonId, r])),
     progress: new Map(progress.map((r) => [r.lessonId, r])),
     marks: new Map(marks.map((r) => [r.lessonId, r])),
   }
@@ -48,7 +50,7 @@ export async function resetLesson(id, remove = false) {
   await db.transaction('rw', db.tables, async () => {
     await archive(await db.progress.get(id))
     await db.progress.delete(id)
-    for (const level of ['easy', 'normal']) {
+    for (const level of ['easy', 'normal', 'word']) {
       const key = id + ':' + level
       await archive(await db.partial.get(key))
       await db.partial.delete(key)
@@ -90,7 +92,7 @@ export async function commitImport(plan, files = new Map()) {
       if (current) {
         if (current.type !== 'speaking' && lesson.type === 'speaking')
           throw Error('Hãy tạo bản sao để giữ bài nghe hiện tại.')
-        for (const level of ['easy', 'normal']) {
+        for (const level of ['easy', 'normal', 'word']) {
           const saved = await db.partial.get(id + ':' + level)
           if (saved) {
             await archive(saved)

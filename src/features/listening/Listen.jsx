@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { usePosition } from './usePosition'
 import Recorder from '../speaking/Recorder'
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Heart } from 'lucide-react'
@@ -9,13 +10,17 @@ import { AudioControls } from './AudioControls'
 import { engine, optionsFor, usePlayback } from './playback'
 
 export default function Listen({ lesson, shadow, marks }) {
+  const [params, setParams] = useSearchParams()
+  const [busy, setBusy] = useState(false)
   const lines = lesson.sentences
   const key = shadow ? 'shadowing' : 'listen'
-  const [index, setIndex] = useState(() =>
-    Math.max(
-      0,
-      lines.findIndex((s) => s.id === marks?.[key]),
-    ),
+  const [current, selectLine] = usePosition(lesson.id, key, () => {
+    const id = params.get('item') ?? marks?.[key]
+    return lines.find((l) => l.id === id)?.id ?? lines[0].id
+  })
+  const index = Math.max(
+    0,
+    lines.findIndex((l) => l.id === current),
   )
   const [english, en] = useState(shadow),
     [vietnamese, vi] = useState(false)
@@ -37,8 +42,8 @@ export default function Listen({ lesson, shadow, marks }) {
   const speaking = shadow && options.style === 'repeat'
   const save = (patch) => saveMark(lesson.id, patch).catch(onFailure)
   function select(i) {
-    setIndex(i)
-    save({ [key]: lines[i].id, lastMode: key })
+    if (params.has('item')) setParams({}, { replace: true })
+    selectLine(lines[i].id)
   }
   function stop() {
     engine.stop()
@@ -53,6 +58,7 @@ export default function Listen({ lesson, shadow, marks }) {
     stop()
     select(i)
     engine.play('lesson', lesson, lines[i], optionsFor(lesson), (duration) => {
+      mark({ heard: true }, lines[i].id)
       const again = options.loop === 'sentence' || (shadow && n < options.times)
       const next = again ? i : i + 1 < lines.length ? i + 1 : options.loop === 'lesson' ? 0 : null
       const resume = () => {
@@ -92,11 +98,11 @@ export default function Listen({ lesson, shadow, marks }) {
     }
   }, [index, english, vietnamese])
   const flag = marks?.sentences?.[line.id] ?? {}
-  const mark = (patch) =>
+  const mark = (patch, id = line.id) =>
     save((previous) => ({
       sentences: {
         ...previous?.sentences,
-        [line.id]: { ...previous?.sentences?.[line.id], ...patch },
+        [id]: { ...previous?.sentences?.[id], ...patch },
       },
     }))
   return (
@@ -104,6 +110,7 @@ export default function Listen({ lesson, shadow, marks }) {
       {shadow && (
         <select
           aria-label="Cách luyện nói"
+          disabled={busy}
           value={options.style}
           onChange={(e) => change({ style: e.target.value })}
         >
@@ -113,7 +120,7 @@ export default function Listen({ lesson, shadow, marks }) {
         </select>
       )}
       <div className="ear-split">
-        <IconButton label="Câu trước" disabled={!index} onClick={() => move(index - 1)}>
+        <IconButton label="Câu trước" disabled={!index || busy} onClick={() => move(index - 1)}>
           <ChevronLeft />
         </IconButton>
         <strong>
@@ -122,19 +129,49 @@ export default function Listen({ lesson, shadow, marks }) {
         </strong>
         <IconButton
           label="Câu tiếp theo"
-          disabled={index === lines.length - 1}
+          disabled={busy || index === lines.length - 1}
           onClick={() => move(index + 1)}
         >
           <ChevronRight />
         </IconButton>
       </div>
       <AudioControls
+        blocked={busy}
         play={() => play()}
         lesson={lesson}
         label={shadow ? 'Phát câu' : 'Phát toàn bài'}
         stop={stop}
       />
-      {waiting && (
+      {shadow && (
+        <>
+          {options.style === 'shadow' && (
+            <small>
+              Dùng tai nghe để tránh thu lẫn giọng mẫu. Khi thu đồng thời, Folio không tính độ khớp.
+            </small>
+          )}
+          <Recorder
+            onBusy={setBusy}
+            onSaved={() => mark({ recorded: true })}
+            key={line.id + options.style}
+            simultaneous={options.style === 'shadow'}
+            match={options.style !== 'shadow'}
+            info={{
+              sessionId,
+              lessonId: lesson.id,
+              questionId: line.id,
+              type: 'shadowing',
+              topic: lesson.topic,
+              item: 'shadowing:' + lesson.id + ':' + line.id,
+              reference: line.text,
+            }}
+            model={Array.from({ length: options.style === 'shadow' ? +options.times : 1 }, () => ({
+              lesson,
+              sentence: line,
+            }))}
+          />
+        </>
+      )}
+      {waiting && !busy && (
         <button className="btn" onClick={() => pending.current?.()}>
           Tiếp tục
         </button>
@@ -217,6 +254,7 @@ export default function Listen({ lesson, shadow, marks }) {
                 key={s.id}
                 ref={i === index ? selected : null}
                 aria-current={i === index ? 'step' : undefined}
+                disabled={busy}
                 onClick={() => play(i)}
               >
                 {lesson.type === 'dialogue' && <strong>{character(s).name}</strong>}
@@ -231,38 +269,15 @@ export default function Listen({ lesson, shadow, marks }) {
       )}
       <div className="ear-row">
         {['dictation', ...(!shadow ? ['shadowing'] : [])].map((m) => (
-          <Link key={m} className="text-link" to={'/listening/' + lesson.id + '/' + m}>
+          <Link
+            key={m}
+            className="text-link"
+            to={'/listening/' + lesson.id + '/' + m + '?item=' + line.id}
+          >
             {m === 'dictation' ? 'Dictation' : 'Shadowing'}
           </Link>
         ))}
       </div>
-      {shadow && (
-        <>
-          {options.style === 'shadow' && (
-            <small>
-              Dùng tai nghe để tránh thu lẫn giọng mẫu. Khi thu đồng thời, Folio không tính độ khớp.
-            </small>
-          )}
-          <Recorder
-            key={line.id + options.style}
-            simultaneous={options.style === 'shadow'}
-            match={options.style !== 'shadow'}
-            info={{
-              sessionId,
-              lessonId: lesson.id,
-              questionId: line.id,
-              type: 'shadowing',
-              topic: lesson.topic,
-              item: 'shadowing:' + lesson.id + ':' + line.id,
-              reference: line.text,
-            }}
-            model={Array.from({ length: options.style === 'shadow' ? +options.times : 1 }, () => ({
-              lesson,
-              sentence: line,
-            }))}
-          />
-        </>
-      )}
       {shadow && (
         <div className="ear-row">
           <button

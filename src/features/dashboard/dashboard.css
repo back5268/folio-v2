@@ -96,19 +96,19 @@
   font-size: 0.8rem;
   margin-bottom: 8px;
 }
-.v-bars button {
+.v-bars > div {
   display: grid;
   justify-items: center;
   gap: 5px;
-  min-width: 48px;
+  min-width: 0;
 }
 .v-bars span {
   width: 22px;
   background: var(--brand);
   border-radius: 5px 5px 1px 1px;
 }
-.v-bars button[aria-pressed='true'] span,
-.v-bars button:hover span {
+
+.v-bars div:hover span {
   background: var(--success);
   outline: 3px solid var(--tint);
 }
@@ -149,7 +149,7 @@
 }
 @media (max-width: 740px) {
   .head-inner nav {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0;
     padding-inline: 2px;
   }
@@ -167,5 +167,59 @@
   }
   .logo {
     font-size: 1.6rem;
+  }
+}
+.v-bars {
+  justify-content: space-between;
+  font-size: clamp(0.7rem, 2.7vw, 0.86rem);
+  margin-block: 1rem 1.8rem;
+  min-height: 10rem;
+  font-variant-numeric: tabular-nums;
+  gap: 3px;
+}
+.focus-total {
+  display: block;
+  font-size: 2rem;
+  margin-block: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.focus-actions {
+  justify-content: flex-start;
+  gap: 18px;
+}
+.focus-actions .btn {
+  background: var(--paper);
+  color: var(--brand);
+  min-width: 8rem;
+}
+.focus-audio {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  font-size: 0.92rem;
+}
+.focus-audio select {
+  color: var(--ink);
+  background: var(--paper);
+}
+.focus-audio input[type='range'] {
+  min-width: 80px;
+  flex: 1;
+  max-width: 160px;
+}
+.focus-audio input {
+  accent-color: var(--accent);
+}
+.focus-row {
+  border-top: 1px solid var(--border);
+  padding-block: 13px;
+  margin-top: 8px;
+}
+@media (max-width: 380px) {
+  .v-bars {
+    font-size: 0.65rem;
+  }
+  .v-time {
+    font-size: 2.2rem;
   }
 }

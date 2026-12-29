@@ -1,5 +1,5 @@
 import { useLayoutEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { ChevronRight } from 'lucide-react'
 import { BackLink, Empty, Loading } from '../../components/UI'
@@ -9,22 +9,28 @@ import { stopPlaylist } from './playlistController'
 import { AudioSettings } from './AudioControls'
 import Library, { Details } from './Library'
 import Dictation, { Review } from './Review'
-import Comprehension from './Comprehension'
+import Practice from '../speaking/Practice'
+import History from '../speaking/History'
+import { validateBook } from '../../services/listening/exchange'
 import Listen from './Listen'
 import RolePlay from './RolePlay'
 import './listening.css'
 const modes = [
-  ['comprehension', 'Nghe hiểu', 'Nghe và trả lời câu hỏi'],
-  ['quick', 'Quick Response', 'Nghe câu hỏi và trả lời bằng lời'],
-  ['dictation', 'Dictation', 'Nghe và chép chính tả'],
   ['listen', 'Nghe toàn bài', 'Nghe liên tục, tùy chọn phụ đề'],
+  ['dictation', 'Dictation', 'Chép từ hoặc chép cả câu'],
   ['shadowing', 'Shadowing', 'Nói theo từng câu hoặc nói bám theo'],
   ['role-play', 'Role Play', 'Đóng vai một nhân vật trong hội thoại'],
+  ['quick', 'Q&A', 'Nghe câu hỏi và tự trả lời'],
 ]
 async function load(id) {
   try {
     await initOptions()
-    return await readLibrary(id)
+    const data = await readLibrary(id)
+    if (id?.startsWith('text-') && !data.lessons.length) {
+      const text = sessionStorage.getItem('folio:' + id)
+      if (text) data.lessons = validateBook({ schemaVersion: 2, lessons: [JSON.parse(text)] })
+    }
+    return data
   } catch (e) {
     return { error: e.message }
   }
@@ -32,7 +38,7 @@ async function load(id) {
 export default function Listening() {
   const { lessonId, mode } = useParams()
   const data = useLiveQuery(
-    async () => load(lessonId === 'review' && mode === 'session' ? undefined : lessonId),
+    async () => load(['session', 'history'].includes(mode) ? undefined : lessonId),
     [lessonId, mode],
   )
   useLayoutEffect(() => {
@@ -43,6 +49,14 @@ export default function Listening() {
   }, [mode, lessonId])
   if (!data) return <Loading />
   if (data.error) return <Empty title="Không mở được kho bài nghe">{data.error}</Empty>
+  if (mode === 'comprehension') return <Navigate replace to={'/listening/' + lessonId} />
+  if (lessonId === 'recordings' && mode === 'history')
+    return (
+      <div className="ear ear-stack ear-study">
+        <BackLink to="/listening">Listening</BackLink>
+        <History lessons={data.lessons} />
+      </div>
+    )
   if (lessonId === 'review' && mode === 'session')
     return (
       <div className="ear ear-study">
@@ -57,13 +71,14 @@ export default function Listening() {
       </div>
     )
   const lesson = data.lessons.find((l) => l.id === lessonId)
+  const marks = data.marks.get(lessonId)
   const available = modes.filter(([key]) =>
-    key === 'comprehension'
-      ? lesson?.comprehensionQuestions?.length
-      : key === 'quick'
-        ? lesson?.speakingQuestions?.length
-        : key !== 'role-play' || (lesson?.type === 'dialogue' && lesson.speakers.length >= 2),
+    key === 'quick'
+      ? lesson?.speakingQuestions?.length
+      : key !== 'role-play' || lesson?.type === 'dialogue',
   )
+  if (lesson?.id.startsWith('text-'))
+    available.unshift(['read', 'Đọc thành tiếng', 'Đọc từng câu hoặc cả đoạn'])
   const active = available.find(([key]) => key === mode)
   if (!lesson || lesson.type === 'speaking' || (mode && !active))
     return (
@@ -74,7 +89,7 @@ export default function Listening() {
   const path = '/listening/' + lessonId
   const saved = data.progress.get(lessonId)
   return (
-    <div className="ear ear-study">
+    <div className="ear ear-study" key={path + mode}>
       <div className="ear-split">
         <BackLink to={mode ? path : '/listening'}>{mode ? 'Chọn chế độ' : 'Listening'}</BackLink>
         <AudioSettings lesson={lesson} />
@@ -93,7 +108,7 @@ export default function Listening() {
       {!mode ? (
         <div className="paper ear-modes">
           {available.map(([key, title, description]) => (
-            <Link key={key} to={key === 'quick' ? '/speaking/quick/' + lessonId : path + '/' + key}>
+            <Link key={key} to={path + '/' + key}>
               <div>
                 <h2>{title}</h2>
                 <p>{description}</p>
@@ -102,12 +117,12 @@ export default function Listening() {
             </Link>
           ))}
         </div>
-      ) : mode === 'comprehension' ? (
-        <Comprehension lesson={lesson} />
+      ) : mode === 'quick' || mode === 'read' ? (
+        <Practice lesson={lesson} marks={marks} kind={mode} />
       ) : mode === 'dictation' ? (
         <Dictation lesson={lesson} saved={saved} />
       ) : mode === 'role-play' ? (
-        <RolePlay lesson={lesson} />
+        <RolePlay lesson={lesson} marks={marks} />
       ) : (
         <Listen lesson={lesson} shadow={mode === 'shadowing'} marks={data.marks.get(lessonId)} />
       )}

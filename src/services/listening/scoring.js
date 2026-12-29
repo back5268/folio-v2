@@ -56,3 +56,13 @@ export function score(sentence, input, equivalents) {
   }
   return best ?? align([], tokens(input))
 }
+// Each input has its own boundary. Moving both words into one box cannot pass.
+export function gradeSlots(slots, answers = [], rules) {
+  const diff = slots.map((expected, i) => {
+    const actual = answers?.[i]?.trim()
+    const correct = score({ text: expected }, actual, rules).correct
+    return { expected, actual, type: correct ? 'correct' : actual ? 'incorrect' : 'missing' }
+  })
+  const distance = diff.filter((r) => r.type !== 'correct').length
+  return { diff, distance, correct: distance === 0, accuracy: 100 * (1 - distance / slots.length) }
+}

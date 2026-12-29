@@ -1,3 +1,4 @@
+import Passage from './Passage'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Heart, Plus, Upload, ListMusic, Ellipsis, Download } from 'lucide-react'
@@ -24,6 +25,8 @@ export function Details({ lesson }) {
 }
 export default function Library({ data }) {
   const { lessons, progress, marks } = data
+  const sessionFor = (id) =>
+    marks.get(id)?.dictationMode === 'word' ? data.word.get(id + ':word') : progress.get(id)
   const [filter, update] = useState({})
   const [dialog, set] = useState(null)
   const close = () => set(null)
@@ -42,7 +45,7 @@ export default function Library({ data }) {
     .filter((l) => l.type !== 'speaking')
     .map((lesson) => ({
       lesson,
-      summary: stats(lesson, progress.get(lesson.id)),
+      summary: stats(lesson, sessionFor(lesson.id)),
       listening: marks.get(lesson.id)?.lastMode,
       favorite: marks.get(lesson.id)?.favorite,
     }))
@@ -86,6 +89,9 @@ export default function Library({ data }) {
       <div className="page-heading">
         <h1>Listening</h1>
         <div className="ear-row">
+          <button className="btn secondary" onClick={() => set({ passage: true })}>
+            Đọc đoạn tự nhập
+          </button>
           <button className="btn secondary" onClick={() => set({ playlist: true })}>
             <ListMusic />
             Playlist
@@ -129,6 +135,9 @@ export default function Library({ data }) {
       </div>
       <div className="ear-split ear-count">
         <small>{list.length} bài nghe</small>
+        <Link className="text-link" to="/listening/recordings/history">
+          Lịch sử và bản thu
+        </Link>
         <Link className="text-link" to="/listening/review/session">
           Ôn lỗi
         </Link>
@@ -155,9 +164,20 @@ export default function Library({ data }) {
         <div className="paper ear-library">
           {list.map(({ lesson, summary, favorite }) => {
             const path = '/listening/' + lesson.id
-            const session = progress.get(lesson.id)
+            const session = sessionFor(lesson.id)
             const position = marks.get(lesson.id)
-            const resume = session?.startedAt ? 'dictation' : position?.lastMode
+            const resume = [
+              'dictation',
+              'listen',
+              'read',
+              'role-play',
+              'quick',
+              'shadowing',
+            ].includes(position?.lastMode)
+              ? position.lastMode
+              : session?.startedAt
+                ? 'dictation'
+                : null
             return (
               <div key={lesson.id} className="ear-item">
                 <IconButton
@@ -186,8 +206,20 @@ export default function Library({ data }) {
                     label={'Tiến độ · ' + lesson.title}
                   />
                 </div>
-                <Link className="btn secondary" to={resume ? path + '/' + resume : path}>
-                  {resume === 'dictation' && session.summary
+                <Link
+                  className="btn secondary"
+                  to={
+                    resume
+                      ? path +
+                        '/' +
+                        resume +
+                        (resume === 'dictation' && position?.dictationMode
+                          ? '?level=' + position.dictationMode
+                          : '')
+                      : path
+                  }
+                >
+                  {resume === 'dictation' && session?.summary
                     ? 'Kết quả'
                     : resume
                       ? 'Tiếp tục'
@@ -201,6 +233,7 @@ export default function Library({ data }) {
           })}
         </div>
       )}
+      {dialog?.passage && <Passage close={close} />}
       {dialog?.playlist && <Playlist data={data} close={close} />}
       {(dialog?.import || dialog?.create || dialog?.edit) && (
         <ImportDialog lessons={lessons} create={dialog.create} edit={dialog.edit} close={close} />

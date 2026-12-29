@@ -4,7 +4,7 @@ import { listeningDB as db } from '../../database/listening'
 import { notify, onFailure } from '../../stores/useFolio'
 import { capture } from '../../services/speaking/capture'
 import { words } from '../../services/listening/normalize'
-import { media } from '../dashboard/tracking'
+import { studySound } from '../dashboard/noise'
 import { engine, usePlayback } from '../listening/playback'
 import { stopPlaylist } from '../listening/playlistController'
 import {
@@ -76,6 +76,7 @@ export default function Recorder({
   function start() {
     if (control.current) return
     window.dispatchEvent(new Event('folio:record'))
+    studySound('mic', true)
     stopPlaylist()
     engine.stop()
     onBusy?.(true)
@@ -89,7 +90,7 @@ export default function Recorder({
       startedAt
     function release() {
       clearInterval(interval)
-      if (!test && startedAt) media('record', false)
+      studySound('mic', false)
       if (engine.owner() === 'simultaneous') engine.stop()
       run.unsubscribe?.()
       control.current = null
@@ -102,7 +103,7 @@ export default function Recorder({
         if (!active()) return
         startedAt = Date.now()
         set('recording')
-        if (!test) media('record', true)
+
         interval = setInterval(() => time(Date.now() - startedAt), 200)
         if (simultaneous) queue(model, undefined, 'simultaneous')
       },
@@ -164,7 +165,7 @@ export default function Recorder({
       if (!startedAt) return run.cancel()
       clearInterval(interval)
       set('ending')
-      if (!test) media('record', false)
+
       stop(true)
     }
   }

@@ -1,61 +1,51 @@
+import { useSearchParams } from 'react-router-dom'
 import { mask } from '../../services/listening/analysis'
-import { logEvent } from '../dashboard/tracking'
-import { useEffectEvent, useEffect, useRef, useState } from 'react'
+import { useEffectEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { beginReview, ended, newSession, practice, stats } from '../../services/listening/progress'
 import { listeningDB as db } from '../../database/listening'
 import { archive } from '../../services/listening/repository'
-import { onFailure } from '../../stores/useFolio'
+import { useFolio, onFailure } from '../../stores/useFolio'
 import { engine, optionsFor } from './playback'
 
 export function useDictation(lesson, saved) {
   const [session, set] = useState(() => saved ?? newSession(lesson))
+  const [moving, setMoving] = useState(false)
   const current = useRef(session)
   const input = useRef(null)
   const sentences = session.review
     ? lesson.sentences.filter((s) => session.review.includes(s.id))
     : lesson.sentences
-  const partial = lesson.partial
-    ? mask(sentences.find((s) => s.id === session.cursor) ?? sentences[0], lesson.partial)
-    : null
   const index = Math.max(
     0,
     sentences.findIndex((s) => s.id === session.cursor),
   )
   const sentence = sentences[index]
+  const partial = useMemo(
+    () => (lesson.partial ? mask(sentence, useFolio.getState().catalog.words) : null),
+    [lesson.partial, sentence],
+  )
   const record = session.records[sentence.id]
   const row = session.review ? record?.retry : record
   function commit(next, waitForSave = false) {
     current.current = next
-    if (!waitForSave) set(next)
+    function display() {
+      setMoving(false)
+      set(next)
+    }
+    if (!waitForSave) display()
     // Never expose a result before the attempt is durable. A newer edit always wins.
     const table = lesson.partial || lesson.reviewMode ? db.partial : db.progress
     table
       .put(next)
       .catch(onFailure)
       .then(() => {
-        if (waitForSave && current.current === next) set(next)
+        if (waitForSave && current.current === next) display()
       })
   }
   function change(action, value, target = sentence) {
     if (target.id !== current.current.cursor) return
-    let data = current.current
-    let test = target
-    if (partial && action === 'check') {
-      const answers = partial.hidden.map((_, i) => row?.blanks?.[i] ?? '')
-      test = { id: target.id, text: partial.hidden.map((i) => partial.list[i]).join(' ') }
-      value = answers.join(' ')
-      data = practice(data, target, 'input', value)
-    }
-    const next = practice(data, test, action, value, lesson.equivalents)
-    if (action === 'check') {
-      const attempt = session.review ? next.records[target.id].retry : next.records[target.id]
-      logEvent('dictation', {
-        lessonId: lesson.originalId ?? lesson.id,
-        sentenceId: target.id,
-        first: attempt.attemptCount === 1 && !session.review && !lesson.reviewMode,
-        accuracy: attempt.latestAccuracy,
-      })
-    }
+    const test = partial ? { ...target, slots: partial.hidden.map((i) => partial.list[i]) } : target
+    const next = practice(current.current, test, action, value, lesson.equivalents)
     commit(next, action === 'check' || action === 'reveal')
   }
   function play(target = sentence) {
@@ -86,7 +76,9 @@ export function useDictation(lesson, saved) {
     engine.stop()
     const target = sentences[i]
     if (!target) return
-    commit({ ...current.current, cursor: target.id })
+    // Do not accept text into the previous item while committing a keyboard jump.
+    setMoving(true)
+    commit({ ...current.current, cursor: target.id }, true)
     if (optionsFor(lesson).autoPlay) play(target)
   }
   function finish() {
@@ -127,38 +119,22 @@ export function useDictation(lesson, saved) {
       onFailure(e)
     }
   }
-  const checkpoint = useEffectEvent(commit)
+  const [params, setParams] = useSearchParams()
+  const item = params.get('item')
+  const jump = useEffectEvent((id) => {
+    if (lesson.sentences.some((s) => s.id === id))
+      commit({ ...current.current, cursor: id, summary: false, review: null })
+    setParams(
+      (prev) => {
+        prev.delete('item')
+        return prev
+      },
+      { replace: true },
+    )
+  })
   useEffect(() => {
-    if (session.summary) return
-    let last = performance.now(),
-      activity = last
-    const interact = () => {
-      activity = performance.now()
-    }
-    const visibility = () => {
-      last = performance.now()
-      interact()
-    }
-    const tick = () => {
-      const now = performance.now(),
-        delta = now - last
-      last = now
-      const s = current.current
-      if (!s.startedAt || s.summary || document.hidden || now - activity > 60000 || delta > 5000)
-        return
-      checkpoint({ ...s, elapsed: s.elapsed + delta })
-    }
-    const timer = setInterval(tick, 2000)
-    window.addEventListener('keydown', interact)
-    window.addEventListener('pointerdown', interact)
-    document.addEventListener('visibilitychange', visibility)
-    return () => {
-      clearInterval(timer)
-      window.removeEventListener('keydown', interact)
-      window.removeEventListener('pointerdown', interact)
-      document.removeEventListener('visibilitychange', visibility)
-    }
-  }, [session.summary])
+    if (item) jump(item)
+  }, [item])
   useEffect(() => {
     if (!session.summary && matchMedia('(pointer:fine)').matches)
       input.current?.focus({ preventScroll: true })
@@ -185,7 +161,7 @@ export function useDictation(lesson, saved) {
         !e.altKey &&
         !e.ctrlKey &&
         e.key === 'Enter' &&
-        !e.target.closest('button,a,select,summary')
+        !e.target?.closest?.('button,a,select,summary')
       )
         check()
       else return
@@ -195,6 +171,7 @@ export function useDictation(lesson, saved) {
     return () => window.removeEventListener('keydown', shortcut)
   })
   return {
+    moving,
     partial,
     lesson,
     equivalents: lesson.equivalents,

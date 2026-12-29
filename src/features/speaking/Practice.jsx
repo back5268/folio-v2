@@ -1,275 +1,200 @@
-import { useState, useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { onFailure } from '../../stores/useFolio'
-import { listeningDB as db } from '../../database/listening'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { usePosition } from '../listening/usePosition'
+import { shuffle } from '../../services/practice'
 import { engine } from '../listening/playback'
+import { Speed } from '../listening/AudioControls'
 import { queue } from './takes'
 import Recorder from './Recorder'
-import History from './History'
-function Prompt({ entry, sessionId, mock, busy, goal, recall, measure }) {
-  const { kind, lesson, q, key, topic } = entry
+
+function Prompt({ lesson, kind, q, sessionId, busy, setBusy, complete }) {
   const [hints, hint] = useState(false),
-    [end, spoken] = useState(null)
-  const read = kind === 'read',
-    sentence = kind === 'sentence',
-    free = kind === 'topic',
-    asking = !!q.question
+    [end, spoken] = useState(null),
+    [show, toggle] = useState(true)
+  const read = kind === 'read'
   const model = read
     ? (q.all ? lesson.sentences : [q]).map((sentence) => ({ lesson, sentence }))
-    : [q.sample ?? q.sampleAnswers?.[0] ?? q]
-  const prompt = q.question || q.title || (sentence ? q.translation : q.text)
+    : [q.sampleAnswers[0]]
   const reference = model.map((e) => (e.sentence ?? e).text).join(' ')
-  function toggle(e) {
-    if (e.currentTarget.open) hint(true)
-  }
-  function ask() {
+  function play() {
     spoken(null)
-    queue([{ text: q.question }], () => spoken(Date.now()))
+    if (read) queue(model)
+    else queue([{ text: q.question }], () => spoken(Date.now()))
   }
   return (
     <>
-      {asking && (
-        <>
-          <div className="ear-row">
-            <button className="btn secondary" onClick={ask}>
-              {end ? 'Nghe lại câu hỏi' : 'Nghe câu hỏi'}
-            </button>
-            {end && <strong>Your turn</strong>}
-          </div>
-          <details open={kind === 'interview'}>
-            <summary>Câu hỏi tiếng Anh</summary>
-            <p>{prompt}</p>
-          </details>
-        </>
-      )}
-      {read && (
-        <>
-          {recall ? (
-            <details onToggle={toggle}>
-              <summary>Hiện bài đọc</summary>
-              <p className="ear-answer">{prompt}</p>
-            </details>
-          ) : (
-            <p lang="en" className="ear-answer">
-              {prompt}
-            </p>
-          )}
-          <button className="text-link" onClick={() => queue(model)}>
-            Nghe mẫu
-          </button>
-        </>
-      )}
-      {sentence && <h2>{q.translation}</h2>}
-      {free && <h2>{q.title}</h2>}
-      {!mock && (
-        <>
-          {!sentence && (q.translation || q.questionVi || q.titleVi) && (
-            <details onToggle={toggle}>
-              <summary>Nghĩa tiếng Việt</summary>
-              {q.translation || q.questionVi || q.titleVi}
-            </details>
-          )}
-          {free && (
-            <details onToggle={toggle}>
-              <summary>Câu hỏi gợi ý</summary>
-              {q.questions.map((x) => (
-                <p key={x}>{x}</p>
-              ))}
-            </details>
-          )}
-          {q.keywordHints && (
-            <details onToggle={toggle}>
-              <summary>Từ khóa</summary>
-              {q.keywordHints.join(' · ')}
-            </details>
-          )}
-          {q.structureHint && (
-            <details onToggle={toggle}>
-              <summary>Cấu trúc</summary>
-              {q.structureHint}
-            </details>
-          )}
-          {sentence && (
-            <details onToggle={toggle}>
-              <summary>Một phần câu</summary>
-              {q.text.split(' ').slice(0, 3).join(' ')} …
-            </details>
-          )}
-          {free && (
-            <details onToggle={toggle}>
-              <summary>Dàn ý</summary>
-              {q.outline}
-            </details>
-          )}
-          {!read && (
-            <details onToggle={toggle}>
-              <summary>Ví dụ tham khảo</summary>
-              {(
-                q.sampleAnswers ?? [
-                  q.sample ?? q,
-                  ...(q.alternatives ?? []).map((text) => ({ text })),
-                ]
-              ).map((a, i) => (
-                <div className="pt-3" key={i}>
-                  <p lang="en">{a.text}</p>
-                  {a.translation && <p>{a.translation}</p>}
-                  <button className="text-link" onClick={() => queue([a])}>
-                    Nghe mẫu {i + 1}
-                  </button>
-                </div>
-              ))}
-            </details>
-          )}
-        </>
-      )}
+      <div className="ear-row">
+        <button disabled={busy} className="btn secondary" onClick={play}>
+          {read ? 'Nghe mẫu' : end ? 'Nghe lại câu hỏi' : 'Nghe câu hỏi'}
+        </button>
+        <Speed lesson={lesson} />
+        {read ? (
+          <label>
+            <input type="checkbox" checked={show} onChange={(e) => toggle(e.target.checked)} />{' '}
+            Transcript
+          </label>
+        ) : (
+          end && <strong>Đến lượt bạn</strong>
+        )}
+      </div>
       <Recorder
         info={{
           type: kind,
           sessionId,
-          item: key,
+          item: [kind, lesson.id, q.id].join(':'),
           questionId: q.id,
           lessonId: lesson.id,
-          topic,
-          prompt,
-          reference: mock ? undefined : reference,
+          topic: lesson.topic,
+          prompt: read ? reference : q.question,
+          reference,
           hints,
         }}
-        model={mock ? null : model}
+        model={model}
         match={read}
-        goal={goal}
-        questionEnd={measure ? end : null}
-        onBusy={busy}
+        questionEnd={end}
+        onBusy={setBusy}
+        onSaved={complete}
       />
+      {read ? (
+        show && (
+          <div className="ear-answer" lang="en">
+            {model.map(({ sentence }) => (
+              <button
+                key={sentence.id}
+                disabled={busy}
+                onClick={() => queue([{ lesson, sentence }])}
+              >
+                {sentence.text}{' '}
+              </button>
+            ))}
+          </div>
+        )
+      ) : (
+        <>
+          <details>
+            <summary>Câu hỏi và nghĩa tiếng Việt</summary>
+            <p lang="en">{q.question}</p>
+            <p>{q.questionVi}</p>
+          </details>
+          <details
+            onToggle={(e) => {
+              if (e.currentTarget.open) hint(true)
+            }}
+          >
+            <summary>Gợi ý và câu trả lời tham khảo</summary>
+            <p>{q.keywordHints.join(' · ')}</p>
+            <p>{q.structureHint}</p>
+            {q.sampleAnswers.map((a, i) => (
+              <div key={i} className="pt-3">
+                <p lang="en">{a.text}</p>
+                <p>{a.translation}</p>
+                <button className="text-link" disabled={busy} onClick={() => queue([a])}>
+                  Nghe mẫu {i + 1}
+                </button>
+              </div>
+            ))}
+          </details>
+        </>
+      )}
     </>
   )
 }
-export default function Practice({ entries, lessons, kind }) {
-  const [params] = useSearchParams()
-  const [list] = useState(() => entries)
-  const [i, go] = useState(() =>
-    Math.max(
-      0,
-      list.findIndex((e) => e.q.id === params.get('item')),
-    ),
-  )
-  const [busy, setBusy] = useState(false),
-    [sessionId] = useState(() => crypto.randomUUID())
-  const [mock, mode] = useState(false),
-    [count, limit] = useState(Math.min(list.length, 5)),
-    [started, start] = useState(kind !== 'interview')
-  const [goal, setGoal] = useState(60),
-    [recall, hide] = useState(false),
-    [measure, watch] = useState(false)
-  const entry = list[i],
-    total = mock ? count : list.length
-  useEffect(() => {
-    if (entry && i < total && started)
-      db.settings
-        .put({
-          id: 'lastSpeaking',
-          route: '/speaking/' + kind + '/' + entry.lesson.id + '?item=' + entry.q.id,
-        })
-        .catch(onFailure)
-    return () => engine.stop()
-  }, [i, entry, kind, total, started])
-  if (!list.length) return <p>Không tìm thấy bài luyện nói.</p>
-  if (!started)
-    return (
-      <div className="paper ear-panel ear-stack">
-        <h1>Interview Practice</h1>
-        <select aria-label="Chế độ phỏng vấn" onChange={(e) => mode(e.target.value === 'mock')}>
-          <option>Practice</option>
-          <option value="mock">Mock Interview</option>
-        </select>
-        {mock && (
-          <label>
-            Số câu{' '}
-            <input
-              type="number"
-              min={1}
-              max={list.length}
-              value={count}
-              onChange={(e) =>
-                limit(Math.min(list.length, Math.max(1, Math.floor(+e.target.value))))
-              }
-            />
-          </label>
-        )}
-        <button
-          className="btn"
-          onClick={() => {
-            if (mock) go(0)
-            start(true)
-          }}
-        >
-          Bắt đầu phỏng vấn
-        </button>
-      </div>
-    )
-  if (i >= total)
-    return <History lessons={lessons} sessionId={sessionId} interview={kind === 'interview'} />
+export default function Practice({ lesson, kind, marks }) {
+  const read = kind === 'read',
+    saved = marks?.[kind]
+  const list = read ? [{ id: '@all', all: true }, ...lesson.sentences] : lesson.speakingQuestions
+  const ids = list.map((q) => q.id)
+  const [state, commit] = usePosition(lesson.id, kind, () => ({
+    sessionId: saved?.sessionId ?? crypto.randomUUID(),
+    order:
+      saved?.order?.length === ids.length && ids.every((id) => saved.order.includes(id))
+        ? saved.order
+        : ids,
+    current: ids.includes(saved?.current) ? saved.current : ids[0],
+    done: saved?.done?.filter((id) => ids.includes(id)) ?? [],
+  }))
+  const [busy, setBusy] = useState(false)
+  const { order, current, sessionId, done } = state
+  const i = order.indexOf(current)
+  function go(id) {
+    engine.stop()
+    commit({ current: id })
+  }
   return (
-    <div className="paper ear-panel ear-stack practice-room">
+    <section className="paper ear-panel ear-stack practice-room">
       <div className="ear-split">
-        <span>
-          {entry.topic} · {i + 1}/{total}
-        </span>
-        {kind === 'topic' && (
-          <select aria-label="Mục tiêu nói" value={goal} onChange={(e) => setGoal(+e.target.value)}>
-            {[15, 30, 60, 90, 120, 0].map((n) => (
-              <option key={n} value={n}>
-                {n ? n + ' giây' : 'Không giới hạn'}
+        {read ? (
+          <select
+            aria-label="Phần đọc"
+            disabled={busy}
+            value={current}
+            onChange={(e) => go(e.target.value)}
+          >
+            {ids.map((id, n) => (
+              <option key={id} value={id}>
+                {n ? 'Câu ' + n : 'Đọc cả đoạn'}
               </option>
             ))}
           </select>
+        ) : (
+          <>
+            <strong>
+              Câu {i + 1} / {order.length}
+            </strong>
+            <button
+              disabled={busy}
+              className="text-link"
+              onClick={() => {
+                engine.stop()
+                const next = shuffle(ids)
+                commit({ order: next, current: next[0] })
+              }}
+            >
+              Trộn câu
+            </button>
+          </>
         )}
-        {kind === 'read' && (
-          <label>
-            <input type="checkbox" checked={recall} onChange={(e) => hide(e.target.checked)} />{' '}
-            Recall · Ẩn bài đọc
-          </label>
-        )}
-        {kind === 'quick' && (
-          <label>
-            <input type="checkbox" checked={measure} onChange={(e) => watch(e.target.checked)} /> Đo
-            thời gian tới khi bắt đầu thu
-          </label>
-        )}
+        <small>
+          Đã thu {done.length}/{ids.length}
+        </small>
       </div>
-      {!mock && (
-        <select
-          aria-label="Chọn câu"
-          disabled={busy}
-          value={i}
-          onChange={(e) => go(+e.target.value)}
-        >
-          {list.map(({ q }, j) => (
-            <option key={j} value={j}>
-              {q.all ? 'Đọc cả đoạn' : (q.title ?? 'Câu ' + (j + 1))}
-            </option>
-          ))}
-        </select>
-      )}
       <Prompt
-        key={entry.key}
-        entry={entry}
+        key={current}
+        lesson={lesson}
+        kind={kind}
+        q={list.find((q) => q.id === current)}
         sessionId={sessionId}
-        mock={mock}
-        goal={kind === 'topic' ? goal : 0}
-        recall={recall}
-        measure={measure}
-        busy={setBusy}
+        busy={busy}
+        setBusy={setBusy}
+        complete={() => commit({ done: [...new Set([...done, current])] })}
       />
       <div className="ear-split">
-        {!mock && (
-          <button className="text-link" disabled={!i || busy} onClick={() => go(i - 1)}>
-            Câu trước
+        <button className="text-link" disabled={!i || busy} onClick={() => go(order[i - 1])}>
+          Câu trước
+        </button>
+        {i + 1 < order.length ? (
+          <button className="btn secondary" disabled={busy} onClick={() => go(order[i + 1])}>
+            Câu tiếp theo
+          </button>
+        ) : (
+          <button className="btn secondary" disabled={busy} onClick={() => go(order[0])}>
+            Về đầu bài
           </button>
         )}
-        <button className="btn secondary" disabled={busy} onClick={() => go(i + 1)}>
-          {i + 1 === total ? 'Kết thúc' : 'Câu tiếp theo'}
-        </button>
       </div>
-    </div>
+      {read && (
+        <div className="ear-row">
+          {['listen', 'shadowing', 'dictation'].map((m, j) => (
+            <Link
+              key={m}
+              className="text-link"
+              to={'/listening/' + lesson.id + '/' + m + (i ? '?item=' + current : '')}
+            >
+              {['Nghe toàn bài', 'Shadowing', 'Dictation'][j]}
+            </Link>
+          ))}
+        </div>
+      )}
+    </section>
   )
 }

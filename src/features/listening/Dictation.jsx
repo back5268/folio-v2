@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Keyboard, Lightbulb, Eye, SkipForward } from
 import { IconButton, Progress } from '../../components/UI'
 import { writingMeaning } from '../../services/practice'
 import { useFolio } from '../../stores/useFolio'
-import { score } from '../../services/listening/scoring'
+import { score, gradeSlots } from '../../services/listening/scoring'
 import { words } from '../../services/listening/normalize'
 import { ended, status } from '../../services/listening/progress'
 import { AudioControls } from './AudioControls'
@@ -76,11 +76,14 @@ function Feedback({ study }) {
   const [meaning, show] = useState('')
   const visible = row?.completed || row?.answerRevealed
   const corrected = row?.completed && row.attemptCount > 1
-  const reference = study.partial
-    ? { text: study.partial.hidden.map((i) => study.partial.list[i]).join(' ') }
-    : sentence
   const result = row?.attemptCount
-    ? score(reference, corrected ? row.firstAnswer : row.latestAnswer, study.equivalents)
+    ? study.partial
+      ? gradeSlots(
+          study.partial.hidden.map((i) => study.partial.list[i]),
+          corrected ? row.firstBlanks : row.checkedBlanks,
+          study.equivalents,
+        )
+      : score(sentence, corrected ? row.firstAnswer : row.latestAnswer, study.equivalents)
     : null
   function lookup(token) {
     const key = words(token).join(' ')
@@ -180,9 +183,9 @@ function Feedback({ study }) {
           <Link
             className="text-link mr-4"
             to={
-              '/speaking/read/' +
+              '/listening/' +
               (sentence.source?.id ?? study.lesson.originalId ?? study.lesson.id) +
-              '?item=' +
+              '/shadowing?item=' +
               sentence.id.split(':').at(-1)
             }
           >
@@ -207,7 +210,13 @@ function Hints({ study }) {
   const expected = study.partial
     ? { text: study.partial.hidden.map((i) => study.partial.list[i]).join(' ') }
     : sentence
-  const diff = score(expected, row?.draft, study.equivalents).diff
+  const diff = study.partial
+    ? gradeSlots(
+        study.partial.hidden.map((i) => study.partial.list[i]),
+        row?.blanks,
+        study.equivalents,
+      ).diff
+    : score(expected, row?.draft, study.equivalents).diff
   const misses = diff.filter((w) => w.type === 'incorrect' || w.type === 'missing')
   const [open, set] = useState(false)
   function hint(value) {
@@ -298,24 +307,30 @@ export default function Dictation({ lesson, saved }) {
           <div className="v-blanks">
             {study.partial.list.map((word, i) => {
               const n = study.partial.hidden.indexOf(i)
-              return n < 0 ? (
-                <span key={i}>{word}</span>
-              ) : (
-                <input
-                  key={i}
-                  ref={n === 0 ? study.input : null}
-                  maxLength={64}
-                  aria-label={'Ô ' + (n + 1)}
-                  spellCheck={false}
-                  autoComplete="off"
-                  value={row?.blanks?.[n] ?? ''}
-                  readOnly={locked}
-                  onChange={(e) => {
-                    const values = study.partial.hidden.map((_, k) => row?.blanks?.[k] ?? '')
-                    values[n] = e.target.value
-                    change('blanks', values)
-                  }}
-                />
+              return (
+                <span key={i}>
+                  {i === 0 && study.partial.prefix}
+                  {n < 0 ? (
+                    (study.partial.display[i] ?? word)
+                  ) : (
+                    <input
+                      ref={n === 0 ? study.input : null}
+                      aria-invalid={row?.slotResults ? !row.slotResults[n] : undefined}
+                      maxLength={64}
+                      aria-label={'Ô ' + (n + 1)}
+                      spellCheck={false}
+                      autoComplete="off"
+                      value={row?.blanks?.[n] ?? ''}
+                      readOnly={locked || study.moving}
+                      onChange={(e) => {
+                        const values = study.partial.hidden.map((_, k) => row?.blanks?.[k] ?? '')
+                        values[n] = e.target.value
+                        change('blanks', values)
+                      }}
+                    />
+                  )}
+                  {study.partial.suffix[i]}
+                </span>
               )
             })}
           </div>
@@ -326,7 +341,7 @@ export default function Dictation({ lesson, saved }) {
             placeholder="Nhập nội dung bạn nghe được…"
             rows="3"
             value={row?.draft ?? ''}
-            readOnly={locked}
+            readOnly={locked || study.moving}
             maxLength={1000}
             spellCheck={false}
             autoComplete="off"
@@ -379,7 +394,11 @@ export default function Dictation({ lesson, saved }) {
             Kết quả
           </button>
         )}
-        <button className={'btn ' + (locked ? '' : 'secondary')} onClick={next}>
+        <button
+          disabled={study.moving}
+          className={'btn ' + (locked ? '' : 'secondary')}
+          onClick={next}
+        >
           {isLast ? 'Xem kết quả' : 'Câu tiếp theo'}
           <ChevronRight />
         </button>

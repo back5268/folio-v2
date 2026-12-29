@@ -5,14 +5,15 @@ export const names = {
   speaking: 'Speaking',
   notebook: 'Sổ tay',
   writing: 'Writing',
+  reading: 'Reading',
+  other: 'Other',
 }
 export const initial = {
   goals: [120, 360, 360, 360, 360, 360, 120],
   enabled: true,
-  idle: 2,
+
   include: false,
   manual: true,
-  paused: false,
 }
 export const dayOf = (at = Date.now()) => new Date(at + 7 * 3600000).toISOString().slice(0, 10)
 export const start = (day) => Date.parse(day + 'T00:00:00+07:00')
@@ -66,21 +67,4 @@ export function totals(rows, manual = [], config = initial) {
   result.total =
     result.active + (config.include ? result.extra : 0) + (config.manual ? result.manual : 0)
   return result
-}
-export function cutoff(last, now, deadline) {
-  return now - last > 15000 || now < last ? last : Math.max(last, Math.min(now, deadline))
-}
-export function classify(path) {
-  const [, module, id, mode] = path.split('/')
-  if (module === 'grammar' || module === 'notebook')
-    return { module, activity: 'read', lessonId: id }
-  if (module === 'vocabulary' && id) return { module, activity: mode ?? 'list', lessonId: id }
-  if (module === 'listening' && mode)
-    return {
-      module: ['shadowing', 'role-play'].includes(mode) ? 'speaking' : 'listening',
-      activity: mode,
-      lessonId: id,
-    }
-  if (module === 'speaking' && mode && id !== 'history')
-    return { module, activity: id, lessonId: mode }
 }

@@ -49,13 +49,48 @@ export function classifyError({ type, actual: a, expected: b }, dictionary = [])
     return 'Có thể sai chính tả'
   return 'Khác từ trong audio'
 }
-export function mask(sentence, level) {
+const small = new Set(
+  'a an the this that it i you me he she we they my his her our your is are am was were do does have has at for in on and or of with to'.split(
+    ' ',
+  ),
+)
+export function mask(sentence, catalog = []) {
   const list = words(sentence.text)
-  const count = Math.max(1, Math.round(list.length * (level === 'easy' ? 0.3 : 0.6)))
-  const hidden = Array.from({ length: count }, (_, i) =>
-    Math.floor(((i + 0.5) * list.length) / count),
+  const specified = sentence.targetWords?.flatMap(words) ?? []
+  const ranked = list
+    .map((w, i) => {
+      const type = catalog.find((row) => row.en === w)?.part ?? ''
+      const weight = small.has(w)
+        ? 0
+        : /\bverb\b/.test(type) || /ing$|ed$/.test(w)
+          ? 4
+          : /\b(noun|adjective)\b/.test(type)
+            ? 3
+            : 2
+      return {
+        i,
+        priority: specified.includes(w) && list.indexOf(w) === i ? 100 : weight + w.length / 100,
+      }
+    })
+    .sort((a, b) => b.priority - a.priority)
+  const count = Math.min(list.length < 6 ? 1 : 2, specified.length || 2)
+  const hidden = ranked
+    .slice(0, count)
+    .map((r) => r.i)
+    .sort((a, b) => a - b)
+  // Keep punctuation and capitalization around each input.
+  const pieces = [...sentence.text.matchAll(/[\p{L}\p{N}]+(?:['’‘ʼ][\p{L}\p{N}]+|[.:]\d+)*/gu)]
+  if (pieces.length !== list.length) return { list, hidden, display: list, suffix: [], prefix: '' }
+  const suffix = pieces.map((m, i) =>
+    sentence.text.slice(m.index + m[0].length, pieces[i + 1]?.index).trim(),
   )
-  return { list, hidden }
+  return {
+    list,
+    hidden,
+    display: pieces.map((m) => m[0]),
+    suffix,
+    prefix: sentence.text.slice(0, pieces[0]?.index),
+  }
 }
 export function gradeQuestion(q, value) {
   if (q.type === 'multiple-choice') return value === q.correctOptionId

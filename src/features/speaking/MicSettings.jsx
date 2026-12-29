@@ -98,7 +98,7 @@ export default function MicSettings({ close }) {
           <option value="all">Lưu tất cả</option>
         </select>
         <Storage />
-        <Link className="text-link" to="/speaking/history" onClick={close}>
+        <Link className="text-link" to="/listening/recordings/history" onClick={close}>
           Quản lý và xuất bản thu
         </Link>
       </div>

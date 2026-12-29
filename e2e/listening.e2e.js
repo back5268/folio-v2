@@ -363,9 +363,12 @@ test('prompt generator uses current schema and drag/drop previews a book', async
   expect(prompt).toContain('A software launch')
   expect(prompt).toContain('B1')
   expect(prompt).toContain('15 câu')
-  expect(JSON.parse(prompt.split('\n').at(-1))).toEqual(
-    JSON.parse(readFileSync('listening.schema.json', 'utf8')),
-  )
+  const fields = JSON.parse(prompt.split('\n').at(-1)).properties.lessons.items.properties
+  const original = JSON.parse(readFileSync('listening.schema.json', 'utf8')).properties.lessons
+    .items.properties
+  expect(fields.sentences).toEqual(original.sentences)
+  expect(fields.speakingQuestions).toEqual(original.speakingQuestions)
+  expect(prompt).not.toContain('comprehensionQuestions')
   const transfer = await p.evaluateHandle((book) => {
     const dt = new DataTransfer()
     dt.items.add(new File([JSON.stringify(book)], 'example.json', { type: 'application/json' }))

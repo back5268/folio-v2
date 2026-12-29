@@ -7,17 +7,14 @@ import { useFolio } from './stores/useFolio'
 import { armFeedback } from './services/feedback'
 import { stopSpeech } from './services/speech'
 import { useMini } from './features/listening/miniStore'
-import { track, route } from './features/dashboard/tracking'
 const Vocabulary = lazy(() => import('./features/vocabulary/Vocabulary'))
 const Dashboard = lazy(() => import('./features/dashboard/Dashboard'))
 const MiniPlayer = lazy(() => import('./features/listening/MiniPlayer'))
-const Speaking = lazy(() => import('./features/speaking/Speaking'))
 const Listening = lazy(() => import('./features/listening/Listening'))
 const Grammar = lazy(() => import('./features/grammar/Grammar'))
 const Notebook = lazy(() => import('./features/notebook/Notebook'))
 const Study = lazy(() => import('./features/vocabulary/Study'))
 export default function App() {
-  useLayoutEffect(track, [])
   const hasPlaylist = useMini((s) => !!s.track)
   const { pathname } = useLocation()
   const { theme, scale, reduce, speed } = useFolio((s) => s.preferences)
@@ -38,7 +35,6 @@ export default function App() {
     root.style.setProperty('--flip-time', speed + 'ms')
   }, [theme, scale, reduce, speed])
   useLayoutEffect(() => {
-    route(pathname)
     document.title =
       'Folio · ' +
       (sections.find((s) => pathname.startsWith(s.to) && s.to !== '/')?.name ?? 'Trang chủ')
@@ -67,7 +63,11 @@ export default function App() {
               <Route path="/" element={<Dashboard />} />
               <Route path="vocabulary/:topicId?" element={<Vocabulary />} />
               <Route path="vocabulary/:topicId/:mode" element={<Study />} />
-              <Route path="speaking/:kind?/:id?" element={<Speaking />} />
+              <Route
+                path="speaking/history"
+                element={<Navigate to="/listening/recordings/history" replace />}
+              />
+              <Route path="speaking/*" element={<Navigate to="/listening" replace />} />
               <Route path="listening/:lessonId?/:mode?" element={<Listening />} />
               <Route path="grammar/:level?/:lessonId?" element={<Grammar />} />
               <Route path="notebook" element={<Notebook />} />

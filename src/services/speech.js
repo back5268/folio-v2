@@ -1,3 +1,4 @@
+import { studySound } from '../features/dashboard/noise'
 import { feedbackDelay } from './feedback'
 
 let cancel
@@ -34,6 +35,7 @@ export function playSpeech(text, preferences, notify, setSpeaking) {
     const finish = () => {
       if (cancel !== stop) return
       clearTimeout(timer)
+      studySound('vocab', false)
       cancel = null
       setSpeaking(null)
     }
@@ -56,6 +58,7 @@ export function playSpeech(text, preferences, notify, setSpeaking) {
       finish()
       if (!['interrupted', 'canceled'].includes(event.error)) fail()
     }
+    studySound('vocab', true)
     cancel = stop
     setSpeaking(text)
     const start = () => {

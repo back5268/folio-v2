@@ -24,15 +24,19 @@ Bản build dùng đường dẫn gốc `/folio-v2/` và HashRouter để cho ph
 
 ## Luyện nghe
 
-## Theo dõi thời gian
+## Focus Mode
 
-Trang chủ tổng hợp thời gian hôm nay theo giờ Việt Nam, lịch sử từng ngày và các phiên học dở. Trong **Đặt mục tiêu**, điền số phút từng ngày, đặt 0 cho ngày nghỉ hoặc tắt mục tiêu. Mặc định là 360 phút các ngày trong tuần và 120 phút cuối tuần. Dùng **Thêm thời gian học** để ghi buổi học ngoài Folio. Có thể sửa, xóa và lọc các buổi nhập tay. Bản ghi thủ công chỉ có ngày và thời lượng nên không thể xác định trùng giờ.
+Trên Trang chủ, bấm **Bắt đầu** để tính giờ. Đồng hồ dùng thời gian thực, kể cả lúc đổi tab hoặc đóng trình duyệt. Bạn có thể tạm dừng và tiếp tục từ thanh đầu trang. Các tab cùng trình duyệt dùng chung một phiên. Nếu quên tạm dừng, hãy sửa thời lượng khi lưu.
 
-Đồng hồ bắt đầu khi tương tác với nội dung học, phát bài hoặc ghi âm. Mốc mặc định là 2 phút không hoạt động. Khi tab ẩn, mất focus kéo dài hoặc bật Cài đặt, Folio dừng tính giờ chủ động. Bấm đồng hồ để tạm dừng hoặc tiếp tục. Các khoảng trùng nhau được hợp nhất. Playlist được báo riêng và chỉ cộng phần không trùng vào mục tiêu khi bật tùy chọn đó. Ứng dụng dùng timestamp, ghi mỗi khoảng 10 giây và khi đổi hoạt động. Khoảng gián đoạn trên 15 giây bị bỏ qua để tránh tính cả thời gian máy ngủ. Trình duyệt bị đóng đột ngột có thể làm mất phần cuối chưa ghi.
+**Lưu phiên** tạm dừng đồng hồ. Kiểm tra thời gian, chọn kỹ năng, thêm ghi chú nếu muốn rồi xác nhận. Đóng cửa sổ sẽ giữ phiên ở trạng thái tạm dừng. Dùng **Thêm thời gian học** để ghi lại một buổi đã học ở nơi khác. Có thể sửa hoặc xóa các phiên Focus và buổi nhập tay trong lịch sử.
+
+Thống kê hôm nay, 7 ngày và 30 ngày chỉ dùng dữ liệu đã lưu. Các đoạn chạy qua nửa đêm được chia theo giờ Việt Nam, bỏ qua các khoảng tạm dừng. Khi giảm thời lượng, Folio trừ từ cuối phiên. Thời gian tăng thêm được tính vào ngày kết thúc. Lịch sử tự động cũ có nhãn riêng. Trong **Đặt mục tiêu**, chọn số phút từng ngày, đặt 0 cho ngày nghỉ hoặc tắt mục tiêu.
+
+**Âm thanh tập trung** tạo brown noise hoặc white noise trên thiết bị. Bật trước khi bắt đầu hoặc trong lúc tập trung. Phát bài, phát âm từ và dùng mic sẽ dừng âm nền. Bấm **Phát âm thanh** để bật lại. Trình duyệt có thể hạn chế âm thanh khi khóa màn hình.
 
 ## Nghe và nói
 
-Mở **Listening** để nghe toàn bài, nghe hiểu, chép chính tả, nói theo hoặc đóng vai. Có 30 bài mẫu song ngữ và hỗ trợ nhập bài A1–B1. **Speaking** có Read Aloud, Sentence Practice, Quick Response, Topic Speaking và Interview Practice. Xem [hướng dẫn ghi âm, quản lý bản thu và nhập bài](LISTENING.md).
+Mở **Listening** để nghe toàn bài, chép từ hoặc cả câu, nói theo, đóng vai, trả lời Q&A và đọc đoạn tự nhập. Có 30 bài mẫu song ngữ và hỗ trợ nhập bài A1–B1. Speaking độc lập và phần trắc nghiệm nghe hiểu đang tạm ẩn. Bản thu trước đây nằm trong **Listening → Lịch sử và bản thu**. Xem [hướng dẫn ghi âm, quản lý bản thu và nhập bài](LISTENING.md).
 
 ## Tra cứu ngữ pháp
 

@@ -39,6 +39,7 @@ const sentence = z.strictObject({
   id,
   speakerId: id.nullable().optional(),
   text: line,
+  targetWords: z.array(line).min(1).max(2).optional(),
   translation: z.string().trim().max(800).optional(),
   acceptedAnswers: z.array(line).max(30).optional(),
   expandItIs: z.boolean().optional(),
@@ -148,18 +149,6 @@ export const template = {
   lessons: [
     {
       id: 'a1-breakfast',
-      comprehensionQuestions: [
-        {
-          id: 'cq1',
-          type: 'short-answer',
-          category: 'time',
-          question: 'What time does Ben usually eat?',
-          questionVi: 'Ben thường ăn lúc mấy giờ?',
-          acceptedAnswers: ['seven', '7', 'at seven', 'at 7'],
-          explanationVi: 'Ben nói thường ăn lúc bảy giờ.',
-          evidenceSentenceIds: ['s02'],
-        },
-      ],
       speakingQuestions: [
         {
           id: 'sq1',

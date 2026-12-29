@@ -151,7 +151,11 @@ export default function History({ lessons, sessionId, interview }) {
   return (
     <section className="ear-stack">
       <h1>
-        {sessionId ? (interview ? 'Kết thúc phỏng vấn' : 'Kết thúc phiên nói') : 'Lịch sử Speaking'}
+        {sessionId
+          ? interview
+            ? 'Kết thúc phỏng vấn'
+            : 'Kết thúc phiên nói'
+          : 'Lịch sử và bản thu'}
       </h1>
       <Storage />
       {sessionId ? (
