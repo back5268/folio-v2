@@ -43,8 +43,22 @@ export default function Listening() {
   )
   useLayoutEffect(() => {
     if (mode) stopPlaylist()
-    return () => {
+    // A lazy route can keep Listening mounted after HashRouter updates the URL.
+    // Cancel before a late audio callback can start another sentence.
+    const route = () => window.location.hash.split('?')[0]
+    const initial = route()
+    const stopLesson = () => {
       if (engine.owner() !== 'playlist') engine.stop()
+    }
+    const checkRoute = () => {
+      if (route() !== initial) stopLesson()
+    }
+    window.navigation?.addEventListener('currententrychange', checkRoute)
+    window.addEventListener('popstate', checkRoute)
+    return () => {
+      window.navigation?.removeEventListener('currententrychange', checkRoute)
+      window.removeEventListener('popstate', checkRoute)
+      stopLesson()
     }
   }, [mode, lessonId])
   if (!data) return <Loading />

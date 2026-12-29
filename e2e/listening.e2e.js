@@ -21,12 +21,15 @@ test.beforeEach(async ({ page: p }) => {
       getVoices: () => window.voices,
       speak: (m) => {
         window.spoken.push({ text: m.text, name: m.voice.name, speed: m.rate })
+        window.speechCanceled = false
         window.end = m.onend
         m.onstart?.()
       },
       pause() {},
       resume() {},
-      cancel() {},
+      cancel() {
+        window.speechCanceled = true
+      },
     })
     Object.defineProperty(window, 'speechSynthesis', { value: speech })
     Object.defineProperty(window, 'SpeechSynthesisUtterance', {
@@ -116,8 +119,25 @@ test('async voice selection and fallback, listen follows distinct speakers and s
   ])
   await p.getByLabel('Transcript').uncheck()
   await expect(p.locator('main')).not.toContainText('photos')
-  await p.locator('nav a[href="#/grammar"]').click()
-  await p.evaluate(() => window.end())
+  // Keep the destination suspended while the old voice delivers a late end event.
+  const grammar = Promise.withResolvers()
+  await p.route(/\/Grammar(?:-[\w-]+)?\.jsx?(?:\?.*)?$/, async (route) => {
+    await grammar.promise
+    await route.continue()
+  })
+  try {
+    await p.locator('nav a[href="#/grammar"]').click()
+    await expect(p).toHaveURL(/#\/grammar$/)
+    const canceled = await p.evaluate(() => {
+      const stopped = window.speechCanceled
+      window.end()
+      return stopped
+    })
+    expect(canceled).toBe(true)
+  } finally {
+    grammar.resolve()
+  }
+  await expect(p.locator('.ref-book')).toBeVisible()
   expect(await p.evaluate(() => window.spoken.length)).toBe(2)
 })
 test('Independent role-play waits until user continues, shadowing can wait indefinitely', async ({
