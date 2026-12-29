@@ -1,3 +1,4 @@
+import { snapshot, checkExtensions, restoreExtensions, writeTables } from './extensions'
 import { oldLessons, oldPatterns } from '../services/legacy'
 import { z } from 'zod'
 import { blankPrompt, combinedId, combinedKey, filters, orders } from '../services/combined'
@@ -153,7 +154,7 @@ const schemas = {
     }),
   }),
 }
-export const backup = () =>
+const original = () =>
   db.transaction('r', personal, async () => ({
     format: 'folio-v2',
     version: 1,
@@ -162,12 +163,21 @@ export const backup = () =>
       await Promise.all(personal.map(async (name) => [name, await db[name].toArray()])),
     ),
   }))
+export async function backup() {
+  const [base, extensions] = await Promise.all([original(), snapshot()])
+  return { ...base, schemaVersion: 2, extensions }
+}
 function requireValid(ok) {
   if (!ok) throw Error('Tệp không hợp lệ hoặc không tương thích với thư viện này.')
 }
 export async function inspectBackup(payload) {
   requireValid(payload?.format === 'folio-v2' && payload.version === 1 && payload.tables)
+  requireValid(
+    payload.schemaVersion === 2 ||
+      (payload.schemaVersion === undefined && payload.extensions === undefined),
+  )
   const tables = {}
+  if (payload.schemaVersion === 2) tables.extensions = checkExtensions(payload.extensions)
   for (const name of personal) {
     const parsed = schemas[name].array().safeParse(payload.tables[name])
     requireValid(
@@ -312,12 +322,16 @@ export async function inspectBackup(payload) {
   }
   return tables
 }
-export async function restore(payload) {
+export async function restore(payload, policy = 'replace') {
+  requireValid(['skip', 'update', 'replace'].includes(policy))
   const tables = await inspectBackup(payload)
-  await db.transaction('rw', personal, async () => {
-    for (const name of personal) {
-      await db[name].clear()
-      await db[name].bulkAdd(tables[name])
-    }
-  })
+  // IndexedDB transactions cannot span databases. Roll back the extension store if V2 fails.
+  const previous = tables.extensions && (await snapshot())
+  if (previous) await restoreExtensions(tables.extensions, policy)
+  try {
+    await writeTables(db, personal, tables, policy)
+  } catch (error) {
+    if (previous) await restoreExtensions(previous, 'replace')
+    throw error
+  }
 }

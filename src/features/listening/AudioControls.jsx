@@ -24,6 +24,7 @@ export function AudioControls({
   lesson,
   play,
   owner = 'lesson',
+  blocked = false,
   label = 'Phát câu',
   stop = engine.stop,
 }) {
@@ -33,13 +34,13 @@ export function AudioControls({
   const waiting = active && phase === 'waiting'
   return (
     <div className="ear-controls">
-      <IconButton label="Phát lại" onClick={play}>
+      <IconButton label="Phát lại" disabled={blocked} onClick={play}>
         <RotateCcw />
       </IconButton>
       <IconButton
         className="ear-play"
         label={!active ? label : paused ? 'Tiếp tục phát' : 'Tạm dừng'}
-        disabled={active && phase === 'loading'}
+        disabled={(!active && blocked) || (active && phase === 'loading')}
         onClick={!active ? play : paused ? engine.resume : engine.pause}
       >
         {active && !paused ? <Pause /> : <Play fill="currentColor" />}

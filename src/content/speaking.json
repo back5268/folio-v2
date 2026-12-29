@@ -1,0 +1,1968 @@
+{
+  "schemaVersion": 2,
+  "lessons": [
+    {
+      "id": "folio-speaking",
+      "title": "Folio Speaking",
+      "level": "A2",
+      "topic": "Speaking",
+      "type": "speaking",
+      "sentencePractice": [
+        {
+          "id": "v1-1",
+          "level": "A1",
+          "topic": "Daily Routine",
+          "text": "I wake up before my alarm goes off.",
+          "translation": "Tôi thức dậy trước khi chuông báo thức reo.",
+          "alternatives": [],
+          "structureHint": "before + S + V",
+          "keywordHints": ["wake", "alarm", "goes"]
+        },
+        {
+          "id": "v1-2",
+          "level": "A1",
+          "topic": "Daily Routine",
+          "text": "I spend ten minutes stretching every morning.",
+          "translation": "Mỗi sáng tôi dành mười phút giãn cơ.",
+          "alternatives": [],
+          "structureHint": "spend time + V-ing",
+          "keywordHints": ["spend", "minutes", "stretching", "every"]
+        },
+        {
+          "id": "v1-3",
+          "level": "A1",
+          "topic": "Daily Routine",
+          "text": "I usually have a little milk with breakfast.",
+          "translation": "Tôi thường uống một ít sữa vào bữa sáng.",
+          "alternatives": [],
+          "structureHint": "a little + danh từ không đếm được",
+          "keywordHints": ["usually", "little", "milk", "breakfast"]
+        },
+        {
+          "id": "v1-4",
+          "level": "A1",
+          "topic": "Daily Routine",
+          "text": "How long does it take you to get to work?",
+          "translation": "Bạn đi làm mất bao lâu?",
+          "alternatives": ["How long is your commute?"],
+          "structureHint": "How long does it take + O + to V?",
+          "keywordHints": ["long", "take", "work"]
+        },
+        {
+          "id": "v1-5",
+          "level": "A1",
+          "topic": "Daily Routine",
+          "text": "I'm waiting for the bus right now.",
+          "translation": "Lúc này tôi đang đợi xe buýt.",
+          "alternatives": [],
+          "structureHint": "be + V-ing",
+          "keywordHints": ["waiting", "right"]
+        },
+        {
+          "id": "v1-6",
+          "level": "A2",
+          "topic": "Daily Routine",
+          "text": "My shift starts at a quarter to nine.",
+          "translation": "Ca của tôi bắt đầu lúc chín giờ kém mười lăm.",
+          "alternatives": [],
+          "structureHint": "at + giờ",
+          "keywordHints": ["shift", "starts", "quarter", "nine"]
+        },
+        {
+          "id": "v1-7",
+          "level": "A2",
+          "topic": "Daily Routine",
+          "text": "I eat lunch earlier than my colleagues.",
+          "translation": "Tôi ăn trưa sớm hơn đồng nghiệp.",
+          "alternatives": [],
+          "structureHint": "earlier than",
+          "keywordHints": ["lunch", "earlier", "colleagues"]
+        },
+        {
+          "id": "v1-8",
+          "level": "A2",
+          "topic": "Daily Routine",
+          "text": "I need to buy a few things on my way home.",
+          "translation": "Tôi cần mua vài món trên đường về.",
+          "alternatives": [],
+          "structureHint": "a few + danh từ số nhiều",
+          "keywordHints": ["need", "things", "home"]
+        },
+        {
+          "id": "v1-9",
+          "level": "A2",
+          "topic": "Daily Routine",
+          "text": "I'm too tired to cook tonight.",
+          "translation": "Tối nay tôi quá mệt để nấu ăn.",
+          "alternatives": [],
+          "structureHint": "too + Adj + to V",
+          "keywordHints": ["tired", "cook", "tonight"]
+        },
+        {
+          "id": "v1-10",
+          "level": "A2",
+          "topic": "Daily Routine",
+          "text": "I never check my phone in bed.",
+          "translation": "Tôi không bao giờ xem điện thoại trên giường.",
+          "alternatives": [],
+          "structureHint": "never + V",
+          "keywordHints": ["never", "check", "phone"]
+        },
+        {
+          "id": "v2-1",
+          "level": "A1",
+          "topic": "Family and Friends",
+          "text": "My sister is two years older than me.",
+          "translation": "Chị tôi hơn tôi hai tuổi.",
+          "alternatives": [],
+          "structureHint": "số năm + older than",
+          "keywordHints": ["sister", "years", "older"]
+        },
+        {
+          "id": "v2-2",
+          "level": "A1",
+          "topic": "Family and Friends",
+          "text": "There are five people in my family.",
+          "translation": "Nhà tôi có năm người.",
+          "alternatives": [],
+          "structureHint": "There are + N số nhiều",
+          "keywordHints": ["five", "people", "family"]
+        },
+        {
+          "id": "v2-3",
+          "level": "A1",
+          "topic": "Family and Friends",
+          "text": "My parents live in a village near the sea.",
+          "translation": "Bố mẹ tôi ở một làng gần biển.",
+          "alternatives": [],
+          "structureHint": "in + địa điểm",
+          "keywordHints": ["parents", "live", "village", "near"]
+        },
+        {
+          "id": "v2-4",
+          "level": "A1",
+          "topic": "Family and Friends",
+          "text": "I'm helping my brother with his homework.",
+          "translation": "Tôi đang giúp em trai làm bài tập.",
+          "alternatives": [],
+          "structureHint": "help someone with something",
+          "keywordHints": ["helping", "brother", "homework"]
+        },
+        {
+          "id": "v2-5",
+          "level": "A1",
+          "topic": "Family and Friends",
+          "text": "We call each other on Sundays.",
+          "translation": "Chúng tôi gọi cho nhau vào Chủ nhật hằng tuần.",
+          "alternatives": [],
+          "structureHint": "each other",
+          "keywordHints": ["call", "each", "other", "sundays"]
+        },
+        {
+          "id": "v2-6",
+          "level": "A2",
+          "topic": "Family and Friends",
+          "text": "My aunt has just moved into a new flat.",
+          "translation": "Dì tôi vừa dọn vào căn hộ mới.",
+          "alternatives": [],
+          "structureHint": "have/has just + V3",
+          "keywordHints": ["aunt", "just", "moved", "into"]
+        },
+        {
+          "id": "v2-7",
+          "level": "A2",
+          "topic": "Family and Friends",
+          "text": "I've known my best friend since primary school.",
+          "translation": "Tôi quen bạn thân từ hồi tiểu học.",
+          "alternatives": [],
+          "structureHint": "have known + since",
+          "keywordHints": ["known", "best", "friend", "since"]
+        },
+        {
+          "id": "v2-8",
+          "level": "A2",
+          "topic": "Family and Friends",
+          "text": "Do you get on well with your neighbours?",
+          "translation": "Bạn có hòa thuận với hàng xóm không?",
+          "alternatives": [],
+          "structureHint": "get on well with",
+          "keywordHints": ["well", "neighbours"]
+        },
+        {
+          "id": "v2-9",
+          "level": "A2",
+          "topic": "Family and Friends",
+          "text": "The man who lives next door is my cousin.",
+          "translation": "Người đàn ông ở nhà bên là anh họ tôi.",
+          "alternatives": [],
+          "structureHint": "who + V",
+          "keywordHints": ["lives", "next", "door", "cousin"]
+        },
+        {
+          "id": "v2-10",
+          "level": "A2",
+          "topic": "Family and Friends",
+          "text": "If you're free, come over for dinner.",
+          "translation": "Nếu bạn rảnh, qua nhà tôi ăn tối nhé.",
+          "alternatives": [],
+          "structureHint": "If + hiện tại, câu mệnh lệnh",
+          "keywordHints": ["free", "come", "over", "dinner"]
+        },
+        {
+          "id": "v3-1",
+          "level": "A1",
+          "topic": "Hobbies",
+          "text": "I'm interested in learning to play the guitar.",
+          "translation": "Tôi thích tìm hiểu cách chơi đàn ghi-ta.",
+          "alternatives": [],
+          "structureHint": "be interested in + V-ing",
+          "keywordHints": ["interested", "learning", "play", "guitar"]
+        },
+        {
+          "id": "v3-2",
+          "level": "A1",
+          "topic": "Hobbies",
+          "text": "Reading helps me relax after work.",
+          "translation": "Đọc sách giúp tôi thư giãn sau giờ làm.",
+          "alternatives": [],
+          "structureHint": "V-ing làm chủ ngữ",
+          "keywordHints": ["reading", "helps", "relax", "after"]
+        },
+        {
+          "id": "v3-3",
+          "level": "A1",
+          "topic": "Hobbies",
+          "text": "We go cycling twice a week.",
+          "translation": "Chúng tôi đạp xe hai lần mỗi tuần.",
+          "alternatives": [],
+          "structureHint": "go + V-ing",
+          "keywordHints": ["cycling", "twice", "week"]
+        },
+        {
+          "id": "v3-4",
+          "level": "A1",
+          "topic": "Hobbies",
+          "text": "I'd like to try something new.",
+          "translation": "Tôi muốn thử điều gì đó mới.",
+          "alternatives": [],
+          "structureHint": "something + Adj",
+          "keywordHints": ["like", "something"]
+        },
+        {
+          "id": "v3-5",
+          "level": "A1",
+          "topic": "Hobbies",
+          "text": "Can you teach me how to draw a face?",
+          "translation": "Bạn có thể dạy tôi cách vẽ khuôn mặt không?",
+          "alternatives": [],
+          "structureHint": "teach + O + how to V",
+          "keywordHints": ["teach", "draw", "face"]
+        },
+        {
+          "id": "v3-6",
+          "level": "A2",
+          "topic": "Hobbies",
+          "text": "I prefer swimming to running.",
+          "translation": "Tôi thích bơi hơn chạy.",
+          "alternatives": [],
+          "structureHint": "prefer V-ing to V-ing",
+          "keywordHints": ["prefer", "swimming", "running"]
+        },
+        {
+          "id": "v3-7",
+          "level": "A2",
+          "topic": "Hobbies",
+          "text": "I bought this camera to take pictures of birds.",
+          "translation": "Tôi mua máy ảnh này để chụp chim.",
+          "alternatives": [],
+          "structureHint": "to V chỉ mục đích",
+          "keywordHints": ["bought", "camera", "take", "pictures"]
+        },
+        {
+          "id": "v3-8",
+          "level": "A2",
+          "topic": "Hobbies",
+          "text": "My shoes aren't comfortable enough for hiking.",
+          "translation": "Giày của tôi không đủ thoải mái để đi bộ đường dài.",
+          "alternatives": [],
+          "structureHint": "Adj + enough",
+          "keywordHints": ["shoes", "aren", "comfortable", "enough"]
+        },
+        {
+          "id": "v3-9",
+          "level": "A2",
+          "topic": "Hobbies",
+          "text": "I haven't played chess for months.",
+          "translation": "Đã mấy tháng rồi tôi chưa chơi cờ vua.",
+          "alternatives": [],
+          "structureHint": "haven't + V3 + for",
+          "keywordHints": ["haven", "played", "chess", "months"]
+        },
+        {
+          "id": "v3-10",
+          "level": "A2",
+          "topic": "Hobbies",
+          "text": "What do you enjoy doing in your free time?",
+          "translation": "Bạn thích làm gì lúc rảnh?",
+          "alternatives": [],
+          "structureHint": "enjoy + V-ing",
+          "keywordHints": ["enjoy", "doing", "free", "time"]
+        },
+        {
+          "id": "v4-1",
+          "level": "A1",
+          "topic": "Food and Shopping",
+          "text": "Could I have a glass of orange juice?",
+          "translation": "Cho tôi một cốc nước cam được không?",
+          "alternatives": [],
+          "structureHint": "Could I have + N?",
+          "keywordHints": ["glass", "orange", "juice"]
+        },
+        {
+          "id": "v4-2",
+          "level": "A1",
+          "topic": "Food and Shopping",
+          "text": "How much flour do we need?",
+          "translation": "Chúng ta cần bao nhiêu bột mì?",
+          "alternatives": [],
+          "structureHint": "How much + N không đếm được?",
+          "keywordHints": ["much", "flour", "need"]
+        },
+        {
+          "id": "v4-3",
+          "level": "A1",
+          "topic": "Food and Shopping",
+          "text": "There are only a few eggs left.",
+          "translation": "Chỉ còn vài quả trứng.",
+          "alternatives": [],
+          "structureHint": "a few + N số nhiều",
+          "keywordHints": ["only", "eggs", "left"]
+        },
+        {
+          "id": "v4-4",
+          "level": "A1",
+          "topic": "Food and Shopping",
+          "text": "This soup needs a little more salt.",
+          "translation": "Món súp cần thêm chút muối.",
+          "alternatives": [],
+          "structureHint": "a little more + N",
+          "keywordHints": ["soup", "needs", "little", "more"]
+        },
+        {
+          "id": "v4-5",
+          "level": "A1",
+          "topic": "Food and Shopping",
+          "text": "I'd rather have tea than coffee.",
+          "translation": "Tôi muốn dùng trà hơn cà phê.",
+          "alternatives": [],
+          "structureHint": "would rather + V + than + V/N",
+          "keywordHints": ["rather", "coffee"]
+        },
+        {
+          "id": "v4-6",
+          "level": "A2",
+          "topic": "Food and Shopping",
+          "text": "Is there a cheaper one in blue?",
+          "translation": "Có cái nào màu xanh dương rẻ hơn không?",
+          "alternatives": [],
+          "structureHint": "so sánh hơn + one",
+          "keywordHints": ["cheaper", "blue"]
+        },
+        {
+          "id": "v4-7",
+          "level": "A2",
+          "topic": "Food and Shopping",
+          "text": "Can I try these shoes on?",
+          "translation": "Tôi thử đôi giày này được không?",
+          "alternatives": ["May I try on these shoes?"],
+          "structureHint": "try + O + on",
+          "keywordHints": ["shoes"]
+        },
+        {
+          "id": "v4-8",
+          "level": "A2",
+          "topic": "Food and Shopping",
+          "text": "We haven't got enough money for both.",
+          "translation": "Chúng tôi không đủ tiền mua cả hai.",
+          "alternatives": [],
+          "structureHint": "enough + N",
+          "keywordHints": ["haven", "enough", "money", "both"]
+        },
+        {
+          "id": "v4-9",
+          "level": "A2",
+          "topic": "Food and Shopping",
+          "text": "The market closes earlier on Fridays.",
+          "translation": "Chợ đóng cửa sớm hơn vào thứ Sáu.",
+          "alternatives": [],
+          "structureHint": "on + thứ",
+          "keywordHints": ["market", "closes", "earlier", "fridays"]
+        },
+        {
+          "id": "v4-10",
+          "level": "A2",
+          "topic": "Food and Shopping",
+          "text": "Please tell me if this dish contains nuts.",
+          "translation": "Làm ơn cho tôi biết món này có các loại hạt không.",
+          "alternatives": [],
+          "structureHint": "tell me if + S + V",
+          "keywordHints": ["please", "tell", "dish", "contains"]
+        },
+        {
+          "id": "v5-1",
+          "level": "A2",
+          "topic": "Travel",
+          "text": "Which train goes to the airport?",
+          "translation": "Tàu nào đi đến sân bay?",
+          "alternatives": [],
+          "structureHint": "Which + N làm chủ ngữ",
+          "keywordHints": ["which", "train", "goes", "airport"]
+        },
+        {
+          "id": "v5-2",
+          "level": "A2",
+          "topic": "Travel",
+          "text": "Could you tell me where the station is?",
+          "translation": "Bạn chỉ giúp tôi nhà ga ở đâu được không?",
+          "alternatives": [],
+          "structureHint": "Could you tell me where + S + V?",
+          "keywordHints": ["tell", "station"]
+        },
+        {
+          "id": "v5-3",
+          "level": "A2",
+          "topic": "Travel",
+          "text": "We arrived at the hotel after midnight.",
+          "translation": "Chúng tôi đến khách sạn sau nửa đêm.",
+          "alternatives": [],
+          "structureHint": "arrive at + địa điểm cụ thể",
+          "keywordHints": ["arrived", "hotel", "after", "midnight"]
+        },
+        {
+          "id": "v5-4",
+          "level": "A2",
+          "topic": "Travel",
+          "text": "I booked a room that overlooks the river.",
+          "translation": "Tôi đặt phòng nhìn ra sông.",
+          "alternatives": [],
+          "structureHint": "that + V",
+          "keywordHints": ["booked", "room", "overlooks", "river"]
+        },
+        {
+          "id": "v5-5",
+          "level": "A2",
+          "topic": "Travel",
+          "text": "You must show your passport here.",
+          "translation": "Bạn phải xuất trình hộ chiếu ở đây.",
+          "alternatives": [],
+          "structureHint": "must + V",
+          "keywordHints": ["must", "show", "passport", "here"]
+        },
+        {
+          "id": "v5-6",
+          "level": "A2",
+          "topic": "Travel",
+          "text": "It might be cheaper to travel by bus.",
+          "translation": "Đi xe buýt có thể rẻ hơn.",
+          "alternatives": [],
+          "structureHint": "might be + Adj",
+          "keywordHints": ["might", "cheaper", "travel"]
+        },
+        {
+          "id": "v5-7",
+          "level": "A2",
+          "topic": "Travel",
+          "text": "How long does it take to walk there?",
+          "translation": "Đi bộ tới đó mất bao lâu?",
+          "alternatives": [],
+          "structureHint": "How long does it take to V?",
+          "keywordHints": ["long", "take", "walk"]
+        },
+        {
+          "id": "v5-8",
+          "level": "A2",
+          "topic": "Travel",
+          "text": "We got lost while we were looking for the museum.",
+          "translation": "Chúng tôi bị lạc khi đang tìm bảo tàng.",
+          "alternatives": [],
+          "structureHint": "while + quá khứ tiếp diễn",
+          "keywordHints": ["lost", "while", "were", "looking"]
+        },
+        {
+          "id": "v5-9",
+          "level": "A2",
+          "topic": "Travel",
+          "text": "I've never travelled alone before.",
+          "translation": "Trước đây tôi chưa bao giờ đi du lịch một mình.",
+          "alternatives": [],
+          "structureHint": "have never + V3",
+          "keywordHints": ["never", "travelled", "alone"]
+        },
+        {
+          "id": "v5-10",
+          "level": "A2",
+          "topic": "Travel",
+          "text": "Let's stop somewhere quiet for lunch.",
+          "translation": "Mình dừng ở chỗ nào yên tĩnh để ăn trưa đi.",
+          "alternatives": [],
+          "structureHint": "somewhere + Adj",
+          "keywordHints": ["stop", "somewhere", "quiet", "lunch"]
+        },
+        {
+          "id": "v6-1",
+          "level": "A2",
+          "topic": "Past Experiences",
+          "text": "I visited a fishing village last summer.",
+          "translation": "Hè năm ngoái tôi thăm một làng chài.",
+          "alternatives": [],
+          "structureHint": "V2 + last",
+          "keywordHints": ["visited", "fishing", "village", "last"]
+        },
+        {
+          "id": "v6-2",
+          "level": "A2",
+          "topic": "Past Experiences",
+          "text": "Have you ever tried skiing?",
+          "translation": "Bạn đã từng thử trượt tuyết chưa?",
+          "alternatives": [],
+          "structureHint": "Have you ever + V3?",
+          "keywordHints": ["ever", "tried", "skiing"]
+        },
+        {
+          "id": "v6-3",
+          "level": "A2",
+          "topic": "Past Experiences",
+          "text": "I used to take the bus to school.",
+          "translation": "Tôi từng đi học bằng xe buýt.",
+          "alternatives": [],
+          "structureHint": "used to + V",
+          "keywordHints": ["used", "take", "school"]
+        },
+        {
+          "id": "v6-4",
+          "level": "A2",
+          "topic": "Past Experiences",
+          "text": "It was raining when we left home.",
+          "translation": "Lúc chúng tôi ra khỏi nhà trời đang mưa.",
+          "alternatives": [],
+          "structureHint": "was/were + V-ing + when",
+          "keywordHints": ["raining", "left", "home"]
+        },
+        {
+          "id": "v6-5",
+          "level": "A2",
+          "topic": "Past Experiences",
+          "text": "I didn't understand what she meant.",
+          "translation": "Tôi không hiểu ý cô ấy.",
+          "alternatives": [],
+          "structureHint": "didn't + V",
+          "keywordHints": ["didn", "understand", "meant"]
+        },
+        {
+          "id": "v6-6",
+          "level": "A2",
+          "topic": "Past Experiences",
+          "text": "We took a cooking class together in May.",
+          "translation": "Tháng Năm chúng tôi cùng học nấu ăn.",
+          "alternatives": [],
+          "structureHint": "in + tháng",
+          "keywordHints": ["took", "cooking", "class", "together"]
+        },
+        {
+          "id": "v6-7",
+          "level": "A2",
+          "topic": "Past Experiences",
+          "text": "That was the best meal I've ever had.",
+          "translation": "Đó là bữa ăn ngon nhất tôi từng ăn.",
+          "alternatives": [],
+          "structureHint": "the best + N + have ever + V3",
+          "keywordHints": ["best", "meal", "ever"]
+        },
+        {
+          "id": "v6-8",
+          "level": "A2",
+          "topic": "Past Experiences",
+          "text": "I've been to Singapore twice.",
+          "translation": "Tôi đã đến Singapore hai lần.",
+          "alternatives": [],
+          "structureHint": "have been to",
+          "keywordHints": ["singapore", "twice"]
+        },
+        {
+          "id": "v6-9",
+          "level": "A2",
+          "topic": "Past Experiences",
+          "text": "I learnt how to swim when I was twelve.",
+          "translation": "Tôi học bơi năm mười hai tuổi.",
+          "alternatives": [],
+          "structureHint": "learn how to + V",
+          "keywordHints": ["learnt", "swim", "twelve"]
+        },
+        {
+          "id": "v6-10",
+          "level": "A2",
+          "topic": "Past Experiences",
+          "text": "The trip taught me to plan ahead.",
+          "translation": "Chuyến đi dạy tôi biết lên kế hoạch trước.",
+          "alternatives": [],
+          "structureHint": "teach + O + to V",
+          "keywordHints": ["trip", "taught", "plan", "ahead"]
+        },
+        {
+          "id": "v7-1",
+          "level": "A2",
+          "topic": "Future Plans",
+          "text": "I'm going to visit my grandparents next month.",
+          "translation": "Tháng tới tôi định thăm ông bà.",
+          "alternatives": [],
+          "structureHint": "be going to + V",
+          "keywordHints": ["going", "visit", "grandparents", "next"]
+        },
+        {
+          "id": "v7-2",
+          "level": "A2",
+          "topic": "Future Plans",
+          "text": "We're meeting the guide at seven tomorrow.",
+          "translation": "Bảy giờ mai chúng tôi gặp hướng dẫn viên.",
+          "alternatives": [],
+          "structureHint": "hiện tại tiếp diễn chỉ lịch hẹn",
+          "keywordHints": ["meeting", "guide", "seven", "tomorrow"]
+        },
+        {
+          "id": "v7-3",
+          "level": "A2",
+          "topic": "Future Plans",
+          "text": "I'll call you as soon as I arrive.",
+          "translation": "Tôi sẽ gọi ngay khi đến nơi.",
+          "alternatives": [],
+          "structureHint": "as soon as + hiện tại đơn",
+          "keywordHints": ["call", "soon", "arrive"]
+        },
+        {
+          "id": "v7-4",
+          "level": "A2",
+          "topic": "Future Plans",
+          "text": "I hope to start my own business one day.",
+          "translation": "Tôi hy vọng một ngày nào đó tự kinh doanh.",
+          "alternatives": [],
+          "structureHint": "hope to + V",
+          "keywordHints": ["hope", "start", "business"]
+        },
+        {
+          "id": "v7-5",
+          "level": "A2",
+          "topic": "Future Plans",
+          "text": "We're saving money to buy a small house.",
+          "translation": "Chúng tôi đang tiết kiệm để mua nhà nhỏ.",
+          "alternatives": [],
+          "structureHint": "to V chỉ mục đích",
+          "keywordHints": ["saving", "money", "small", "house"]
+        },
+        {
+          "id": "v7-6",
+          "level": "A2",
+          "topic": "Future Plans",
+          "text": "If I have time, I'll join you.",
+          "translation": "Nếu có thời gian tôi sẽ tham gia cùng bạn.",
+          "alternatives": [],
+          "structureHint": "If + hiện tại, will + V",
+          "keywordHints": ["time", "join"]
+        },
+        {
+          "id": "v7-7",
+          "level": "A2",
+          "topic": "Future Plans",
+          "text": "I might take a course in design.",
+          "translation": "Có thể tôi sẽ học một khóa thiết kế.",
+          "alternatives": [],
+          "structureHint": "might + V",
+          "keywordHints": ["might", "take", "course", "design"]
+        },
+        {
+          "id": "v7-8",
+          "level": "A2",
+          "topic": "Future Plans",
+          "text": "What are you planning to do after graduation?",
+          "translation": "Sau khi tốt nghiệp bạn định làm gì?",
+          "alternatives": [],
+          "structureHint": "plan to + V",
+          "keywordHints": ["planning", "after", "graduation"]
+        },
+        {
+          "id": "v7-9",
+          "level": "A2",
+          "topic": "Future Plans",
+          "text": "We need to prepare for the trip.",
+          "translation": "Chúng ta cần chuẩn bị cho chuyến đi.",
+          "alternatives": [],
+          "structureHint": "prepare for + N",
+          "keywordHints": ["need", "prepare", "trip"]
+        },
+        {
+          "id": "v7-10",
+          "level": "A2",
+          "topic": "Future Plans",
+          "text": "I'm preparing to move to another city.",
+          "translation": "Tôi đang chuẩn bị chuyển đến thành phố khác.",
+          "alternatives": [],
+          "structureHint": "prepare to + V",
+          "keywordHints": ["preparing", "move", "another", "city"]
+        },
+        {
+          "id": "v8-1",
+          "level": "A2",
+          "topic": "Learning English",
+          "text": "I spend half an hour practising English every day.",
+          "translation": "Mỗi ngày tôi dành nửa tiếng luyện tiếng Anh.",
+          "alternatives": [],
+          "structureHint": "spend time + V-ing",
+          "keywordHints": ["spend", "half", "hour", "practising"]
+        },
+        {
+          "id": "v8-2",
+          "level": "A2",
+          "topic": "Learning English",
+          "text": "I find it hard to understand fast speech.",
+          "translation": "Tôi thấy khó hiểu khi người khác nói nhanh.",
+          "alternatives": [],
+          "structureHint": "find it + Adj + to V",
+          "keywordHints": ["find", "hard", "understand", "fast"]
+        },
+        {
+          "id": "v8-3",
+          "level": "A2",
+          "topic": "Learning English",
+          "text": "Please speak a little more slowly.",
+          "translation": "Làm ơn nói chậm hơn một chút.",
+          "alternatives": ["Could you speak a bit more slowly?"],
+          "structureHint": "a little + so sánh hơn",
+          "keywordHints": ["please", "speak", "little", "more"]
+        },
+        {
+          "id": "v8-4",
+          "level": "A2",
+          "topic": "Learning English",
+          "text": "I write down new words so I can review them.",
+          "translation": "Tôi ghi lại từ mới để có thể ôn tập.",
+          "alternatives": [],
+          "structureHint": "so + S + can + V",
+          "keywordHints": ["write", "down", "words", "review"]
+        },
+        {
+          "id": "v8-5",
+          "level": "A2",
+          "topic": "Learning English",
+          "text": "I'm not afraid of making mistakes anymore.",
+          "translation": "Tôi không còn sợ mắc lỗi nữa.",
+          "alternatives": [],
+          "structureHint": "be afraid of + V-ing",
+          "keywordHints": ["afraid", "making", "mistakes", "anymore"]
+        },
+        {
+          "id": "v8-6",
+          "level": "A2",
+          "topic": "Learning English",
+          "text": "I've been in this class for six weeks.",
+          "translation": "Tôi học lớp này được sáu tuần rồi.",
+          "alternatives": [],
+          "structureHint": "have been + for",
+          "keywordHints": ["class", "weeks"]
+        },
+        {
+          "id": "v8-7",
+          "level": "A2",
+          "topic": "Learning English",
+          "text": "What does this phrase mean in Vietnamese?",
+          "translation": "Cụm này nghĩa là gì trong tiếng Việt?",
+          "alternatives": [],
+          "structureHint": "What does + S + mean?",
+          "keywordHints": ["phrase", "mean", "vietnamese"]
+        },
+        {
+          "id": "v8-8",
+          "level": "A2",
+          "topic": "Learning English",
+          "text": "My teacher encourages us to ask questions.",
+          "translation": "Giáo viên khuyến khích chúng tôi đặt câu hỏi.",
+          "alternatives": [],
+          "structureHint": "encourage + O + to V",
+          "keywordHints": ["teacher", "encourages", "questions"]
+        },
+        {
+          "id": "v8-9",
+          "level": "A2",
+          "topic": "Learning English",
+          "text": "I'm satisfied with my progress this month.",
+          "translation": "Tôi hài lòng với tiến bộ tháng này.",
+          "alternatives": [],
+          "structureHint": "be satisfied with",
+          "keywordHints": ["satisfied", "progress", "month"]
+        },
+        {
+          "id": "v8-10",
+          "level": "A2",
+          "topic": "Learning English",
+          "text": "The more I listen, the more I understand.",
+          "translation": "Càng nghe tôi càng hiểu.",
+          "alternatives": [],
+          "structureHint": "the more ..., the more ...",
+          "keywordHints": ["more", "listen", "more", "understand"]
+        },
+        {
+          "id": "v9-1",
+          "level": "A2",
+          "topic": "Work and Career",
+          "text": "I work at a small office near the station.",
+          "translation": "Tôi làm ở văn phòng nhỏ gần nhà ga.",
+          "alternatives": [],
+          "structureHint": "work at + nơi làm",
+          "keywordHints": ["work", "small", "office", "near"]
+        },
+        {
+          "id": "v9-2",
+          "level": "A2",
+          "topic": "Work and Career",
+          "text": "I work for an international company.",
+          "translation": "Tôi làm cho một công ty quốc tế.",
+          "alternatives": [],
+          "structureHint": "work for + tổ chức",
+          "keywordHints": ["work", "international", "company"]
+        },
+        {
+          "id": "v9-3",
+          "level": "A2",
+          "topic": "Work and Career",
+          "text": "I work with customers in different countries.",
+          "translation": "Tôi làm việc với khách hàng ở nhiều nước.",
+          "alternatives": [],
+          "structureHint": "work with + người",
+          "keywordHints": ["work", "customers", "different", "countries"]
+        },
+        {
+          "id": "v9-4",
+          "level": "A2",
+          "topic": "Work and Career",
+          "text": "I'm working on a new booking system.",
+          "translation": "Tôi đang làm một hệ thống đặt chỗ mới.",
+          "alternatives": [],
+          "structureHint": "work on + dự án",
+          "keywordHints": ["working", "booking", "system"]
+        },
+        {
+          "id": "v9-5",
+          "level": "A2",
+          "topic": "Work and Career",
+          "text": "I have experience managing a small team.",
+          "translation": "Tôi có kinh nghiệm quản lý nhóm nhỏ.",
+          "alternatives": [],
+          "structureHint": "have experience + V-ing",
+          "keywordHints": ["experience", "managing", "small", "team"]
+        },
+        {
+          "id": "v9-6",
+          "level": "A2",
+          "topic": "Work and Career",
+          "text": "I want to find a job that allows me to work remotely.",
+          "translation": "Tôi muốn tìm một công việc cho phép tôi làm từ xa.",
+          "alternatives": ["I'm looking for a job that lets me work from home."],
+          "structureHint": "allow + O + to V",
+          "keywordHints": ["find", "allows", "work", "remotely"]
+        },
+        {
+          "id": "v9-7",
+          "level": "A2",
+          "topic": "Work and Career",
+          "text": "How do you prepare for an interview?",
+          "translation": "Bạn chuẩn bị cho buổi phỏng vấn như thế nào?",
+          "alternatives": [],
+          "structureHint": "prepare for + N",
+          "keywordHints": ["prepare", "interview"]
+        },
+        {
+          "id": "v9-8",
+          "level": "A2",
+          "topic": "Work and Career",
+          "text": "I'm preparing to give a short presentation.",
+          "translation": "Tôi đang chuẩn bị thuyết trình ngắn.",
+          "alternatives": [],
+          "structureHint": "prepare to + V",
+          "keywordHints": ["preparing", "give", "short", "presentation"]
+        },
+        {
+          "id": "v9-9",
+          "level": "A2",
+          "topic": "Work and Career",
+          "text": "I left my last job to learn new skills.",
+          "translation": "Tôi nghỉ việc cũ để học kỹ năng mới.",
+          "alternatives": [],
+          "structureHint": "left + O + to V",
+          "keywordHints": ["left", "last", "learn", "skills"]
+        },
+        {
+          "id": "v9-10",
+          "level": "A2",
+          "topic": "Work and Career",
+          "text": "I'd like to take on more responsibility.",
+          "translation": "Tôi muốn nhận thêm trách nhiệm.",
+          "alternatives": [],
+          "structureHint": "would like to + V",
+          "keywordHints": ["like", "take", "more", "responsibility"]
+        },
+        {
+          "id": "v10-1",
+          "level": "A2",
+          "topic": "Software Development",
+          "text": "The app crashes when I upload a large file.",
+          "translation": "Ứng dụng bị sập khi tôi tải tệp lớn lên.",
+          "alternatives": [],
+          "structureHint": "when + hiện tại đơn",
+          "keywordHints": ["crashes", "upload", "large", "file"]
+        },
+        {
+          "id": "v10-2",
+          "level": "A2",
+          "topic": "Software Development",
+          "text": "I've already fixed the login bug.",
+          "translation": "Tôi đã sửa xong lỗi đăng nhập.",
+          "alternatives": [],
+          "structureHint": "have already + V3",
+          "keywordHints": ["already", "fixed", "login"]
+        },
+        {
+          "id": "v10-3",
+          "level": "A2",
+          "topic": "Software Development",
+          "text": "Could you show me how to reproduce the issue?",
+          "translation": "Bạn chỉ tôi cách tái hiện lỗi được không?",
+          "alternatives": [],
+          "structureHint": "show + O + how to V",
+          "keywordHints": ["show", "reproduce", "issue"]
+        },
+        {
+          "id": "v10-4",
+          "level": "A2",
+          "topic": "Software Development",
+          "text": "We should test the form before we release it.",
+          "translation": "Chúng ta nên kiểm thử biểu mẫu trước khi phát hành.",
+          "alternatives": [],
+          "structureHint": "should + V",
+          "keywordHints": ["should", "test", "form", "release"]
+        },
+        {
+          "id": "v10-5",
+          "level": "A2",
+          "topic": "Software Development",
+          "text": "This page loads faster than the old one.",
+          "translation": "Trang này tải nhanh hơn trang cũ.",
+          "alternatives": [],
+          "structureHint": "faster than",
+          "keywordHints": ["page", "loads", "faster"]
+        },
+        {
+          "id": "v10-6",
+          "level": "A2",
+          "topic": "Software Development",
+          "text": "The problem might be in the database.",
+          "translation": "Vấn đề có thể nằm ở cơ sở dữ liệu.",
+          "alternatives": [],
+          "structureHint": "might be + giới từ",
+          "keywordHints": ["problem", "might", "database"]
+        },
+        {
+          "id": "v10-7",
+          "level": "A2",
+          "topic": "Software Development",
+          "text": "I'll review your code after the meeting.",
+          "translation": "Tôi sẽ xem mã của bạn sau cuộc họp.",
+          "alternatives": [],
+          "structureHint": "will + V",
+          "keywordHints": ["review", "code", "after", "meeting"]
+        },
+        {
+          "id": "v10-8",
+          "level": "A2",
+          "topic": "Software Development",
+          "text": "The feature was requested by several customers.",
+          "translation": "Nhiều khách hàng đã yêu cầu tính năng này.",
+          "alternatives": [],
+          "structureHint": "was/were + V3",
+          "keywordHints": ["feature", "requested", "several", "customers"]
+        },
+        {
+          "id": "v10-9",
+          "level": "A2",
+          "topic": "Software Development",
+          "text": "We need more time to finish the tests.",
+          "translation": "Chúng tôi cần thêm thời gian để hoàn thành kiểm thử.",
+          "alternatives": [],
+          "structureHint": "need + N + to V",
+          "keywordHints": ["need", "more", "time", "finish"]
+        },
+        {
+          "id": "v10-10",
+          "level": "A2",
+          "topic": "Software Development",
+          "text": "Let me check the logs and get back to you.",
+          "translation": "Để tôi kiểm tra nhật ký rồi phản hồi bạn.",
+          "alternatives": [],
+          "structureHint": "let + O + V",
+          "keywordHints": ["check", "logs", "back"]
+        }
+      ],
+      "interviewQuestions": [
+        {
+          "id": "i1-1",
+          "level": "A2",
+          "topic": "Self Introduction",
+          "question": "Tell me about yourself.",
+          "questionVi": "Bạn hãy giới thiệu bản thân.",
+          "keywordHints": ["role", "web developer", "booking tools"],
+          "structureHint": "I'm a web … → I build booking …",
+          "sampleAnswers": [
+            {
+              "text": "I'm a web developer.",
+              "translation": "Tôi là lập trình viên web."
+            },
+            {
+              "text": "I'm a web developer. I build booking tools for small hotels and enjoy working with designers.",
+              "translation": "Tôi là lập trình viên web. Tôi xây công cụ đặt phòng cho khách sạn nhỏ và thích làm việc với người thiết kế."
+            }
+          ]
+        },
+        {
+          "id": "i1-2",
+          "level": "A2",
+          "topic": "Self Introduction",
+          "question": "What are your strengths and weaknesses?",
+          "questionVi": "Điểm mạnh và điểm yếu của bạn là gì?",
+          "keywordHints": ["patient", "details", "time limit"],
+          "structureHint": "I'm patient, but … → I now set …",
+          "sampleAnswers": [
+            {
+              "text": "I'm patient, but I sometimes spend too long on details.",
+              "translation": "Tôi kiên nhẫn nhưng đôi khi dành quá nhiều thời gian cho chi tiết."
+            },
+            {
+              "text": "I'm patient, but I sometimes spend too long on details. I now set a time limit and ask for feedback earlier.",
+              "translation": "Tôi kiên nhẫn nhưng đôi khi dành quá nhiều thời gian cho chi tiết. Giờ tôi đặt giới hạn thời gian và xin góp ý sớm hơn."
+            }
+          ]
+        },
+        {
+          "id": "i1-3",
+          "level": "A2",
+          "topic": "Self Introduction",
+          "question": "What do you enjoy about programming?",
+          "questionVi": "Bạn thích điều gì ở lập trình?",
+          "keywordHints": ["solve", "script", "save time"],
+          "structureHint": "I enjoy solving … → For example, I …",
+          "sampleAnswers": [
+            {
+              "text": "I enjoy solving practical problems.",
+              "translation": "Tôi thích giải quyết vấn đề thực tế."
+            },
+            {
+              "text": "I enjoy solving practical problems. For example, I wrote a script that saves my team an hour every Friday.",
+              "translation": "Tôi thích giải quyết vấn đề thực tế. Ví dụ, tôi viết một đoạn mã giúp nhóm tiết kiệm một giờ mỗi thứ Sáu."
+            }
+          ]
+        },
+        {
+          "id": "i2-1",
+          "level": "A2",
+          "topic": "Education",
+          "question": "What did you study at university?",
+          "questionVi": "Bạn học gì ở đại học?",
+          "keywordHints": ["degree", "information technology", "project"],
+          "structureHint": "I studied information … → My final project …",
+          "sampleAnswers": [
+            {
+              "text": "I studied information technology.",
+              "translation": "Tôi học công nghệ thông tin."
+            },
+            {
+              "text": "I studied information technology. My final project was a website for students to exchange books.",
+              "translation": "Tôi học công nghệ thông tin. Đồ án cuối khóa của tôi là trang web trao đổi sách cho sinh viên."
+            }
+          ]
+        },
+        {
+          "id": "i2-2",
+          "level": "A2",
+          "topic": "Education",
+          "question": "How did you learn to code?",
+          "questionVi": "Bạn học lập trình như thế nào?",
+          "keywordHints": ["course", "build", "practise"],
+          "structureHint": "I started with … → I built a …",
+          "sampleAnswers": [
+            {
+              "text": "I started with a free online course.",
+              "translation": "Tôi bắt đầu bằng khóa học miễn phí trên mạng."
+            },
+            {
+              "text": "I started with a free online course. I built a small game after each lesson to practise what I learnt.",
+              "translation": "Tôi bắt đầu bằng khóa học miễn phí trên mạng. Sau mỗi bài tôi làm một trò chơi nhỏ để thực hành kiến thức."
+            }
+          ]
+        },
+        {
+          "id": "i2-3",
+          "level": "A2",
+          "topic": "Education",
+          "question": "How do you keep learning?",
+          "questionVi": "Bạn làm gì để tiếp tục học hỏi?",
+          "keywordHints": ["articles", "try", "share"],
+          "structureHint": "I read technical … → I try one …",
+          "sampleAnswers": [
+            {
+              "text": "I read technical articles every week.",
+              "translation": "Tôi đọc bài kỹ thuật mỗi tuần."
+            },
+            {
+              "text": "I read technical articles every week. I try one new idea and share the result with a colleague.",
+              "translation": "Tôi đọc bài kỹ thuật mỗi tuần. Tôi thử một ý tưởng mới và chia sẻ kết quả với đồng nghiệp."
+            }
+          ]
+        },
+        {
+          "id": "i3-1",
+          "level": "A2",
+          "topic": "Work Experience",
+          "question": "How much experience do you have?",
+          "questionVi": "Bạn có bao nhiêu kinh nghiệm?",
+          "keywordHints": ["experience", "mobile apps", "local"],
+          "structureHint": "I have three … → Most of my …",
+          "sampleAnswers": [
+            {
+              "text": "I have three years of experience building mobile apps.",
+              "translation": "Tôi có ba năm kinh nghiệm xây dựng ứng dụng di động."
+            },
+            {
+              "text": "I have three years of experience building mobile apps. Most of my work has been on shopping apps for local businesses.",
+              "translation": "Tôi có ba năm kinh nghiệm xây dựng ứng dụng di động. Tôi chủ yếu làm ứng dụng mua sắm cho doanh nghiệp địa phương."
+            }
+          ]
+        },
+        {
+          "id": "i3-2",
+          "level": "A2",
+          "topic": "Work Experience",
+          "question": "What were your main responsibilities?",
+          "questionVi": "Trách nhiệm chính của bạn là gì?",
+          "keywordHints": ["maintain", "reports", "orders"],
+          "structureHint": "I maintained the … → I also checked …",
+          "sampleAnswers": [
+            {
+              "text": "I maintained the company website.",
+              "translation": "Tôi bảo trì trang web công ty."
+            },
+            {
+              "text": "I maintained the company website. I also checked customer reports and fixed problems with online orders.",
+              "translation": "Tôi bảo trì trang web công ty. Tôi còn kiểm tra báo cáo từ khách hàng và sửa lỗi đơn trực tuyến."
+            }
+          ]
+        },
+        {
+          "id": "i3-3",
+          "level": "A2",
+          "topic": "Work Experience",
+          "question": "Why did you leave your previous job?",
+          "questionVi": "Vì sao bạn nghỉ việc trước?",
+          "keywordHints": ["contract", "permanent", "develop"],
+          "structureHint": "My contract ended … → I decided to …",
+          "sampleAnswers": [
+            {
+              "text": "My contract ended in June.",
+              "translation": "Hợp đồng của tôi kết thúc vào tháng Sáu."
+            },
+            {
+              "text": "My contract ended in June. I decided to look for a permanent role where I could develop my skills.",
+              "translation": "Hợp đồng của tôi kết thúc vào tháng Sáu. Tôi quyết định tìm vị trí lâu dài để phát triển kỹ năng."
+            }
+          ]
+        },
+        {
+          "id": "i4-1",
+          "level": "A2",
+          "topic": "Technical Skills",
+          "question": "What technologies have you worked with?",
+          "questionVi": "Bạn đã làm việc với công nghệ nào?",
+          "keywordHints": ["React", "Node.js", "dashboard"],
+          "structureHint": "I've worked with … → I used them …",
+          "sampleAnswers": [
+            {
+              "text": "I've worked with React and Node.js.",
+              "translation": "Tôi đã làm với React và Node.js."
+            },
+            {
+              "text": "I've worked with React and Node.js. I used them together to build a dashboard for a delivery service.",
+              "translation": "Tôi đã làm với React và Node.js. Tôi dùng cả hai xây bảng điều khiển cho dịch vụ giao hàng."
+            }
+          ]
+        },
+        {
+          "id": "i4-2",
+          "level": "A2",
+          "topic": "Technical Skills",
+          "question": "How do you test your code?",
+          "questionVi": "Bạn kiểm thử mã như thế nào?",
+          "keywordHints": ["tests", "functions", "release"],
+          "structureHint": "I write tests … → I also check …",
+          "sampleAnswers": [
+            {
+              "text": "I write tests for important functions.",
+              "translation": "Tôi viết kiểm thử cho các hàm quan trọng."
+            },
+            {
+              "text": "I write tests for important functions. I also check the full user journey on a phone before release.",
+              "translation": "Tôi viết kiểm thử cho các hàm quan trọng. Tôi còn kiểm tra toàn bộ quy trình trên điện thoại trước khi phát hành."
+            }
+          ]
+        },
+        {
+          "id": "i4-3",
+          "level": "A2",
+          "topic": "Technical Skills",
+          "question": "Which database do you know best?",
+          "questionVi": "Bạn hiểu rõ cơ sở dữ liệu nào nhất?",
+          "keywordHints": ["familiar", "store", "monthly"],
+          "structureHint": "I'm most familiar … → I used it …",
+          "sampleAnswers": [
+            {
+              "text": "I'm most familiar with PostgreSQL.",
+              "translation": "Tôi quen thuộc nhất với PostgreSQL."
+            },
+            {
+              "text": "I'm most familiar with PostgreSQL. I used it to store bookings and prepare monthly reports.",
+              "translation": "Tôi quen thuộc nhất với PostgreSQL. Tôi dùng nó để lưu lượt đặt chỗ và lập báo cáo tháng."
+            }
+          ]
+        },
+        {
+          "id": "i5-1",
+          "level": "A2",
+          "topic": "Previous Projects",
+          "question": "Can you describe your previous project?",
+          "questionVi": "Bạn mô tả dự án trước được không?",
+          "keywordHints": ["tracking", "deliveries", "map"],
+          "structureHint": "It was a … → I built the …",
+          "sampleAnswers": [
+            {
+              "text": "It was a tool for tracking deliveries.",
+              "translation": "Đó là công cụ theo dõi giao hàng."
+            },
+            {
+              "text": "It was a tool for tracking deliveries. I built the map that showed drivers their next stop.",
+              "translation": "Đó là công cụ theo dõi giao hàng. Tôi xây bản đồ hiển thị điểm dừng tiếp theo cho tài xế."
+            }
+          ]
+        },
+        {
+          "id": "i5-2",
+          "level": "A2",
+          "topic": "Previous Projects",
+          "question": "What was your role on that project?",
+          "questionVi": "Vai trò của bạn trong dự án đó là gì?",
+          "keywordHints": ["responsible", "front end", "forms"],
+          "structureHint": "I was responsible … → I worked with …",
+          "sampleAnswers": [
+            {
+              "text": "I was responsible for the front end.",
+              "translation": "Tôi phụ trách giao diện."
+            },
+            {
+              "text": "I was responsible for the front end. I worked with two designers to make the forms easier to use.",
+              "translation": "Tôi phụ trách giao diện. Tôi làm với hai người thiết kế để biểu mẫu dễ dùng hơn."
+            }
+          ]
+        },
+        {
+          "id": "i5-3",
+          "level": "A2",
+          "topic": "Previous Projects",
+          "question": "How did you measure success?",
+          "questionVi": "Bạn đo thành công như thế nào?",
+          "keywordHints": ["measure", "bookings", "simplify"],
+          "structureHint": "We counted completed … → After we simplified …",
+          "sampleAnswers": [
+            {
+              "text": "We counted completed bookings.",
+              "translation": "Chúng tôi đếm lượt đặt chỗ hoàn tất."
+            },
+            {
+              "text": "We counted completed bookings. After we simplified the form, more visitors finished their bookings.",
+              "translation": "Chúng tôi đếm lượt đặt chỗ hoàn tất. Sau khi đơn giản hóa biểu mẫu, nhiều khách hoàn tất đặt chỗ hơn."
+            }
+          ]
+        },
+        {
+          "id": "i6-1",
+          "level": "A2",
+          "topic": "Teamwork",
+          "question": "Have you ever managed a development team?",
+          "questionVi": "Bạn từng quản lý nhóm phát triển chưa?",
+          "keywordHints": ["lead", "plan", "tasks"],
+          "structureHint": "I've led a … → I planned weekly …",
+          "sampleAnswers": [
+            {
+              "text": "I've led a team of four developers.",
+              "translation": "Tôi từng dẫn dắt nhóm bốn lập trình viên."
+            },
+            {
+              "text": "I've led a team of four developers. I planned weekly tasks and helped new members get started.",
+              "translation": "Tôi từng dẫn dắt nhóm bốn lập trình viên. Tôi lên việc hằng tuần và giúp thành viên mới bắt đầu."
+            }
+          ]
+        },
+        {
+          "id": "i6-2",
+          "level": "A2",
+          "topic": "Teamwork",
+          "question": "How do you handle disagreements?",
+          "questionVi": "Bạn xử lý bất đồng ra sao?",
+          "keywordHints": ["listen", "suggest", "compare"],
+          "structureHint": "I listen to … → Then I suggest …",
+          "sampleAnswers": [
+            {
+              "text": "I listen to both sides first.",
+              "translation": "Trước tiên tôi lắng nghe hai bên."
+            },
+            {
+              "text": "I listen to both sides first. Then I suggest a small test so we can compare the results.",
+              "translation": "Trước tiên tôi lắng nghe hai bên. Sau đó tôi đề xuất thử nghiệm nhỏ để so sánh kết quả."
+            }
+          ]
+        },
+        {
+          "id": "i6-3",
+          "level": "A2",
+          "topic": "Teamwork",
+          "question": "How do you support junior developers?",
+          "questionVi": "Bạn hỗ trợ lập trình viên mới như thế nào?",
+          "keywordHints": ["review", "explain", "try"],
+          "structureHint": "I review their … → I explain why …",
+          "sampleAnswers": [
+            {
+              "text": "I review their code with them.",
+              "translation": "Tôi cùng họ xem lại mã."
+            },
+            {
+              "text": "I review their code with them. I explain why a change matters and ask them to try it themselves.",
+              "translation": "Tôi cùng họ xem lại mã. Tôi giải thích lý do cần thay đổi và đề nghị họ tự thử."
+            }
+          ]
+        },
+        {
+          "id": "i7-1",
+          "level": "A2",
+          "topic": "Problem Solving",
+          "question": "How do you solve technical problems?",
+          "questionVi": "Bạn giải quyết vấn đề kỹ thuật thế nào?",
+          "keywordHints": ["break down", "test", "cause"],
+          "structureHint": "I break the … → I test each …",
+          "sampleAnswers": [
+            {
+              "text": "I break the problem into smaller parts.",
+              "translation": "Tôi chia vấn đề thành các phần nhỏ."
+            },
+            {
+              "text": "I break the problem into smaller parts. I test each part separately until I find the cause.",
+              "translation": "Tôi chia vấn đề thành các phần nhỏ. Tôi thử riêng từng phần tới khi tìm ra nguyên nhân."
+            }
+          ]
+        },
+        {
+          "id": "i7-2",
+          "level": "A2",
+          "topic": "Problem Solving",
+          "question": "What do you do when you get stuck?",
+          "questionVi": "Khi bế tắc bạn làm gì?",
+          "keywordHints": ["documentation", "teammate", "try"],
+          "structureHint": "I check the … → If that doesn't …",
+          "sampleAnswers": [
+            {
+              "text": "I check the documentation first.",
+              "translation": "Trước tiên tôi xem tài liệu."
+            },
+            {
+              "text": "I check the documentation first. If that doesn't help, I show a teammate what I've tried.",
+              "translation": "Trước tiên tôi xem tài liệu. Nếu vẫn chưa được tôi cho đồng đội xem những gì đã thử."
+            }
+          ]
+        },
+        {
+          "id": "i7-3",
+          "level": "A2",
+          "topic": "Problem Solving",
+          "question": "Tell me about a difficult bug.",
+          "questionVi": "Hãy kể về một lỗi khó.",
+          "keywordHints": ["report", "time zone", "midnight"],
+          "structureHint": "A report showed … → I found a …",
+          "sampleAnswers": [
+            {
+              "text": "A report showed the wrong date.",
+              "translation": "Một báo cáo hiển thị sai ngày."
+            },
+            {
+              "text": "A report showed the wrong date. I found a time zone problem and added a test for midnight.",
+              "translation": "Một báo cáo hiển thị sai ngày. Tôi tìm ra vấn đề múi giờ và thêm kiểm thử cho nửa đêm."
+            }
+          ]
+        },
+        {
+          "id": "i8-1",
+          "level": "A2",
+          "topic": "Communication with Customers",
+          "question": "How do you clarify a customer's request?",
+          "questionVi": "Bạn làm rõ yêu cầu khách hàng thế nào?",
+          "keywordHints": ["example", "request", "check"],
+          "structureHint": "I ask for … → Then I repeat …",
+          "sampleAnswers": [
+            {
+              "text": "I ask for a real example.",
+              "translation": "Tôi xin một ví dụ thực tế."
+            },
+            {
+              "text": "I ask for a real example. Then I repeat the request in my own words to check my understanding.",
+              "translation": "Tôi xin một ví dụ thực tế. Sau đó tôi diễn đạt lại yêu cầu để kiểm tra mình hiểu đúng."
+            }
+          ]
+        },
+        {
+          "id": "i8-2",
+          "level": "A2",
+          "topic": "Communication with Customers",
+          "question": "How do you explain a delay to a client?",
+          "questionVi": "Bạn giải thích sự chậm trễ với khách thế nào?",
+          "keywordHints": ["contact", "reason", "delivery"],
+          "structureHint": "I contact the … → I explain the …",
+          "sampleAnswers": [
+            {
+              "text": "I contact the client as early as possible.",
+              "translation": "Tôi liên hệ khách hàng sớm nhất có thể."
+            },
+            {
+              "text": "I contact the client as early as possible. I explain the reason and agree on a new delivery date with them.",
+              "translation": "Tôi liên hệ khách hàng sớm nhất có thể. Tôi giải thích lý do và thống nhất ngày bàn giao mới với họ."
+            }
+          ]
+        },
+        {
+          "id": "i8-3",
+          "level": "A2",
+          "topic": "Communication with Customers",
+          "question": "Why do you want to improve your English?",
+          "questionVi": "Vì sao bạn muốn cải thiện tiếng Anh?",
+          "keywordHints": ["directly", "customers", "needs"],
+          "structureHint": "I want to … → That would help …",
+          "sampleAnswers": [
+            {
+              "text": "I want to speak directly with international customers.",
+              "translation": "Tôi muốn nói chuyện trực tiếp với khách hàng quốc tế."
+            },
+            {
+              "text": "I want to speak directly with international customers. That would help me understand their needs and answer questions faster.",
+              "translation": "Tôi muốn nói chuyện trực tiếp với khách hàng quốc tế. Điều đó giúp tôi hiểu nhu cầu và trả lời nhanh hơn."
+            }
+          ]
+        },
+        {
+          "id": "i9-1",
+          "level": "A2",
+          "topic": "Career Goals",
+          "question": "What are you looking for in your next job?",
+          "questionVi": "Bạn tìm kiếm điều gì ở công việc tiếp theo?",
+          "keywordHints": ["role", "responsibility", "features"],
+          "structureHint": "I'm looking for … → I'd like to …",
+          "sampleAnswers": [
+            {
+              "text": "I'm looking for a role with more responsibility.",
+              "translation": "Tôi tìm vị trí có nhiều trách nhiệm hơn."
+            },
+            {
+              "text": "I'm looking for a role with more responsibility. I'd like to plan features as well as write code.",
+              "translation": "Tôi tìm vị trí có nhiều trách nhiệm hơn. Tôi muốn vừa lên kế hoạch tính năng vừa viết mã."
+            }
+          ]
+        },
+        {
+          "id": "i9-2",
+          "level": "A2",
+          "topic": "Career Goals",
+          "question": "Where do you see yourself in five years?",
+          "questionVi": "Bạn hình dung mình thế nào sau năm năm?",
+          "keywordHints": ["hope", "leader", "feedback"],
+          "structureHint": "I hope to … → I'm learning how …",
+          "sampleAnswers": [
+            {
+              "text": "I hope to become a team leader.",
+              "translation": "Tôi mong trở thành trưởng nhóm."
+            },
+            {
+              "text": "I hope to become a team leader. I'm learning how to plan projects and give useful feedback.",
+              "translation": "Tôi mong trở thành trưởng nhóm. Tôi đang học lập kế hoạch dự án và đưa ra góp ý hữu ích."
+            }
+          ]
+        },
+        {
+          "id": "i9-3",
+          "level": "A2",
+          "topic": "Career Goals",
+          "question": "Why are you interested in this position?",
+          "questionVi": "Vì sao bạn quan tâm vị trí này?",
+          "keywordHints": ["interested", "teachers", "education"],
+          "structureHint": "I'm interested in … → This role combines …",
+          "sampleAnswers": [
+            {
+              "text": "I'm interested in building tools for teachers.",
+              "translation": "Tôi quan tâm đến xây dựng công cụ cho giáo viên."
+            },
+            {
+              "text": "I'm interested in building tools for teachers. This role combines my experience in web development with my interest in education.",
+              "translation": "Tôi quan tâm đến xây dựng công cụ cho giáo viên. Vị trí này kết hợp kinh nghiệm phát triển web với sở thích về giáo dục của tôi."
+            }
+          ]
+        },
+        {
+          "id": "i10-1",
+          "level": "A2",
+          "topic": "Work Environment",
+          "question": "What kind of team do you prefer?",
+          "questionVi": "Bạn thích nhóm như thế nào?",
+          "keywordHints": ["prefer", "openly", "decisions"],
+          "structureHint": "I prefer a … → I learn faster …",
+          "sampleAnswers": [
+            {
+              "text": "I prefer a team that shares ideas openly.",
+              "translation": "Tôi thích nhóm chia sẻ ý tưởng cởi mở."
+            },
+            {
+              "text": "I prefer a team that shares ideas openly. I learn faster when people explain their decisions.",
+              "translation": "Tôi thích nhóm chia sẻ ý tưởng cởi mở. Tôi học nhanh hơn khi mọi người giải thích quyết định."
+            }
+          ]
+        },
+        {
+          "id": "i10-2",
+          "level": "A2",
+          "topic": "Work Environment",
+          "question": "How do you work from home effectively?",
+          "questionVi": "Bạn làm việc ở nhà hiệu quả ra sao?",
+          "keywordHints": ["plan", "updates", "available"],
+          "structureHint": "I make a … → I also send …",
+          "sampleAnswers": [
+            {
+              "text": "I make a clear plan every morning.",
+              "translation": "Tôi lập kế hoạch rõ ràng mỗi sáng."
+            },
+            {
+              "text": "I make a clear plan every morning. I also send short updates so my team knows when I'm available.",
+              "translation": "Tôi lập kế hoạch rõ ràng mỗi sáng. Tôi còn gửi cập nhật ngắn để nhóm biết khi nào tôi rảnh."
+            }
+          ]
+        },
+        {
+          "id": "i10-3",
+          "level": "A2",
+          "topic": "Work Environment",
+          "question": "How do you organise a busy day?",
+          "questionVi": "Bạn sắp xếp ngày bận rộn như thế nào?",
+          "keywordHints": ["important", "free", "unexpected"],
+          "structureHint": "I start with … → I keep an …",
+          "sampleAnswers": [
+            {
+              "text": "I start with the most important task.",
+              "translation": "Tôi bắt đầu từ việc quan trọng nhất."
+            },
+            {
+              "text": "I start with the most important task. I keep an hour free in the afternoon for unexpected requests.",
+              "translation": "Tôi bắt đầu từ việc quan trọng nhất. Tôi để trống một giờ buổi chiều cho yêu cầu phát sinh."
+            }
+          ]
+        }
+      ],
+      "speakingTopics": [
+        {
+          "id": "t1",
+          "title": "About Myself",
+          "titleVi": "Giới thiệu bản thân",
+          "topic": "About Myself",
+          "level": "A1",
+          "outline": "Tên và nơi sống → công việc → mục tiêu",
+          "keywordHints": ["name", "live", "bookshop", "evening classes", "travel"],
+          "questions": [
+            "What should we call you?",
+            "Where do you live?",
+            "What do you do?",
+            "Why are you studying English?"
+          ],
+          "sample": {
+            "text": "Hi, my name is Sam. I live in a small town near the coast. I work in a bookshop and help people choose books for their children. On Tuesdays I go to evening classes with a friend. I want to speak English well enough to travel on my own next year.",
+            "translation": "Chào bạn, tôi tên Sam. Tôi sống ở thị trấn nhỏ gần biển. Tôi làm ở hiệu sách và giúp mọi người chọn sách cho con. Thứ Ba tôi đi học buổi tối cùng một người bạn. Tôi muốn nói tiếng Anh đủ tốt để năm sau tự đi du lịch."
+          }
+        },
+        {
+          "id": "t2",
+          "title": "My Daily Routine",
+          "titleVi": "Sinh hoạt hằng ngày",
+          "topic": "My Daily Routine",
+          "level": "A1",
+          "outline": "Buổi sáng → đi làm → buổi tối",
+          "keywordHints": ["wake up", "breakfast", "bus stop", "after work", "bedtime"],
+          "questions": [
+            "When do you wake up?",
+            "What do you eat?",
+            "How do you get to work?",
+            "How do you end your day?"
+          ],
+          "sample": {
+            "text": "I wake up at six and open the windows. I usually have eggs and toast for breakfast. Then I walk to the bus stop with my neighbour. After work I buy fresh vegetables for dinner. Before bedtime I read a few pages of a story and write down three new words.",
+            "translation": "Tôi dậy lúc sáu giờ và mở cửa sổ. Tôi thường ăn sáng với trứng và bánh mì nướng. Sau đó tôi đi bộ ra trạm xe buýt với hàng xóm. Tan làm tôi mua rau tươi cho bữa tối. Trước giờ ngủ tôi đọc vài trang truyện và ghi lại ba từ mới."
+          }
+        },
+        {
+          "id": "t3",
+          "title": "My Family",
+          "titleVi": "Gia đình tôi",
+          "topic": "My Family",
+          "level": "A1",
+          "outline": "Thành viên → nghề nghiệp → hoạt động chung",
+          "keywordHints": ["parents", "older brother", "bakery", "weekends", "share"],
+          "questions": [
+            "Who lives with you?",
+            "What do your parents do?",
+            "Do you have siblings?",
+            "What do you do together?"
+          ],
+          "sample": {
+            "text": "There are four people in my family. My parents run a small bakery and my older brother works at a bank. I live with my parents above the shop. At weekends my brother comes home to help us. We often share a warm loaf of bread before we open the doors.",
+            "translation": "Gia đình tôi có bốn người. Bố mẹ tôi điều hành tiệm bánh nhỏ còn anh trai làm ở ngân hàng. Tôi sống cùng bố mẹ ở tầng trên cửa tiệm. Cuối tuần anh tôi về giúp. Chúng tôi thường cùng ăn một ổ bánh mì nóng trước khi mở cửa."
+          }
+        },
+        {
+          "id": "t4",
+          "title": "My Hobbies",
+          "titleVi": "Sở thích của tôi",
+          "topic": "My Hobbies",
+          "level": "A1",
+          "outline": "Sở thích → khởi đầu → thành quả",
+          "keywordHints": ["photography", "camera", "early", "light", "album"],
+          "questions": [
+            "What do you enjoy?",
+            "When did you start?",
+            "Where do you practise?",
+            "What do you make?"
+          ],
+          "sample": {
+            "text": "I love photography. My uncle gave me his old camera two years ago and showed me how to use it. Now I get up early on Sundays to take pictures of birds in the park. The light is soft then. I keep my best pictures in an album for my family.",
+            "translation": "Tôi thích nhiếp ảnh. Hai năm trước chú cho tôi máy ảnh cũ và chỉ cách dùng. Giờ tôi dậy sớm ngày Chủ nhật để chụp chim trong công viên. Ánh sáng lúc ấy dịu. Tôi giữ ảnh đẹp nhất trong một cuốn album cho gia đình."
+          }
+        },
+        {
+          "id": "t5",
+          "title": "My Hometown",
+          "titleVi": "Quê tôi",
+          "topic": "My Hometown",
+          "level": "A1",
+          "outline": "Vị trí → chợ → thời điểm nên ghé",
+          "keywordHints": ["river", "bridge", "market", "local people", "visit"],
+          "questions": [
+            "Where is your hometown?",
+            "What can you see there?",
+            "What do people sell?",
+            "When should I visit?"
+          ],
+          "sample": {
+            "text": "My hometown is on a river in the south. A long bridge connects the two sides of the town. Every morning local people bring fruit to the market by boat. You can buy sweet mangoes there. I think the best time to visit is just before the sun comes up.",
+            "translation": "Quê tôi bên dòng sông ở miền Nam. Một cây cầu dài nối hai bờ thị trấn. Mỗi sáng người dân chở hoa quả đến chợ bằng thuyền. Bạn có thể mua xoài ngọt ở đó. Tôi nghĩ lúc đẹp nhất để thăm là ngay trước bình minh."
+          }
+        },
+        {
+          "id": "t6",
+          "title": "My Favourite Food",
+          "titleVi": "Món ăn yêu thích",
+          "topic": "My Favourite Food",
+          "level": "A1",
+          "outline": "Tên món → nguyên liệu → kỷ niệm",
+          "keywordHints": ["noodle soup", "beef", "herbs", "lime", "remind"],
+          "questions": [
+            "What is your favourite dish?",
+            "What goes into it?",
+            "Who makes it?",
+            "Why do you like it?"
+          ],
+          "sample": {
+            "text": "My favourite food is beef noodle soup. I like it with fresh herbs and a little lime. There is a good restaurant near my office, but my grandmother makes the best soup. She cooks it slowly on Sunday mornings. The smell always reminds me of our family kitchen and happy weekends together.",
+            "translation": "Món tôi thích nhất là phở bò. Tôi thích ăn kèm rau thơm và chút chanh. Gần văn phòng có quán ngon nhưng bà tôi nấu ngon nhất. Bà ninh phở vào sáng Chủ nhật. Mùi phở luôn gợi tôi nhớ căn bếp gia đình và những cuối tuần vui vẻ bên nhau."
+          }
+        },
+        {
+          "id": "t7",
+          "title": "My Weekend",
+          "titleVi": "Cuối tuần của tôi",
+          "topic": "My Weekend",
+          "level": "A1",
+          "outline": "Việc nhà → gặp bạn → nghỉ ngơi",
+          "keywordHints": ["Saturday", "chores", "picnic", "friends", "rest"],
+          "questions": [
+            "What do you do first?",
+            "Who do you meet?",
+            "Where do you go?",
+            "How do you relax?"
+          ],
+          "sample": {
+            "text": "On Saturday morning I do my chores and wash my bike. In the afternoon I meet friends for a picnic near the lake. We each bring something to eat and play cards on the grass. Sunday is my day to rest. I stay home, make tea and listen to the radio.",
+            "translation": "Sáng thứ Bảy tôi làm việc nhà và rửa xe đạp. Chiều tôi gặp bạn đi dã ngoại gần hồ. Mỗi người mang một món ăn rồi cùng chơi bài trên cỏ. Chủ nhật là ngày nghỉ. Tôi ở nhà pha trà và nghe đài."
+          }
+        },
+        {
+          "id": "t8",
+          "title": "My Last Holiday",
+          "titleVi": "Kỳ nghỉ vừa qua",
+          "topic": "My Last Holiday",
+          "level": "A2",
+          "outline": "Thời gian → hành trình → điều nhớ nhất",
+          "keywordHints": ["last spring", "train", "beach", "seafood", "miss"],
+          "questions": [
+            "When did you travel?",
+            "How did you get there?",
+            "What did you eat?",
+            "What do you miss?"
+          ],
+          "sample": {
+            "text": "Last spring my cousin and I took a night train to the coast. We stayed in a little hotel across from the beach. Every day we went swimming before breakfast and tried a different seafood dish for lunch. I still miss the sound of the waves outside our window at night.",
+            "translation": "Mùa xuân vừa rồi tôi và em họ đi tàu đêm ra biển. Chúng tôi ở khách sạn nhỏ đối diện bãi biển. Ngày nào chúng tôi cũng bơi trước bữa sáng và thử một món hải sản khác vào bữa trưa. Tôi vẫn nhớ tiếng sóng ngoài cửa sổ mỗi đêm."
+          }
+        },
+        {
+          "id": "t9",
+          "title": "A Place I Want to Visit",
+          "titleVi": "Nơi tôi muốn đến",
+          "topic": "A Place I Want to Visit",
+          "level": "A2",
+          "outline": "Điểm đến → kế hoạch → chuẩn bị",
+          "keywordHints": ["Japan", "autumn", "garden", "train", "save up"],
+          "questions": [
+            "Where would you go?",
+            "Which season is best?",
+            "What would you see?",
+            "How will you pay?"
+          ],
+          "sample": {
+            "text": "I'd like to visit Japan in autumn because I want to see the red leaves. My plan is to spend three days in Kyoto and walk around the gardens there. Then I'll take a train to a smaller town. I'm saving up for the trip by cooking at home more often.",
+            "translation": "Tôi muốn thăm Nhật Bản mùa thu vì muốn ngắm lá đỏ. Tôi định dành ba ngày ở Kyoto để dạo quanh các khu vườn. Sau đó tôi sẽ đi tàu đến thị trấn nhỏ hơn. Tôi đang tiết kiệm cho chuyến đi bằng cách nấu ăn ở nhà thường xuyên hơn."
+          }
+        },
+        {
+          "id": "t10",
+          "title": "My Favourite Place",
+          "titleVi": "Nơi yêu thích",
+          "topic": "My Favourite Place",
+          "level": "A2",
+          "outline": "Địa điểm → góc yêu thích → cảm xúc",
+          "keywordHints": ["library", "window", "quiet", "read", "peaceful"],
+          "questions": [
+            "Which place do you love?",
+            "How far is it?",
+            "What can you do there?",
+            "How do you feel there?"
+          ],
+          "sample": {
+            "text": "My favourite place is the public library, just ten minutes from my flat. There is a quiet corner upstairs with a chair by the window. I like to sit there and read travel books. Sometimes I look out at the trees and plan my next walk. It feels very peaceful.",
+            "translation": "Nơi tôi thích nhất là thư viện công cộng cách căn hộ mười phút. Trên lầu có góc yên tĩnh với ghế bên cửa sổ. Tôi thích ngồi đó đọc sách du lịch. Đôi lúc tôi nhìn cây ngoài cửa sổ và lên kế hoạch đi dạo lần tới. Tôi thấy rất bình yên."
+          }
+        },
+        {
+          "id": "t11",
+          "title": "Learning English",
+          "titleVi": "Học tiếng Anh",
+          "topic": "Learning English",
+          "level": "A2",
+          "outline": "Mục tiêu → phương pháp → tiến bộ",
+          "keywordHints": ["goal", "conversation", "repeat", "record", "progress"],
+          "questions": [
+            "Why are you learning?",
+            "What do you listen to?",
+            "How do you practise?",
+            "How do you notice progress?"
+          ],
+          "sample": {
+            "text": "My goal is to talk to visitors without asking my friends for help. Each morning I listen to a short conversation on the bus. At home I repeat the lines and record my voice. Once a month I play an older recording to hear my progress. I can answer simple questions more easily now.",
+            "translation": "Mục tiêu của tôi là nói chuyện với du khách mà không cần nhờ bạn bè. Mỗi sáng tôi nghe hội thoại ngắn trên xe buýt. Về nhà tôi nhắc lại và ghi âm. Mỗi tháng tôi nghe bản cũ để thấy tiến bộ. Giờ tôi trả lời câu hỏi đơn giản dễ dàng hơn."
+          }
+        },
+        {
+          "id": "t12",
+          "title": "My Future Plans",
+          "titleVi": "Dự định tương lai",
+          "topic": "My Future Plans",
+          "level": "A2",
+          "outline": "Dự định → học và thực hành → kết quả",
+          "keywordHints": ["next year", "course", "practise", "apply", "hope"],
+          "questions": [
+            "What is your plan?",
+            "What will you study?",
+            "Who can help you?",
+            "What do you hope to achieve?"
+          ],
+          "sample": {
+            "text": "Next year I want to change jobs and become a web designer. I've already found an evening course near my home. I'll practise by making a website for my friend's flower shop. If the project goes well, I'll apply for a junior position. I hope to work with an experienced designer.",
+            "translation": "Năm tới tôi muốn đổi việc và trở thành người thiết kế web. Tôi đã tìm được khóa học buổi tối gần nhà. Tôi sẽ thực hành bằng cách làm trang web cho tiệm hoa của bạn. Nếu dự án thuận lợi tôi sẽ ứng tuyển vị trí sơ cấp. Tôi mong làm cùng người thiết kế giàu kinh nghiệm."
+          }
+        },
+        {
+          "id": "t13",
+          "title": "My Education",
+          "titleVi": "Quá trình học tập",
+          "topic": "My Education",
+          "level": "A2",
+          "outline": "Ngành học → bài tập → kỹ năng",
+          "keywordHints": ["college", "computer science", "assignment", "classmate", "skill"],
+          "questions": [
+            "What did you study?",
+            "What was your favourite assignment?",
+            "Who helped you?",
+            "What did you learn?"
+          ],
+          "sample": {
+            "text": "I studied computer science at a local college. My favourite assignment was to build a simple game for children. A classmate drew the pictures and I wrote the code. We tested it with a group of young students. That experience taught me an important skill, listening carefully to people who use my work.",
+            "translation": "Tôi học khoa học máy tính ở trường cao đẳng địa phương. Bài tập tôi thích nhất là làm trò chơi đơn giản cho trẻ em. Một bạn cùng lớp vẽ hình còn tôi viết mã. Chúng tôi thử với nhóm học sinh nhỏ tuổi. Trải nghiệm đó dạy tôi kỹ năng lắng nghe người sử dụng sản phẩm của mình."
+          }
+        },
+        {
+          "id": "t14",
+          "title": "My Previous Job",
+          "titleVi": "Công việc trước đây",
+          "topic": "My Previous Job",
+          "level": "A2",
+          "outline": "Công ty → trách nhiệm → lý do chuyển việc",
+          "keywordHints": ["support", "customers", "solve", "leave", "development"],
+          "questions": [
+            "Where did you work?",
+            "What was your role?",
+            "What did you enjoy?",
+            "Why did you leave?"
+          ],
+          "sample": {
+            "text": "In my previous job I worked in customer support for an online shop. I answered emails and helped customers track their orders. I enjoyed solving problems, especially when I could explain a technical issue in simple words. I left the job to study software development and learn how to build better tools.",
+            "translation": "Trước đây tôi làm hỗ trợ khách hàng cho cửa hàng trực tuyến. Tôi trả lời email và giúp khách theo dõi đơn hàng. Tôi thích giải quyết vấn đề, nhất là giải thích lỗi kỹ thuật bằng lời đơn giản. Tôi nghỉ để học phát triển phần mềm và cách xây dựng công cụ tốt hơn."
+          }
+        },
+        {
+          "id": "t15",
+          "title": "My Work Experience",
+          "titleVi": "Kinh nghiệm làm việc",
+          "topic": "My Work Experience",
+          "level": "A2",
+          "outline": "Kinh nghiệm → sản phẩm → vai trò mới",
+          "keywordHints": ["experience", "small team", "build", "test", "responsibility"],
+          "questions": [
+            "How long have you worked?",
+            "What does your team build?",
+            "What do you test?",
+            "What has changed?"
+          ],
+          "sample": {
+            "text": "I have two years of experience working with a small software team. We build tools for restaurants to manage tables and orders. At first I tested new features on different phones. Now I also write code and speak directly to restaurant owners. I like having more responsibility and seeing how people use our tools.",
+            "translation": "Tôi có hai năm kinh nghiệm làm với nhóm phần mềm nhỏ. Chúng tôi xây công cụ quản lý bàn và đơn cho nhà hàng. Ban đầu tôi thử tính năng mới trên nhiều điện thoại. Giờ tôi còn viết mã và trao đổi trực tiếp với chủ nhà hàng. Tôi thích có thêm trách nhiệm và thấy cách mọi người dùng công cụ."
+          }
+        },
+        {
+          "id": "t16",
+          "title": "My Favourite Technology",
+          "titleVi": "Công nghệ tôi yêu thích",
+          "topic": "My Favourite Technology",
+          "level": "A2",
+          "outline": "Công nghệ → lý do → sản phẩm nhỏ",
+          "keywordHints": ["JavaScript", "browser", "interactive", "button", "practice"],
+          "questions": [
+            "What technology do you use?",
+            "Why do you like it?",
+            "What did you build?",
+            "How do you learn?"
+          ],
+          "sample": {
+            "text": "My favourite programming language is JavaScript. I like it because I can try small ideas directly in a browser. My first interactive page had a button that changed the background colour. These days I use it to make charts for a running club. I learn something new each time I practise.",
+            "translation": "Ngôn ngữ lập trình tôi thích nhất là JavaScript. Tôi thích vì có thể thử ý tưởng nhỏ ngay trên trình duyệt. Trang tương tác đầu tiên có nút đổi màu nền. Giờ tôi dùng nó làm biểu đồ cho câu lạc bộ chạy bộ. Mỗi lần thực hành tôi lại học được điều mới."
+          }
+        },
+        {
+          "id": "t17",
+          "title": "A Project I Worked On",
+          "titleVi": "Dự án tôi từng tham gia",
+          "topic": "A Project I Worked On",
+          "level": "A2",
+          "outline": "Bối cảnh → nhiệm vụ → cải tiến",
+          "keywordHints": ["booking", "clinic", "calendar", "feedback", "improve"],
+          "questions": [
+            "What was the project?",
+            "Who used it?",
+            "What was your task?",
+            "How did feedback help?"
+          ],
+          "sample": {
+            "text": "Last year I worked on a booking system for a clinic. Patients needed a simple way to find a free appointment. My task was to build a calendar for the website. After we got feedback from older patients, I made the dates larger and added clear labels. The new design was easier to read.",
+            "translation": "Năm ngoái tôi tham gia dự án đặt lịch cho phòng khám. Bệnh nhân cần cách đơn giản tìm giờ trống. Tôi phụ trách làm lịch trên trang web. Sau khi nhận góp ý từ bệnh nhân lớn tuổi, tôi phóng to ngày và thêm nhãn rõ ràng. Thiết kế mới dễ đọc hơn."
+          }
+        },
+        {
+          "id": "t18",
+          "title": "Working in a Team",
+          "titleVi": "Làm việc nhóm",
+          "topic": "Working in a Team",
+          "level": "A2",
+          "outline": "Quy mô → phối hợp → kiểm tra",
+          "keywordHints": ["daily meeting", "share", "ask for help", "review", "together"],
+          "questions": [
+            "How big is your team?",
+            "How do you plan?",
+            "When do you ask for help?",
+            "How do you check work?"
+          ],
+          "sample": {
+            "text": "There are six people on my team. We start each day with a short meeting to share our plans. If I get stuck, I ask for help and show a colleague what I've tried. We review each other's code before we publish a change. Working together helps us catch mistakes early.",
+            "translation": "Nhóm tôi có sáu người. Mỗi ngày chúng tôi họp ngắn để chia sẻ kế hoạch. Khi gặp khó, tôi nhờ giúp và cho đồng nghiệp xem những gì đã thử. Chúng tôi xem mã của nhau trước khi phát hành thay đổi. Hợp tác giúp cả nhóm phát hiện lỗi sớm."
+          }
+        },
+        {
+          "id": "t19",
+          "title": "My Career Goals",
+          "titleVi": "Mục tiêu nghề nghiệp",
+          "topic": "My Career Goals",
+          "level": "A2",
+          "outline": "Mục tiêu → kỹ năng → bước tiếp theo",
+          "keywordHints": ["career", "lead", "mentor", "communication", "step"],
+          "questions": [
+            "What is your long-term goal?",
+            "What do you need to learn?",
+            "Who guides you?",
+            "What is your next step?"
+          ],
+          "sample": {
+            "text": "In a few years I want to lead a small development team. I need to improve my communication skills as well as my technical knowledge. My mentor has offered to help me plan our next project. As a first step, I'm going to lead a short discussion about the project schedule.",
+            "translation": "Vài năm nữa tôi muốn dẫn dắt nhóm phát triển nhỏ. Tôi cần cải thiện kỹ năng giao tiếp lẫn kiến thức kỹ thuật. Người hướng dẫn đã đề nghị giúp tôi lập kế hoạch dự án tiếp theo. Bước đầu tôi sẽ chủ trì thảo luận ngắn về lịch dự án."
+          }
+        },
+        {
+          "id": "t20",
+          "title": "Why I Want to Work Abroad",
+          "titleVi": "Vì sao tôi muốn làm việc ở nước ngoài",
+          "topic": "Why I Want to Work Abroad",
+          "level": "A2",
+          "outline": "Động lực → khó khăn → giá trị mang về",
+          "keywordHints": ["abroad", "culture", "challenge", "independent", "return"],
+          "questions": [
+            "Why work abroad?",
+            "What would you learn?",
+            "What might be hard?",
+            "What would you bring home?"
+          ],
+          "sample": {
+            "text": "I want to work abroad to learn how teams in other cultures solve problems. Living far from my family might be difficult at first, but I think it will help me become more independent. I also want to use English every day. When I return home, I hope to share new ideas with my colleagues.",
+            "translation": "Tôi muốn làm việc ở nước ngoài để học cách các nhóm thuộc nền văn hóa khác giải quyết vấn đề. Ban đầu sống xa gia đình có thể khó khăn nhưng tôi nghĩ điều đó giúp tôi tự lập hơn. Tôi cũng muốn dùng tiếng Anh hằng ngày. Khi về nước tôi hy vọng chia sẻ ý tưởng mới với đồng nghiệp."
+          }
+        }
+      ]
+    }
+  ]
+}

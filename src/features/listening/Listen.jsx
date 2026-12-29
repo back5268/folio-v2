@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import Recorder from '../speaking/Recorder'
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Heart } from 'lucide-react'
 import { IconButton } from '../../components/UI'
@@ -15,8 +17,10 @@ export default function Listen({ lesson, shadow, marks }) {
       lines.findIndex((s) => s.id === marks?.[key]),
     ),
   )
-  const [english, en] = useState(true),
+  const [english, en] = useState(shadow),
     [vietnamese, vi] = useState(false)
+  const [only, filter] = useState(false),
+    [sessionId] = useState(() => crypto.randomUUID())
   const [options, set] = useState({
     loop: 'none',
     auto: !shadow,
@@ -104,6 +108,7 @@ export default function Listen({ lesson, shadow, marks }) {
           onChange={(e) => change({ style: e.target.value })}
         >
           <option value="repeat">Listen and Repeat</option>
+          <option value="compare">Listen, Record and Compare</option>
           <option value="shadow">Shadowing · Nói bám theo</option>
         </select>
       )}
@@ -192,6 +197,10 @@ export default function Listen({ lesson, shadow, marks }) {
       </div>
       <div className="ear-row ear-line">
         <label>
+          <input type="checkbox" checked={only} onChange={(e) => filter(e.target.checked)} /> Chỉ
+          câu hiện tại
+        </label>
+        <label>
           <input type="checkbox" checked={english} onChange={(e) => en(e.target.checked)} />{' '}
           Transcript
         </label>
@@ -202,21 +211,57 @@ export default function Listen({ lesson, shadow, marks }) {
       </div>
       {(english || vietnamese) && (
         <div className="ear-script">
-          {lines.map((s, i) => (
-            <button
-              key={s.id}
-              ref={i === index ? selected : null}
-              aria-current={i === index ? 'step' : undefined}
-              onClick={() => play(i)}
-            >
-              {lesson.type === 'dialogue' && <strong>{character(s).name}</strong>}
-              <div>
-                {english && <span lang="en">{s.text}</span>}
-                {vietnamese && <p>{s.translation}</p>}
-              </div>
-            </button>
-          ))}
+          {lines.map((s, i) =>
+            only && i !== index ? null : (
+              <button
+                key={s.id}
+                ref={i === index ? selected : null}
+                aria-current={i === index ? 'step' : undefined}
+                onClick={() => play(i)}
+              >
+                {lesson.type === 'dialogue' && <strong>{character(s).name}</strong>}
+                <div>
+                  {english && <span lang="en">{s.text}</span>}
+                  {vietnamese && <p>{s.translation}</p>}
+                </div>
+              </button>
+            ),
+          )}
         </div>
+      )}
+      <div className="ear-row">
+        {['dictation', ...(!shadow ? ['shadowing'] : [])].map((m) => (
+          <Link key={m} className="text-link" to={'/listening/' + lesson.id + '/' + m}>
+            {m === 'dictation' ? 'Dictation' : 'Shadowing'}
+          </Link>
+        ))}
+      </div>
+      {shadow && (
+        <>
+          {options.style === 'shadow' && (
+            <small>
+              Dùng tai nghe để tránh thu lẫn giọng mẫu. Khi thu đồng thời, Folio không tính độ khớp.
+            </small>
+          )}
+          <Recorder
+            key={line.id + options.style}
+            simultaneous={options.style === 'shadow'}
+            match={options.style !== 'shadow'}
+            info={{
+              sessionId,
+              lessonId: lesson.id,
+              questionId: line.id,
+              type: 'shadowing',
+              topic: lesson.topic,
+              item: 'shadowing:' + lesson.id + ':' + line.id,
+              reference: line.text,
+            }}
+            model={Array.from({ length: options.style === 'shadow' ? +options.times : 1 }, () => ({
+              lesson,
+              sentence: line,
+            }))}
+          />
+        </>
       )}
       {shadow && (
         <div className="ear-row">

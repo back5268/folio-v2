@@ -20,9 +20,9 @@ for (const [width, height] of sizes) {
     const errors = []
     p.on('pageerror', (e) => errors.push(e.message))
     await p.setViewportSize({ width, height })
-    await p.goto('./')
+    await p.goto('./#/vocabulary')
     await expect(p.locator('.topic')).toHaveCount(28)
-    await expect(p.getByRole('navigation').getByRole('link')).toHaveCount(4)
+    await expect(p.getByRole('navigation').getByRole('link')).toHaveCount(6)
     const mobile = width < 741
     const nav = await p.locator('nav').boundingBox()
     if (mobile) expect(Math.round(nav.y + nav.height)).toBe(height)

@@ -40,7 +40,7 @@ const events = (p) => p.evaluate(() => window.events)
 test('two independent sliders, preview, mute, reload and volume reset', async ({ page: p }) => {
   await instrument(p)
   await p.setViewportSize({ width: 360, height: 800 })
-  await p.goto('./')
+  await p.goto('./#/vocabulary')
   await button(p, 'Cài đặt').click()
   await expect(voiceLevel(p)).toHaveValue('100')
   await expect(feedbackLevel(p)).toHaveValue('85')

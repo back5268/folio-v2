@@ -1,3 +1,7 @@
+import Recorder, { Transport } from '../speaking/Recorder'
+import { persist, queue, conversation, sound } from '../speaking/takes'
+import { notify, onFailure } from '../../stores/useFolio'
+import { listeningDB as db } from '../../database/listening'
 import { useState } from 'react'
 import { AudioControls } from './AudioControls'
 import { engine, optionsFor } from './playback'
@@ -7,6 +11,19 @@ export default function RolePlay({ lesson }) {
   const [guided, setGuided] = useState(true)
   const [index, setIndex] = useState(0)
   const [revealed, show] = useState(false)
+  const [sessionId, newSession] = useState(() => crypto.randomUUID()),
+    [busy, setBusy] = useState(false),
+    [fill, setFill] = useState(false)
+  async function replay(save) {
+    const rows = await db.speaking.where({ sessionId }).sortBy('at')
+    if (save) {
+      for (const r of rows) await persist(r)
+      return notify(rows.length ? 'Đã lưu phiên trong lịch sử Speaking.' : 'Chưa có bản thu.')
+    }
+    const clips = new Map()
+    for (const row of rows) clips.set(row.questionId, await sound(row))
+    queue(conversation(lesson, role, clips, fill))
+  }
   const sentence = sentences[index]
   const turn = sentence?.speakerId === role
   const previous = sentences
@@ -35,6 +52,7 @@ export default function RolePlay({ lesson }) {
           <select
             value={role}
             onChange={(e) => {
+              newSession(crypto.randomUUID())
               setRole(e.target.value)
               go(0)
             }}
@@ -64,7 +82,24 @@ export default function RolePlay({ lesson }) {
       {!sentence ? (
         <>
           <h2>Đã hết hội thoại</h2>
-          <button className="btn" onClick={() => go(0)}>
+          <label>
+            <input type="checkbox" checked={fill} onChange={(e) => setFill(e.target.checked)} />{' '}
+            Phát mẫu thay cho lượt chưa thu
+          </label>
+          <button className="btn secondary" onClick={() => replay(false).catch(onFailure)}>
+            Replay Conversation
+          </button>
+          <Transport />
+          <button className="text-link" onClick={() => replay(true).catch(onFailure)}>
+            Lưu phiên hội thoại
+          </button>
+          <button
+            className="btn"
+            onClick={() => {
+              newSession(crypto.randomUUID())
+              go(0)
+            }}
+          >
             Đóng vai lại
           </button>
         </>
@@ -105,7 +140,25 @@ export default function RolePlay({ lesson }) {
                   Dừng
                 </button>
               </div>
-              <button className="btn" onClick={() => go(index + 1, true)}>
+              <Recorder
+                key={sentence.id + role}
+                match={guided}
+                onBusy={setBusy}
+                model={[{ lesson, sentence }]}
+                info={{
+                  sessionId,
+                  role,
+                  lessonId: lesson.id,
+                  type: 'role-play',
+                  topic: lesson.topic,
+                  item: 'role-play:' + lesson.id + ':' + sentence.id,
+                  questionId: sentence.id,
+                  prompt: previous?.text,
+                  reference: sentence.text,
+                  hints: revealed || guided,
+                }}
+              />
+              <button className="btn" disabled={busy} onClick={() => go(index + 1, true)}>
                 Tiếp tục
               </button>
             </>

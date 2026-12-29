@@ -19,7 +19,8 @@ export default function Playlist({ data, close }) {
   )
 }
 function Selection({ data, initial, close }) {
-  const { lessons, marks, progress } = data
+  const { marks, progress } = data
+  const lessons = data.lessons.filter((l) => l.type !== 'speaking')
   const [config, set] = useState(initial)
   const gap = useOptions((s) => s.gap)
   const update = (change) => set({ ...config, ...change })
@@ -87,8 +88,19 @@ function Selection({ data, initial, close }) {
           Chế độ lặp
           <select value={config.repeat} onChange={(e) => update({ repeat: e.target.value })}>
             <option value="off">Không lặp</option>
+            <option value="sentence">Lặp câu</option>
             <option value="lesson">Lặp bài</option>
             <option value="all">Lặp playlist</option>
+          </select>
+        </label>
+        <label>
+          Hẹn dừng{' '}
+          <select value={config.sleep ?? 0} onChange={(e) => update({ sleep: +e.target.value })}>
+            {[0, 15, 30, 45, 60].map((n) => (
+              <option key={n} value={n}>
+                {n ? n + ' phút' : 'Không hẹn'}
+              </option>
+            ))}
           </select>
         </label>
         <label>

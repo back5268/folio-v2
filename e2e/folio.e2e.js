@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import fs from 'node:fs'
 const button = (p, name) => p.getByRole('button', { name, exact: true })
 const text = (p, s) => p.getByText(s, { exact: true }).first()
-const go = async (p, path = '') => {
+const go = async (p, path = 'vocabulary') => {
   await p.goto('./#/' + path)
   await p.getByRole('navigation').waitFor()
 }

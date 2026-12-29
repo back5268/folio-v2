@@ -171,7 +171,7 @@ test('chia đều, trộn thẻ, tải lại, trở về thư viện, đồng b�
   await p.reload()
   await expect(p.locator('.pager')).toContainText('2 / 30')
   expect(await snapshot(p)).toEqual(after)
-  await p.locator('nav a').first().click()
+  await p.locator('nav a[href="#/vocabulary"]').click()
   await expect(p.locator('.deck-progress')).toContainText('Đã học 1/900')
   const topic = topics[after.cards[0].id]
   await expect(
@@ -184,7 +184,7 @@ test('chia đều, trộn thẻ, tải lại, trở về thư viện, đồng b�
   await expect(p.locator('.pager')).toContainText('2 / 30')
   await btn(p, 'Thẻ trước').click()
   await expect(p.locator('.assessment')).toContainText('Bạn đã chọn')
-  await p.locator('nav a').first().click()
+  await p.locator('nav a[href="#/vocabulary"]').click()
   await btn(p, 'Hủy buổi học đang dở').click()
   await btn(modal(p), 'Hủy buổi học').click()
   await expect(p.locator('.combined-notice')).toHaveCount(0)
@@ -344,7 +344,7 @@ test('mở lại buổi đang dở ở tab mới và ôn từ đến hạn của
   const url = p.url().split('#')[0]
   await p.close()
   const reopened = await context.newPage()
-  await reopened.goto(url)
+  await reopened.goto(url + '#/vocabulary')
   await reopened.locator('.combined-notice a').click()
   await expect(reopened.locator('.pager')).toContainText('2 / 2')
   expect(await snapshot(reopened)).toEqual(saved)

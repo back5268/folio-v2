@@ -1,0 +1,23 @@
+.mic {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  overflow-wrap: anywhere;
+}
+.mic meter {
+  width: 6rem;
+}
+.mic em {
+  opacity: 0.68;
+}
+.mic summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin: 1rem 0;
+}
+.mic select {
+  max-width: 100%;
+}
+.mic mark {
+  background: color-mix(in srgb, var(--brand) 18%, transparent);
+  color: inherit;
+}

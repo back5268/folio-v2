@@ -58,12 +58,22 @@ export function Results({ lesson, study }) {
         <button className="btn secondary" onClick={restart}>
           Làm lại toàn bộ bài
         </button>
-        <Link className="btn secondary" to={'/listening/' + lesson.id + '/listen'}>
-          Nghe toàn bộ bài
-        </Link>
-        <Link className="btn secondary" to={'/listening/' + lesson.id + '/shadowing'}>
-          Shadowing
-        </Link>
+        {!lesson.reviewMode && (
+          <>
+            <Link
+              className="btn secondary"
+              to={'/listening/' + (lesson.originalId ?? lesson.id) + '/listen'}
+            >
+              Nghe toàn bộ bài
+            </Link>
+            <Link
+              className="btn secondary"
+              to={'/listening/' + (lesson.originalId ?? lesson.id) + '/shadowing'}
+            >
+              Shadowing
+            </Link>
+          </>
+        )}
         <Link className="text-link" to="/listening">
           Quay lại danh sách
         </Link>

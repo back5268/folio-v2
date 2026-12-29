@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { mask } from '../../services/listening/analysis'
+import { logEvent } from '../dashboard/tracking'
+import { useEffectEvent, useEffect, useRef, useState } from 'react'
 import { beginReview, ended, newSession, practice, stats } from '../../services/listening/progress'
 import { listeningDB as db } from '../../database/listening'
 import { archive } from '../../services/listening/repository'
@@ -12,6 +14,9 @@ export function useDictation(lesson, saved) {
   const sentences = session.review
     ? lesson.sentences.filter((s) => session.review.includes(s.id))
     : lesson.sentences
+  const partial = lesson.partial
+    ? mask(sentences.find((s) => s.id === session.cursor) ?? sentences[0], lesson.partial)
+    : null
   const index = Math.max(
     0,
     sentences.findIndex((s) => s.id === session.cursor),
@@ -23,7 +28,8 @@ export function useDictation(lesson, saved) {
     current.current = next
     if (!waitForSave) set(next)
     // Never expose a result before the attempt is durable. A newer edit always wins.
-    db.progress
+    const table = lesson.partial || lesson.reviewMode ? db.partial : db.progress
+    table
       .put(next)
       .catch(onFailure)
       .then(() => {
@@ -32,17 +38,41 @@ export function useDictation(lesson, saved) {
   }
   function change(action, value, target = sentence) {
     if (target.id !== current.current.cursor) return
-    commit(
-      practice(current.current, target, action, value, lesson.equivalents),
-      action === 'check' || action === 'reveal',
-    )
+    let data = current.current
+    let test = target
+    if (partial && action === 'check') {
+      const answers = partial.hidden.map((_, i) => row?.blanks?.[i] ?? '')
+      test = { id: target.id, text: partial.hidden.map((i) => partial.list[i]).join(' ') }
+      value = answers.join(' ')
+      data = practice(data, target, 'input', value)
+    }
+    const next = practice(data, test, action, value, lesson.equivalents)
+    if (action === 'check') {
+      const attempt = session.review ? next.records[target.id].retry : next.records[target.id]
+      logEvent('dictation', {
+        lessonId: lesson.originalId ?? lesson.id,
+        sentenceId: target.id,
+        first: attempt.attemptCount === 1 && !session.review && !lesson.reviewMode,
+        accuracy: attempt.latestAccuracy,
+      })
+    }
+    commit(next, action === 'check' || action === 'reveal')
   }
   function play(target = sentence) {
     const repeat = () => {
       if (loop.current) engine.wait('lesson', optionsFor(lesson).gap * 1000, () => play(target))
     }
-    engine.play('lesson', lesson, target, optionsFor(lesson), repeat, () =>
-      change('listen', null, target),
+    const src = target.source ?? lesson
+    const line = target.source
+      ? src.sentences.find((s) => s.id === target.id.split(':')[1])
+      : target
+    engine.play(
+      'lesson',
+      { ...src, id: src.originalId ?? src.id },
+      line,
+      optionsFor(src),
+      repeat,
+      () => change('listen', null, target),
     )
   }
   const loop = useRef(false)
@@ -97,6 +127,7 @@ export function useDictation(lesson, saved) {
       onFailure(e)
     }
   }
+  const checkpoint = useEffectEvent(commit)
   useEffect(() => {
     if (session.summary) return
     let last = performance.now(),
@@ -115,7 +146,7 @@ export function useDictation(lesson, saved) {
       const s = current.current
       if (!s.startedAt || s.summary || document.hidden || now - activity > 60000 || delta > 5000)
         return
-      commit({ ...s, elapsed: s.elapsed + delta })
+      checkpoint({ ...s, elapsed: s.elapsed + delta })
     }
     const timer = setInterval(tick, 2000)
     window.addEventListener('keydown', interact)
@@ -164,6 +195,8 @@ export function useDictation(lesson, saved) {
     return () => window.removeEventListener('keydown', shortcut)
   })
   return {
+    partial,
+    lesson,
     equivalents: lesson.equivalents,
     session,
     sentences,

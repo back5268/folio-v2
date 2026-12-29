@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react'
+const MicSettings = lazy(() => import('../speaking/MicSettings'))
 import { useState, useRef } from 'react'
 import { Check, Download, Upload, Volume2, RotateCcw } from 'lucide-react'
 import { Dialog } from '../../components/UI'
@@ -137,6 +139,7 @@ function AudioSettings() {
 }
 function Data() {
   const input = useRef()
+  const [policy, choose] = useState('replace')
   const [pending, set] = useState(null)
   const [busy, lock] = useState(false)
   async function download() {
@@ -173,7 +176,7 @@ function Data() {
     lock(true)
     try {
       const { restore } = await import('../../database/backup')
-      await restore(pending.payload)
+      await restore(pending.payload, policy)
       location.reload()
     } catch {
       notify('Khôi phục thất bại. Đã giữ nguyên dữ liệu.')
@@ -185,7 +188,7 @@ function Data() {
       <h3>Dữ liệu</h3>
       <p className="tip">
         Dữ liệu chỉ lưu trong trình duyệt này. Hãy sao lưu trước khi đổi thiết bị hoặc xóa dữ liệu
-        trang web.
+        trang web. Tệp JSON không gồm âm thanh. Tải bản thu riêng trong lịch sử Speaking.
       </p>
       <input type="file" ref={input} className="hidden" accept=".json" onChange={inspect} />
       <div className="row mt-3">
@@ -201,15 +204,40 @@ function Data() {
       {pending && (
         <Dialog title="Thay thế dữ liệu cá nhân?" onClose={() => !busy && set(null)}>
           <p>
-            Tất cả tiến độ, lịch ôn, ghi chú và cài đặt V2 sẽ được thay bằng dữ liệu từ{' '}
-            {pending.name}.
+            {pending.name} · {pending.payload.tables.entries.length} mục ·{' '}
+            {pending.payload.tables.reviews.length} lượt ôn
+            {pending.payload.extensions ? (
+              <span>
+                {' '}
+                · {pending.payload.extensions.lessons.length} bài thêm ·{' '}
+                {pending.payload.extensions.study.length} phiên ·{' '}
+                {pending.payload.extensions.speaking.length} lượt nói
+              </span>
+            ) : (
+              ' · Tệp cũ chỉ áp dụng cho dữ liệu V2.'
+            )}
+          </p>
+          <select
+            className="w-full"
+            aria-label="Xử lý dữ liệu trùng"
+            value={policy}
+            onChange={(e) => choose(e.target.value)}
+          >
+            <option value="skip">Giữ bản hiện có khi trùng ID</option>
+            <option value="update">Cập nhật các ID trùng</option>
+            <option value="replace">Thay thế toàn bộ các bảng có trong tệp</option>
+          </select>
+          <p>
+            {policy === 'replace'
+              ? 'Các mục hiện tại trong những bảng này sẽ bị thay thế, kể cả mục không có trong tệp.'
+              : 'Giữ các mục khác trên máy.'}
           </p>
           <div className="row mt-4">
             <button className="btn secondary" disabled={busy} onClick={() => set(null)}>
               Hủy
             </button>
             <button className="btn" disabled={busy} onClick={replace}>
-              Xác nhận thay thế
+              {policy === 'replace' ? 'Xác nhận thay thế' : 'Xác nhận nhập'}
             </button>
           </div>
         </Dialog>
@@ -254,6 +282,9 @@ export default function Settings({ onClose }) {
         options={[0.7, 0.9, 1, 1.2].map((n) => [n, n + '×'])}
       />
       <AudioSettings />
+      <Suspense>
+        <MicSettings close={onClose} />
+      </Suspense>
       <Data />
     </Dialog>
   )

@@ -26,6 +26,12 @@ function Generator() {
     count: 12,
     people: 2,
     amount: 1,
+    kind: 'Combined',
+    comprehensionQuestions: 5,
+    speakingQuestions: 5,
+    sentencePractice: 5,
+    speakingTopics: 1,
+    interviewQuestions: 3,
   })
   function field(key) {
     return {
@@ -44,10 +50,22 @@ function Generator() {
         className="ear-stack"
         onSubmit={(e) => {
           e.preventDefault()
-          copy(promptFor(params))
+          try {
+            copy(promptFor(params))
+          } catch (err) {
+            notify(err.message)
+          }
         }}
       >
         <div className="ear-fields">
+          <label>
+            Gói bài
+            <select {...field('kind')}>
+              <option>Listening</option>
+              <option>Speaking</option>
+              <option>Combined</option>
+            </select>
+          </label>
           <label>
             Chủ đề
             <input required {...field('topic')} />
@@ -60,34 +78,54 @@ function Generator() {
               ))}
             </select>
           </label>
-          <label>
-            Loại bài
-            <select {...field('type')}>
-              {types.map((l) => (
-                <option key={l}>{l}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Số câu
-            <input
-              required
-              type="number"
-              min={params.type === 'dialogue' ? 2 : 1}
-              max="1000"
-              {...field('count')}
-            />
-          </label>
-          <label>
-            Số nhân vật
-            <input
-              required
-              type="number"
-              min={params.type === 'dialogue' ? 2 : 1}
-              max={Math.min(+params.count, 20)}
-              {...field('people')}
-            />
-          </label>
+          {params.kind !== 'Speaking' && (
+            <>
+              <label>
+                Loại bài
+                <select {...field('type')}>
+                  {types.map((l) => (
+                    <option key={l}>{l}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Số câu
+                <input
+                  required
+                  type="number"
+                  min={params.type === 'dialogue' ? 2 : 1}
+                  max="1000"
+                  {...field('count')}
+                />
+              </label>
+              <label>
+                Số nhân vật
+                <input
+                  required
+                  type="number"
+                  min={params.type === 'dialogue' ? 2 : 1}
+                  max={Math.min(+params.count, 20)}
+                  {...field('people')}
+                />
+              </label>
+            </>
+          )}
+          {Object.entries({
+            ...(params.kind !== 'Speaking' ? { comprehensionQuestions: 'Câu nghe hiểu' } : {}),
+            speakingQuestions: 'Câu phản xạ',
+            ...(params.kind !== 'Listening'
+              ? {
+                  sentencePractice: 'Câu dịch Việt → Anh',
+                  speakingTopics: 'Bài nói theo chủ đề',
+                  interviewQuestions: 'Câu phỏng vấn',
+                }
+              : {}),
+          }).map(([k, label]) => (
+            <label key={k}>
+              {label}
+              <input type="number" required min="0" max="100" {...field(k)} />
+            </label>
+          ))}
           <label>
             Số bài
             <input required type="number" min="1" max="100" {...field('amount')} />
@@ -160,7 +198,7 @@ export default function ImportDialog({ lessons, close, edit, create }) {
     setBusy(true)
     try {
       const count = await commitImport(preview.plan, preview.audio)
-      notify('Đã lưu ' + count + ' bài nghe.')
+      notify('Đã lưu ' + count + ' bài.')
       close()
     } catch (e) {
       setError(e.message)
@@ -256,10 +294,23 @@ export default function ImportDialog({ lessons, close, edit, create }) {
               <div key={i} className="ear-line">
                 <strong>{lesson.title}</strong>
                 <p>
-                  {lesson.level} · {lesson.type} · {lesson.sentences.length} câu
+                  {lesson.level} · {lesson.type} · {lesson.sentences.length} câu ·{' '}
+                  {lesson.comprehensionQuestions?.length ?? 0} nghe hiểu ·{' '}
+                  {[
+                    'speakingQuestions',
+                    'sentencePractice',
+                    'speakingTopics',
+                    'interviewQuestions',
+                  ].reduce((sum, key) => sum + (lesson[key]?.length ?? 0), 0)}{' '}
+                  mục nói
                 </p>
                 <small>
-                  {lesson.sentences[0].text} {lesson.sentences[0].translation}
+                  {lesson.sentences[0]?.text ??
+                    lesson.speakingTopics?.[0]?.title ??
+                    lesson.sentencePractice?.[0]?.translation ??
+                    lesson.interviewQuestions?.[0]?.question ??
+                    lesson.speakingQuestions?.[0]?.question}{' '}
+                  {lesson.sentences[0]?.translation}
                 </small>
                 {duplicate && !edit && (
                   <label>

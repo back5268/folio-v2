@@ -27,14 +27,19 @@ export default function Library({ data }) {
   const [filter, update] = useState({})
   const [dialog, set] = useState(null)
   const close = () => set(null)
-  const custom = lessons.filter((l) => !isSample(l.id))
+  const custom = lessons.filter((l) => l.type !== 'speaking' && !isSample(l.id))
   const choices = [
     ['level', 'Trình độ', levels],
-    ['topic', 'Chủ đề', [...new Set(lessons.map((l) => l.topic))]],
+    [
+      'topic',
+      'Chủ đề',
+      [...new Set(lessons.filter((l) => l.type !== 'speaking').map((l) => l.topic))],
+    ],
     ['type', 'Loại bài', types],
     ['state', 'Trạng thái', ['Chưa học', 'Đang học', 'Hoàn thành', 'Cần ôn lại']],
   ]
   const list = lessons
+    .filter((l) => l.type !== 'speaking')
     .map((lesson) => ({
       lesson,
       summary: stats(lesson, progress.get(lesson.id)),
@@ -124,6 +129,9 @@ export default function Library({ data }) {
       </div>
       <div className="ear-split ear-count">
         <small>{list.length} bài nghe</small>
+        <Link className="text-link" to="/listening/review/session">
+          Ôn lỗi
+        </Link>
         <div className="ear-row">
           {custom.length > 0 && (
             <button className="text-link" onClick={() => download(custom)}>

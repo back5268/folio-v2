@@ -14,6 +14,7 @@ function media(handlers = {}) {
   }
 }
 function clear() {
+  clearTimeout(active?.timer)
   active = null
   media()
   useMini.setState({ track: null })
@@ -91,13 +92,13 @@ export function startPlaylist(queue, config) {
     else media()
     engine.play('playlist', lesson, sentence, opts, () => {
       engine.wait('playlist', optionsFor(lesson).gap * 1000, () => {
-        if (++times < config.times) return play()
+        if (config.repeat === 'sentence' || ++times < config.times) return play()
         times = 0
         if (++index < sentences.length) return play()
         jump(config.repeat === 'lesson' ? 0 : 1)
       })
     })
   }
-  active = { show }
+  active = { show, timer: config.sleep ? setTimeout(stopPlaylist, config.sleep * 60000) : null }
   play()
 }

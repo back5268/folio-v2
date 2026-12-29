@@ -48,6 +48,11 @@ export async function resetLesson(id, remove = false) {
   await db.transaction('rw', db.tables, async () => {
     await archive(await db.progress.get(id))
     await db.progress.delete(id)
+    for (const level of ['easy', 'normal']) {
+      const key = id + ':' + level
+      await archive(await db.partial.get(key))
+      await db.partial.delete(key)
+    }
     const marks = await db.marks.get(id)
     if (remove) {
       await db.lessons.delete(id)
@@ -57,10 +62,13 @@ export async function resetLesson(id, remove = false) {
   })
 }
 export function planImport(lessons, existing) {
-  const ids = new Set(existing.map((l) => l.id))
+  const ids = new Set(['folio-speaking', ...existing.map((l) => l.id)])
   return lessons.map((lesson) => {
     const duplicate = ids.has(lesson.id)
-    const canUpdate = !isSample(lesson.id) && existing.some((l) => l.id === lesson.id)
+    const canUpdate =
+      lesson.id !== 'folio-speaking' &&
+      !isSample(lesson.id) &&
+      existing.some((l) => l.id === lesson.id)
     ids.add(lesson.id)
     return { lesson, duplicate, canUpdate, action: duplicate ? 'skip' : 'add' }
   })
@@ -72,9 +80,23 @@ export async function commitImport(plan, files = new Map()) {
       if (action === 'skip') continue
       const id = action === 'copy' ? 'copy-' + crypto.randomUUID() : lesson.id
       const current = await db.lessons.get(id)
-      if (isSample(id) || (current && action !== 'update') || (!current && action === 'update'))
+      if (
+        id === 'folio-speaking' ||
+        isSample(id) ||
+        (current && action !== 'update') ||
+        (!current && action === 'update')
+      )
         throw Error('ID đã thay đổi. Vui lòng xem lại ' + id)
       if (current) {
+        if (current.type !== 'speaking' && lesson.type === 'speaking')
+          throw Error('Hãy tạo bản sao để giữ bài nghe hiện tại.')
+        for (const level of ['easy', 'normal']) {
+          const saved = await db.partial.get(id + ':' + level)
+          if (saved) {
+            await archive(saved)
+            await db.partial.put(reconcile(saved, current, lesson))
+          }
+        }
         const session = await db.progress.get(id)
         if (session) {
           await archive(session)

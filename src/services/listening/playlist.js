@@ -5,7 +5,7 @@ export function buildQueue(lessons, progress, config) {
   const queue = []
   for (const id of order) {
     const lesson = lessons.find((l) => l.id === id)
-    if (!lesson) continue
+    if (!lesson || !lesson.sentences.length) continue
     const sentences = lesson.sentences.filter((s) => {
       const r = progress.get(id)?.records[s.id]
       return !config.wrong || (r?.firstAttemptAccuracy < 100 && r?.firstAttemptAccuracy != null)

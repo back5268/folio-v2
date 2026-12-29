@@ -3,8 +3,16 @@
   "type": "object",
   "properties": {
     "schemaVersion": {
-      "type": "number",
-      "const": 1
+      "anyOf": [
+        {
+          "type": "number",
+          "const": 1
+        },
+        {
+          "type": "number",
+          "const": 2
+        }
+      ]
     },
     "lessons": {
       "minItems": 1,
@@ -44,8 +52,568 @@
             "enum": [
               "sentences",
               "monologue",
-              "dialogue"
+              "dialogue",
+              "speaking"
             ]
+          },
+          "comprehensionQuestions": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                    },
+                    "question": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500,
+                      "pattern": "[a-zA-Z0-9]"
+                    },
+                    "questionVi": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "evidenceSentenceIds": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                      }
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "main-idea",
+                        "detail",
+                        "time",
+                        "number",
+                        "location",
+                        "reason",
+                        "intention",
+                        "sequence"
+                      ]
+                    },
+                    "explanationVi": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "multiple-choice"
+                    },
+                    "options": {
+                      "minItems": 2,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 500,
+                            "pattern": "[a-zA-Z0-9]"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "correctOptionId": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "question",
+                    "questionVi",
+                    "evidenceSentenceIds",
+                    "category",
+                    "explanationVi",
+                    "type",
+                    "options",
+                    "correctOptionId"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                    },
+                    "question": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500,
+                      "pattern": "[a-zA-Z0-9]"
+                    },
+                    "questionVi": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "evidenceSentenceIds": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                      }
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "main-idea",
+                        "detail",
+                        "time",
+                        "number",
+                        "location",
+                        "reason",
+                        "intention",
+                        "sequence"
+                      ]
+                    },
+                    "explanationVi": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "true-false"
+                    },
+                    "correct": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "question",
+                    "questionVi",
+                    "evidenceSentenceIds",
+                    "category",
+                    "explanationVi",
+                    "type",
+                    "correct"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                    },
+                    "question": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500,
+                      "pattern": "[a-zA-Z0-9]"
+                    },
+                    "questionVi": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "evidenceSentenceIds": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                      }
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "main-idea",
+                        "detail",
+                        "time",
+                        "number",
+                        "location",
+                        "reason",
+                        "intention",
+                        "sequence"
+                      ]
+                    },
+                    "explanationVi": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "short-answer"
+                    },
+                    "acceptedAnswers": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500,
+                        "pattern": "[a-zA-Z0-9]"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "question",
+                    "questionVi",
+                    "evidenceSentenceIds",
+                    "category",
+                    "explanationVi",
+                    "type",
+                    "acceptedAnswers"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "speakingQuestions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                },
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "[a-zA-Z0-9]"
+                },
+                "questionVi": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidenceSentenceIds": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                  }
+                },
+                "keywordHints": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "structureHint": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "[a-zA-Z0-9]"
+                },
+                "sampleAnswers": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 3000
+                      },
+                      "translation": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4000
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "translation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "question",
+                "questionVi",
+                "keywordHints",
+                "structureHint",
+                "sampleAnswers"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "sentencePractice": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                },
+                "topic": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "A1",
+                    "A2",
+                    "B1"
+                  ]
+                },
+                "keywordHints": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "[a-zA-Z0-9]"
+                },
+                "translation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "structureHint": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "[a-zA-Z0-9]"
+                },
+                "alternatives": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500,
+                    "pattern": "[a-zA-Z0-9]"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "topic",
+                "level",
+                "keywordHints",
+                "text",
+                "translation",
+                "structureHint"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "speakingTopics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                },
+                "topic": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "A1",
+                    "A2",
+                    "B1"
+                  ]
+                },
+                "keywordHints": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "titleVi": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "questions": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500,
+                    "pattern": "[a-zA-Z0-9]"
+                  }
+                },
+                "outline": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "[a-zA-Z0-9]"
+                },
+                "sample": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 3000
+                    },
+                    "translation": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    }
+                  },
+                  "required": [
+                    "text",
+                    "translation"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "topic",
+                "level",
+                "keywordHints",
+                "title",
+                "titleVi",
+                "questions",
+                "outline",
+                "sample"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "interviewQuestions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                },
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "[a-zA-Z0-9]"
+                },
+                "questionVi": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidenceSentenceIds": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$"
+                  }
+                },
+                "keywordHints": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "structureHint": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "[a-zA-Z0-9]"
+                },
+                "sampleAnswers": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 3000
+                      },
+                      "translation": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4000
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "translation"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "topic": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "A1",
+                    "A2",
+                    "B1"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "question",
+                "questionVi",
+                "keywordHints",
+                "structureHint",
+                "sampleAnswers",
+                "topic",
+                "level"
+              ],
+              "additionalProperties": false
+            }
           },
           "description": {
             "type": "string",
@@ -155,7 +723,7 @@
             }
           },
           "sentences": {
-            "minItems": 1,
+            "default": [],
             "maxItems": 1000,
             "type": "array",
             "items": {
@@ -268,8 +836,7 @@
           "title",
           "level",
           "topic",
-          "type",
-          "sentences"
+          "type"
         ],
         "additionalProperties": false
       }

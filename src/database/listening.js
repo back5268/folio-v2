@@ -9,3 +9,13 @@ listeningDB.version(1).stores({
   settings: 'id',
   marks: 'lessonId',
 })
+// Additive upgrade. Existing lesson, progress, audio and settings keys are unchanged.
+listeningDB.version(2).stores({
+  study: 'id,day,startedAt',
+  manual: 'id,day',
+  events: 'id,day',
+  comprehension: 'id,lessonId',
+  partial: 'lessonId',
+  speaking: 'id,at,sessionId,item',
+  recordings: 'id,item',
+})

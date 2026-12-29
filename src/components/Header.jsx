@@ -1,13 +1,24 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Layers, Headphones, BookOpen, NotebookPen, Settings as Gear } from 'lucide-react'
+import {
+  House,
+  Mic,
+  Layers,
+  Headphones,
+  BookOpen,
+  NotebookPen,
+  Settings as Gear,
+} from 'lucide-react'
 import Settings, { ThemePicker } from '../features/settings/Settings'
 import { IconButton } from './UI'
 
+import Clock from '../features/dashboard/Clock'
 export const sections = [
+  { to: '/', name: 'Trang chủ', icon: House },
   { to: '/vocabulary', name: 'Từ vựng', icon: Layers },
   { to: '/grammar', name: 'Ngữ pháp', icon: BookOpen },
   { to: '/listening', name: 'Listening', icon: Headphones },
+  { to: '/speaking', name: 'Speaking', icon: Mic },
   { to: '/notebook', name: 'Sổ tay', icon: NotebookPen },
 ]
 export function Header() {
@@ -28,6 +39,7 @@ export function Header() {
           ))}
         </nav>
         <div className="head-tools">
+          <Clock />
           <ThemePicker />
           <span className="divider" />
           <IconButton label="Cài đặt" onClick={() => showSettings(true)}>

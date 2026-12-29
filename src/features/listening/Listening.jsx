@@ -8,11 +8,14 @@ import { engine, initOptions } from './playback'
 import { stopPlaylist } from './playlistController'
 import { AudioSettings } from './AudioControls'
 import Library, { Details } from './Library'
-import Dictation from './Dictation'
+import Dictation, { Review } from './Review'
+import Comprehension from './Comprehension'
 import Listen from './Listen'
 import RolePlay from './RolePlay'
 import './listening.css'
 const modes = [
+  ['comprehension', 'Nghe hiểu', 'Nghe và trả lời câu hỏi'],
+  ['quick', 'Quick Response', 'Nghe câu hỏi và trả lời bằng lời'],
   ['dictation', 'Dictation', 'Nghe và chép chính tả'],
   ['listen', 'Nghe toàn bài', 'Nghe liên tục, tùy chọn phụ đề'],
   ['shadowing', 'Shadowing', 'Nói theo từng câu hoặc nói bám theo'],
@@ -28,7 +31,10 @@ async function load(id) {
 }
 export default function Listening() {
   const { lessonId, mode } = useParams()
-  const data = useLiveQuery(async () => load(lessonId), [lessonId])
+  const data = useLiveQuery(
+    async () => load(lessonId === 'review' && mode === 'session' ? undefined : lessonId),
+    [lessonId, mode],
+  )
   useLayoutEffect(() => {
     if (mode) stopPlaylist()
     return () => {
@@ -37,6 +43,13 @@ export default function Listening() {
   }, [mode, lessonId])
   if (!data) return <Loading />
   if (data.error) return <Empty title="Không mở được kho bài nghe">{data.error}</Empty>
+  if (lessonId === 'review' && mode === 'session')
+    return (
+      <div className="ear ear-study">
+        <BackLink to="/listening">Listening</BackLink>
+        <Review data={data} />
+      </div>
+    )
   if (!lessonId)
     return (
       <div className="ear">
@@ -44,11 +57,15 @@ export default function Listening() {
       </div>
     )
   const lesson = data.lessons.find((l) => l.id === lessonId)
-  const available = modes.filter(
-    ([key]) => key !== 'role-play' || (lesson?.type === 'dialogue' && lesson.speakers.length >= 2),
+  const available = modes.filter(([key]) =>
+    key === 'comprehension'
+      ? lesson?.comprehensionQuestions?.length
+      : key === 'quick'
+        ? lesson?.speakingQuestions?.length
+        : key !== 'role-play' || (lesson?.type === 'dialogue' && lesson.speakers.length >= 2),
   )
   const active = available.find(([key]) => key === mode)
-  if (!lesson || (mode && !active))
+  if (!lesson || lesson.type === 'speaking' || (mode && !active))
     return (
       <Empty title="Không tìm thấy bài hoặc chế độ nghe">
         <Link to="/listening">Về Listening</Link>
@@ -76,7 +93,7 @@ export default function Listening() {
       {!mode ? (
         <div className="paper ear-modes">
           {available.map(([key, title, description]) => (
-            <Link key={key} to={path + '/' + key}>
+            <Link key={key} to={key === 'quick' ? '/speaking/quick/' + lessonId : path + '/' + key}>
               <div>
                 <h2>{title}</h2>
                 <p>{description}</p>
@@ -85,6 +102,8 @@ export default function Listening() {
             </Link>
           ))}
         </div>
+      ) : mode === 'comprehension' ? (
+        <Comprehension lesson={lesson} />
       ) : mode === 'dictation' ? (
         <Dictation lesson={lesson} saved={saved} />
       ) : mode === 'role-play' ? (

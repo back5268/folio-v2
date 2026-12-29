@@ -60,11 +60,11 @@ test('classifies only the actual mistakes and handles alternatives', () => {
 test('published schema, template and the bilingual sample catalog agree', () => {
   expect(jsonSchema()).toEqual(JSON.parse(readFileSync('listening.schema.json', 'utf8')))
   expect(validateBook(template)).toHaveLength(1)
-  expect(seeds.map((l) => l.sentences.length)).toEqual([
+  expect(seeds.slice(0, 12).map((l) => l.sentences.length)).toEqual([
     10, 12, 12, 10, 12, 12, 14, 12, 14, 12, 16, 16,
   ])
-  expect(new Set(seeds.map((l) => l.id)).size).toBe(12)
-  expect(seeds.flatMap((l) => l.sentences).filter((s) => s.translation)).toHaveLength(152)
+  expect(new Set(seeds.map((l) => l.id)).size).toBe(30)
+  expect(seeds.flatMap((l) => l.sentences).filter((s) => s.translation)).toHaveLength(332)
 })
 test('invalid references, identifiers, timing and versions fail with locations', () => {
   expect(() => validateBook({})).toThrow()
@@ -116,7 +116,7 @@ test('first attempt survives correction and update, copies never replace persona
   b.text = 'A revised sentence.'
   await commitImport(duplicate)
   const { progress, lessons } = await readLibrary()
-  expect(lessons).toHaveLength(14)
+  expect(lessons).toHaveLength(32)
   expect(progress.get(lesson.id).records[a.id]).toEqual(session.records[a.id])
   expect(progress.get(lesson.id).records[b.id]).toMatchObject({
     needsReview: true,

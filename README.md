@@ -1,4 +1,4 @@
-# Folio V2
+# Folio V3
 
 Sổ học tiếng Anh cá nhân bằng tiếng Việt. Thư viện có từ vựng Oxford và cụm từ thực hành ở hai cấp A1 và A2, cùng một sổ tay ngữ pháp chung. Sổ tay dùng chung các từ đã lưu và ghi chú giữa các màn hình.
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Mở [Folio trên máy](http://127.0.0.1:5173/#/vocabulary). Nên sử dụng cùng địa chỉ và cổng qua các lần học. Trình duyệt phân tách dữ liệu của localhost, 127.0.0.1 và các cổng khác nhau.
+Mở [Folio trên máy](http://127.0.0.1:5173/#/). Nên sử dụng cùng địa chỉ và cổng qua các lần học. Trình duyệt phân tách dữ liệu của localhost, 127.0.0.1 và các cổng khác nhau.
 
 Bản build dùng đường dẫn gốc `/folio-v2/` và HashRouter để cho phép tải lại liên kết sâu. Chạy `npm run build` rồi `npm run preview` để xem bản build trên máy. Push lên nhánh `folio-v2` của `back5268/folio-v2` sẽ kích hoạt GitHub Actions. Xem [hướng dẫn triển khai và khôi phục](DEPLOYMENT.md) trước lần push đầu tiên.
 
@@ -24,7 +24,15 @@ Bản build dùng đường dẫn gốc `/folio-v2/` và HashRouter để cho ph
 
 ## Luyện nghe
 
-Mở **Listening** để nghe toàn bài, chép chính tả, nói theo hoặc đóng vai. Có 12 bài mẫu song ngữ và hỗ trợ nhập bài A1–B1. Xem [cách học, cấu hình giọng đọc và nhập JSON kèm MP3 hoặc WAV](LISTENING.md). Bài tự tạo và tiến độ nghe lưu riêng trên thiết bị. Bản sao lưu chung trong Cài đặt chưa bao gồm kho Listening.
+## Theo dõi thời gian
+
+Trang chủ tổng hợp thời gian hôm nay theo giờ Việt Nam, lịch sử từng ngày và các phiên học dở. Trong **Đặt mục tiêu**, điền số phút từng ngày, đặt 0 cho ngày nghỉ hoặc tắt mục tiêu. Mặc định là 360 phút các ngày trong tuần và 120 phút cuối tuần. Dùng **Thêm thời gian học** để ghi buổi học ngoài Folio. Có thể sửa, xóa và lọc các buổi nhập tay. Bản ghi thủ công chỉ có ngày và thời lượng nên không thể xác định trùng giờ.
+
+Đồng hồ bắt đầu khi tương tác với nội dung học, phát bài hoặc ghi âm. Mốc mặc định là 2 phút không hoạt động. Khi tab ẩn, mất focus kéo dài hoặc bật Cài đặt, Folio dừng tính giờ chủ động. Bấm đồng hồ để tạm dừng hoặc tiếp tục. Các khoảng trùng nhau được hợp nhất. Playlist được báo riêng và chỉ cộng phần không trùng vào mục tiêu khi bật tùy chọn đó. Ứng dụng dùng timestamp, ghi mỗi khoảng 10 giây và khi đổi hoạt động. Khoảng gián đoạn trên 15 giây bị bỏ qua để tránh tính cả thời gian máy ngủ. Trình duyệt bị đóng đột ngột có thể làm mất phần cuối chưa ghi.
+
+## Nghe và nói
+
+Mở **Listening** để nghe toàn bài, nghe hiểu, chép chính tả, nói theo hoặc đóng vai. Có 30 bài mẫu song ngữ và hỗ trợ nhập bài A1–B1. **Speaking** có Read Aloud, Sentence Practice, Quick Response, Topic Speaking và Interview Practice. Xem [hướng dẫn ghi âm, quản lý bản thu và nhập bài](LISTENING.md).
 
 ## Tra cứu ngữ pháp
 
@@ -50,7 +58,9 @@ Bốn tệp TSV đang dùng có 1.767 từ và 536 cụm từ trong 55 chủ đ�
 
 Dexie mở IndexedDB `folio-v2-db`. Hai bảng `words`, `topics` lưu nội dung từ vựng. Bảng `meta` lưu mã SHA-256 riêng cho từng bộ từ. Bảng `lessons` cũ được giữ nguyên. Khi mở ứng dụng, Folio kiểm tra các khóa đang sử dụng, bổ sung các mục còn thiếu và cập nhật những bản ghi nguồn có thay đổi. Các bản ghi và phiên bản được ghi cùng giao dịch. Nếu xảy ra lỗi, IndexedDB hoàn tác giao dịch. Các bảng `entries`, `cards`, `reviews`, `attempts`, `grammar`, `sessions`, `settings` lưu riêng dữ liệu cá nhân. V2 không cần LocalStorage và không mở kho V1.
 
-Trong **Cài đặt → Dữ liệu**, chọn **Sao lưu** để lấy tệp JSON cá nhân. Mở V2 trên thiết bị đích, chọn **Khôi phục**, chọn tệp, kiểm tra tên và xác nhận thay thế. Nên sao lưu thiết bị đích trước khi thay thế. Folio kiểm tra định dạng, phiên bản, kiểu bản ghi và liên kết trước khi ghi. Nếu có lỗi ghi, IndexedDB hủy toàn bộ giao dịch. Không có bản sao trên máy chủ. Xóa dữ liệu trang web hoặc đóng cửa sổ riêng tư có thể làm mất dữ liệu.
+Trong **Cài đặt → Dữ liệu**, chọn **Sao lưu** để tải tệp JSON cá nhân. Tệp V3 có `schemaVersion` bằng 2 và giữ trường phiên bản cũ của phần V2. Bao gồm các bảng cá nhân V2, bài tự tạo, tiến độ nghe, lịch sử nói, đồng hồ và cài đặt. Hãy tải riêng các bản thu và giữ tệp âm thanh bài nghe gốc. Mỗi trình duyệt và thiết bị có dữ liệu cục bộ riêng.
+
+Sao lưu máy đích trước. Chọn **Khôi phục**, xem trước, chọn giữ ID trùng, cập nhật ID trùng hoặc thay thế toàn bộ bảng trong tệp rồi xác nhận. Tệp V2 cũ chỉ áp dụng cho kho V2. Folio kiểm tra dữ liệu trước khi ghi. Hai kho IndexedDB có giao dịch riêng. Nếu bước ghi V2 lỗi, Folio thử phục hồi kho mở rộng từ ảnh chụp trước khi nhập. Tránh đóng trang giữa chừng. Xóa dữ liệu trang hoặc đóng cửa sổ riêng tư có thể làm mất dữ liệu.
 
 ## Ôn lại
 

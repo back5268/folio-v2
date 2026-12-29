@@ -173,14 +173,14 @@ export function createEngine({ getAudio, report, change, interrupt = () => {} })
         fail('Không khởi động được giọng đọc trên thiết bị này.')
       }
     }
-    const sources = []
+    const sources = sentence.blob ? [{ data: sentence.blob }] : []
     if (sentence.audio) sources.push({ name: sentence.audio })
     if (lesson.audio && sentence.startTime != null && sentence.endTime > sentence.startTime)
       sources.push({ name: lesson.audio, start: sentence.startTime, end: sentence.endTime })
     function nextSource() {
       if (task !== current) return
       if (!sources.length) return speech()
-      const { name, start = 0, end } = sources.shift()
+      const { data, name, start = 0, end } = sources.shift()
       let closed = false,
         timer,
         watchdog,
@@ -207,6 +207,7 @@ export function createEngine({ getAudio, report, change, interrupt = () => {} })
       const fallback = () => {
         if (!live()) return
         cleanup()
+        if (data) return fail('Không phát được bản thu này.')
         began = false
         pausedFor = 0
         report(
@@ -225,7 +226,8 @@ export function createEngine({ getAudio, report, change, interrupt = () => {} })
           Math.max(15, ((end - audio.currentTime) * 1000) / audio.playbackRate),
         )
       }
-      getAudio(lesson.id, name)
+      const source = data ? Promise.resolve(data) : getAudio(lesson.id, name)
+      source
         .then((blob) => {
           if (!live()) return
           if (!blob) return fallback()

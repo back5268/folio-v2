@@ -1,3 +1,4 @@
+import { media } from '../dashboard/tracking'
 import { create } from 'zustand'
 import { createEngine } from '../../services/listening/engine'
 import { getAudio } from '../../services/listening/repository'
@@ -10,7 +11,12 @@ export const engine = createEngine({
   getAudio,
   report: notify,
   interrupt: stopSpeech,
-  change: (phase, owner) => usePlayback.setState({ phase, owner }),
+  change: (phase, owner) => {
+    const old = usePlayback.getState()
+    if (old.phase === 'playing' && old.owner !== 'preview') media(old.owner, false)
+    if (phase === 'playing' && owner !== 'preview') media(owner, true)
+    usePlayback.setState({ phase, owner })
+  },
 })
 export const useOptions = create(() => ({ ...defaults, ready: false }))
 export function configure(change) {

@@ -63,6 +63,8 @@ for (const [path, selector] of routes) {
 
 test('Pages · landing page, fonts, artwork and favicon', async ({ page, baseURL }) => {
   expect((await page.goto(baseURL)).status()).toBe(200)
+  await expect(page.locator('.dashboard h1')).toHaveText('Trang chủ')
+  await page.locator('nav a[href="#/vocabulary"]').click()
   await expect(page).toHaveURL(baseURL + '#/vocabulary')
   await expect(page.locator('.topic')).toHaveCount(28)
   const icon = await page.locator('link[rel=icon]').evaluate((node) => node.href)

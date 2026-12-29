@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom'
+import { classifyError, baseForms } from '../../services/listening/analysis'
+import { optionsFor } from './playback'
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight, Keyboard, Lightbulb, Eye, SkipForward } from 'lucide-react'
 import { IconButton, Progress } from '../../components/UI'
@@ -73,12 +76,20 @@ function Feedback({ study }) {
   const [meaning, show] = useState('')
   const visible = row?.completed || row?.answerRevealed
   const corrected = row?.completed && row.attemptCount > 1
+  const reference = study.partial
+    ? { text: study.partial.hidden.map((i) => study.partial.list[i]).join(' ') }
+    : sentence
   const result = row?.attemptCount
-    ? score(sentence, corrected ? row.firstAnswer : row.latestAnswer, study.equivalents)
+    ? score(reference, corrected ? row.firstAnswer : row.latestAnswer, study.equivalents)
     : null
   function lookup(token) {
     const key = words(token).join(' ')
-    const gloss = writingMeaning(useFolio.getState().catalog.words, key)
+    const catalog = useFolio.getState().catalog.words
+    const gloss =
+      writingMeaning(catalog, key) ||
+      baseForms(key, catalog)
+        .map((w) => w + ' · ' + writingMeaning(catalog, w))
+        .join(' / ')
     show(key + ' · ' + (gloss || 'Chưa có trong Từ vựng'))
   }
   if (!visible && !result && !row?.skipped) return null
@@ -127,6 +138,56 @@ function Feedback({ study }) {
             )}
           </div>
           <p>{sentence.translation}</p>
+          {result && !result.correct && (
+            <table className="v-errors">
+              <thead>
+                <tr>
+                  <th>Bạn nhập</th>
+                  <th>Đáp án</th>
+                  <th>Loại lỗi</th>
+                </tr>
+              </thead>
+              <tbody>
+                {result.diff
+                  .filter((r) => r.type !== 'correct')
+                  .map((r, i) => (
+                    <tr key={i}>
+                      <td>{r.actual ?? '—'}</td>
+                      <td>
+                        {r.expected ? (
+                          <button
+                            onClick={() =>
+                              engine.play(
+                                'lesson',
+                                { speakers: [{ id: 'a' }] },
+                                { speakerId: 'a', text: r.expected },
+                                optionsFor(study.lesson),
+                              )
+                            }
+                          >
+                            ▶ {r.expected}
+                          </button>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+                      <td>{classifyError(r, useFolio.getState().catalog.words)}</td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          )}
+          <Link
+            className="text-link mr-4"
+            to={
+              '/speaking/read/' +
+              (sentence.source?.id ?? study.lesson.originalId ?? study.lesson.id) +
+              '?item=' +
+              sentence.id.split(':').at(-1)
+            }
+          >
+            Luyện nói câu này
+          </Link>
           {sentence.notes?.map((note) => (
             <small className="block" key={note}>
               {note}
@@ -143,9 +204,11 @@ function Feedback({ study }) {
 }
 function Hints({ study }) {
   const { sentence, row, change } = study
-  const misses = score(sentence, row?.draft, study.equivalents).diff.filter(
-    (w) => w.type === 'incorrect' || w.type === 'missing',
-  )
+  const expected = study.partial
+    ? { text: study.partial.hidden.map((i) => study.partial.list[i]).join(' ') }
+    : sentence
+  const diff = score(expected, row?.draft, study.equivalents).diff
+  const misses = diff.filter((w) => w.type === 'incorrect' || w.type === 'missing')
   const [open, set] = useState(false)
   function hint(value) {
     change('hint', value)
@@ -159,6 +222,14 @@ function Hints({ study }) {
       </button>
       {open && (
         <div className="ear-row ear-hints">
+          <button
+            onClick={() => hint(diff.filter((d) => d.type === 'missing').length + ' từ còn thiếu')}
+          >
+            Số từ thiếu
+          </button>
+          <button onClick={() => hint(misses.map((m) => m.expected.length).join(', ') + ' ký tự')}>
+            Số ký tự
+          </button>
           <button onClick={() => hint(words(sentence.text).length + ' từ')}>Số từ</button>
           <button
             onClick={() =>
@@ -223,23 +294,51 @@ export default function Dictation({ lesson, saved }) {
         </label>
       </div>
       <div className="ear-stack" key={sentence.id}>
-        <textarea
-          ref={study.input}
-          aria-label="Nhập nội dung nghe được"
-          placeholder="Nhập nội dung bạn nghe được…"
-          rows="3"
-          value={row?.draft ?? ''}
-          readOnly={locked}
-          maxLength={1000}
-          spellCheck={false}
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="off"
-          onChange={(e) => change('input', e.target.value)}
-          onFocus={(e) => {
-            if (matchMedia('(pointer:coarse)').matches) e.target.scrollIntoView({ block: 'center' })
-          }}
-        />
+        {study.partial ? (
+          <div className="v-blanks">
+            {study.partial.list.map((word, i) => {
+              const n = study.partial.hidden.indexOf(i)
+              return n < 0 ? (
+                <span key={i}>{word}</span>
+              ) : (
+                <input
+                  key={i}
+                  ref={n === 0 ? study.input : null}
+                  maxLength={64}
+                  aria-label={'Ô ' + (n + 1)}
+                  spellCheck={false}
+                  autoComplete="off"
+                  value={row?.blanks?.[n] ?? ''}
+                  readOnly={locked}
+                  onChange={(e) => {
+                    const values = study.partial.hidden.map((_, k) => row?.blanks?.[k] ?? '')
+                    values[n] = e.target.value
+                    change('blanks', values)
+                  }}
+                />
+              )
+            })}
+          </div>
+        ) : (
+          <textarea
+            ref={study.input}
+            aria-label="Nhập nội dung nghe được"
+            placeholder="Nhập nội dung bạn nghe được…"
+            rows="3"
+            value={row?.draft ?? ''}
+            readOnly={locked}
+            maxLength={1000}
+            spellCheck={false}
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            onChange={(e) => change('input', e.target.value)}
+            onFocus={(e) => {
+              if (matchMedia('(pointer:coarse)').matches)
+                e.target.scrollIntoView({ block: 'center' })
+            }}
+          />
+        )}
         {!locked && (
           <div className="ear-row ear-actions">
             <button className="btn" onClick={check} disabled={!row?.draft?.trim()}>

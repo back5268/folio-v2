@@ -1,14 +1,15 @@
-# Listening trong Folio
+# Listening và Speaking trong Folio
 
-Mở `#/listening`, chọn tên bài và chế độ. Bộ [12 bài mẫu](src/content/listening.json) gồm 152 câu và lượt nói A1–A2. Bạn có thể tự thêm bài A1, A2 hoặc B1. Folio dùng cùng một bộ câu cho các chế độ.
+Mở `#/listening`, chọn tên bài và chế độ. Bộ [30 bài mẫu](src/content/listening.json) gồm 332 câu và lượt nói A1–A2. Bạn có thể tự thêm bài A1, A2 hoặc B1. Folio dùng cùng một bộ câu cho các chế độ.
 
 ## Luyện tập
 
-- **Dictation**. Bấm phát, gõ câu nghe được và nhấn Enter. Khi sai, bạn có thể sửa ngay trong ô cũ. Chữ đỏ là từ sai, gạch ngang là từ thừa, khoảng trống là từ thiếu. Chạm một từ trong phản hồi hoặc đáp án để tra nghĩa trong Vocabulary. Chọn **Gợi ý** để xem số từ, chữ đầu hoặc một từ. **Hiện đáp án** mở lời thoại và bản dịch.
+- **Nghe hiểu** có 5 câu hỏi mỗi bài mẫu. Practice cho phép nghe lại, mở transcript và nghĩa câu hỏi. Test mặc định có 2 lượt nghe. Sau khi nộp, bạn có thể nghe lại các câu bằng chứng. Vào **Ôn lỗi** để chọn nhiều bài và làm lại các câu hỏi đã sai hoặc chép câu bằng chứng.
+- **Dictation** lưu riêng ba mức Easy, Normal và Full. Hai mức đầu ẩn khoảng 30% và 60% số từ. Dùng Tab để chuyển ô. Full mặc định ẩn cả câu. Chọn gợi ý tăng dần hoặc **Hiện đáp án** để xem lời thoại, bản dịch và bảng lỗi. Chạm từ để tra nghĩa hoặc nghe lại từ mẫu. Nhãn lỗi chỉ là gợi ý dựa trên khác biệt văn bản.
 - **Nghe toàn bài**. Bật hoặc tắt lời tiếng Anh và bản dịch riêng rẽ. Chạm một câu để nghe từ đó. Chọn lặp câu hoặc lặp bài nếu cần.
-- **Shadowing**. Chọn Listen and Repeat để có khoảng nghỉ sau câu mẫu. Chọn Shadowing để nói cùng lúc. Có thể tự đánh dấu từng câu. Folio không thu âm hay chấm điểm phát âm.
-- **Role Play**. Với hội thoại, chọn vai và mức Guided hoặc Independent. Ở lượt của bạn, Folio chờ tới khi bạn bấm **Tiếp tục**. Bạn có thể nghe lại người đối thoại hoặc yêu cầu câu mẫu.
-- **Playlist**. Chọn bài theo thứ tự muốn nghe rồi bấm phát. Có thể chọn nhanh các bài yêu thích, lọc câu từng chép sai, đảo thứ tự bài và chỉnh số lượt. Trình phát nhỏ tiếp tục hoạt động khi đổi trang. Mở một chế độ luyện mới hoặc yêu cầu phát âm từ vựng sẽ dừng playlist. Một số thiết bị tạm dừng phát khi khóa màn hình.
+- **Shadowing** cho phép nghe rồi nhắc lại, nói đồng thời với mẫu hoặc nghe, ghi và so sánh. Nên đeo tai nghe khi nói đồng thời. Chế độ này bỏ qua đối chiếu transcript để tránh lẫn giọng mẫu.
+- **Role Play**. Với hội thoại, chọn vai và mức Guided hoặc Independent. Ở lượt của bạn, Folio chờ tới khi bạn bấm **Tiếp tục**. Bạn có thể nghe lại người đối thoại hoặc yêu cầu câu mẫu. Bạn có thể ghi âm từng lượt, phát lại hội thoại xen kẽ mẫu và bản thu, rồi lưu phiên để nghe lại.
+- **Playlist**. Chọn bài theo thứ tự muốn nghe rồi bấm phát. Có thể chọn nhanh các bài yêu thích, lọc câu từng chép sai, đảo thứ tự bài và chỉnh số lượt. Trình phát nhỏ tiếp tục hoạt động khi đổi trang. Mở một chế độ luyện mới hoặc yêu cầu phát âm từ vựng sẽ dừng playlist. Một số thiết bị tạm dừng phát khi khóa màn hình. Có thể lặp một câu, bài hoặc danh sách và hẹn dừng sau 15, 30, 45 hoặc 60 phút.
 
 | Phím trong Dictation | Thao tác |
 |---|---|
@@ -19,6 +20,14 @@ Mở `#/listening`, chọn tên bài và chế độ. Bộ [12 bài mẫu](src/c
 | Escape | Dừng |
 
 Trình duyệt và bộ gõ có thể giữ một số tổ hợp phím. Các nút trên trang vẫn dùng được.
+
+## Luyện nói
+
+Vào `#/speaking`, chọn chế độ, lọc theo trình độ, chủ đề và tình trạng học. Chọn bộ bài hoặc bấm **Ngẫu nhiên**. Read Aloud dùng từng câu hoặc cả bài nghe và nhận đoạn tự nhập. Chọn Recall để ẩn bài. Quick Response dùng chung 150 câu hỏi của Listening. Thời gian tùy chọn tính từ cuối câu hỏi đến lúc bắt đầu ghi âm. Chế độ luyện dịch có 100 câu. Với 20 chủ đề nói, thời lượng chỉ để nhắc. 30 câu phỏng vấn có ví dụ hư cấu và chế độ phỏng vấn thử.
+
+Mở **Cài đặt → Microphone và bản thu** trên HTTPS hoặc localhost để chọn ngôn ngữ, thiết bị sau khi cấp quyền, cách lưu và thử mic. Bấm **Bắt đầu thu âm**, cho phép trình duyệt dùng mic rồi bấm **Dừng thu** khi xong. Nhận diện có thể dùng dịch vụ trực tuyến của trình duyệt, nghe sai hoặc ngắt khi im lặng. Có thể tắt nhận diện. Ghi âm hoạt động độc lập. Chỉ đối chiếu văn bản khi đọc theo mẫu, không đánh giá phát âm. Nút **Compare** phát mẫu và bản thu cách nhau 0,7 giây.
+
+Folio lưu lịch sử và văn bản nhận diện trên máy. Âm thanh tạm nằm trong bộ nhớ trang, giữ tối đa 300 bản gần nhất. Chọn **Lưu bản thu** trước khi đóng hoặc tải lại trang. Trong **Lịch sử và bản thu**, chọn hai lượt cùng câu để so sánh, tải âm thanh theo định dạng trình duyệt, xuất JSON phiên hoặc transcript và xóa âm thanh đã chọn. Khi trình duyệt chặn tải nhiều tệp, dùng nút tải từng bản. **Copy for ChatGPT** chỉ sao chép nội dung vào bảng nhớ tạm. Bạn tự quyết định có gửi nội dung và đính kèm tệp hay không.
 
 ## Âm thanh
 
@@ -35,13 +44,15 @@ Tốc độ mặc định là 0.8× cho A1–A2 và 1× cho B1, trừ khi bài k
 
 Khi chỉnh sửa, giữ nguyên ID của bài và câu. Câu giữ nguyên ID, người nói và nội dung tiếng Anh sẽ giữ kết quả. Câu đổi nội dung hoặc người nói cần luyện lại. Folio lưu bản tiến độ trước cập nhật trong bảng lịch sử. Các thay đổi về bản dịch hoặc ghi chú giữ nguyên điểm.
 
-## JSON Schema phiên bản 1
+## JSON Schema phiên bản 2
 
-Xem [JSON Schema 2020-12](listening.schema.json). Tệp có `schemaVersion` bằng 1 và mảng `lessons` có ít nhất một bài. Mỗi bài cần `id`, `title`, `level`, `topic`, `type` và `sentences`.
+Xem [JSON Schema 2020-12](listening.schema.json). Tệp có `schemaVersion` bằng 1 hoặc 2 và mảng `lessons` có ít nhất một bài. Mỗi bài cần `id`, `title`, `level`, `topic`, `type` và `sentences`.
+
+Chọn gói Listening, Speaking hoặc Combined khi tạo prompt. Có thể dùng `type` bằng `speaking` cho bộ riêng, với `sentences` rỗng và ít nhất một mảng bài nói có dữ liệu. [Ví dụ Speaking](src/content/speaking.json) gồm `sentencePractice`, `speakingTopics` và `interviewQuestions`. [Ví dụ kết hợp](src/content/listening.json) gồm `comprehensionQuestions` và `speakingQuestions`. ID bằng chứng phải trỏ đến câu trong cùng bài. Với trắc nghiệm, `correctOptionId` phải trỏ đến lựa chọn hợp lệ. Đúng sai dùng `correct` dạng boolean và câu trả lời ngắn dùng `acceptedAnswers`.
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lessons": [
     {
       "id": "b1-office",
@@ -89,7 +100,7 @@ Xem [JSON Schema 2020-12](listening.schema.json). Tệp có `schemaVersion` bằ
 
 Folio căn chỉnh theo từ sau chuẩn hóa. Mỗi lần thêm, thiếu hoặc thay một từ tính một lỗi. Điểm bằng `max(0, 1 − số lỗi / số từ chuẩn) × 100`. Nếu có nhiều đáp án, dùng cách khớp tốt nhất. Điểm trung bình dùng toàn bộ số câu, câu chưa chép tính 0%. Lần đầu được lưu riêng trước khi sửa. Câu đã xem đáp án, bỏ qua hoặc dùng gợi ý đi vào danh sách ôn. Lượt ôn giữ nguyên điểm lượt chính. Nghe thụ động không tính là chép đúng. Thời gian thực hành là ước tính khi trang hiển thị và có tương tác gần đây.
 
-Dexie dùng IndexedDB `folio-listening` riêng trên từng trình duyệt và địa chỉ trang. Các bảng gồm `lessons`, `audio` (Blob), `progress`, `history`, `marks`, `settings`. Bài mẫu tải từ bản dựng. JSON xuất bài chỉ chứa nội dung và tên tệp. Hãy giữ các tệp âm thanh gốc để nhập trên máy khác. Sao lưu chung trong Cài đặt của Folio chưa gồm kho Listening. Xóa dữ liệu trang sẽ xóa tiến độ và bài tự tạo trên máy.
+Kho `folio-listening` dùng Dexie v2. Bài mẫu đi cùng bản dựng và giữ nguyên ID 12 bài cũ. Sao lưu chung trong Cài đặt bao gồm tiến độ nghe, bài nhập, đánh dấu, lịch sử nói, cài đặt và thời gian. JSON không chứa Blob âm thanh. Giữ tệp MP3 hoặc WAV gốc và tải bản thu riêng.
 
 ## Phát triển
 
@@ -108,14 +119,14 @@ npm run test:e2e
 
 | Vị trí | Vai trò |
 |---|---|
-| `src/App.jsx`, `src/components/Header.jsx`, `src/styles/globals.css` | Route, thanh điều hướng bốn mục và trình phát nhỏ |
+| `src/App.jsx`, `src/components/Header.jsx`, `src/styles/globals.css` | Route, thanh điều hướng sáu mục và trình phát nhỏ |
 | `src/services/speech.js` | Báo cho Listening dừng khi Vocabulary bắt đầu phát âm |
 | `src/content/listening.json`, `src/database/listening.js` | Bài mẫu và các bảng trong IndexedDB |
 | `src/services/listening/` | `model.js`, `exchange.js` và `repository.js` quản lý cấu trúc, import và lưu bài |
 | `src/services/listening/` | `normalize.js`, `scoring.js` và `progress.js` chuẩn hóa, chấm bài và ghi nhận tiến độ |
 | `src/services/listening/` | `engine.js`, `voices.js` và `playlist.js` chọn nguồn âm thanh, giọng và thứ tự phát |
 | `src/features/listening/` | `Listening.jsx`, `Library.jsx`, `ImportDialog.jsx` và `listening.css` cho trang chọn bài, quản lý, tạo prompt và giao diện |
-| `src/features/listening/` | `Dictation.jsx`, `useDictation.js`, `Results.jsx`, `Listen.jsx` và `RolePlay.jsx` cho bốn chế độ và kết quả |
+| `src/features/listening/` | `Dictation.jsx`, `useDictation.js`, `Results.jsx`, `Listen.jsx` và `RolePlay.jsx` cho các chế độ và kết quả |
 | `src/features/listening/` | `AudioControls.jsx`, `playback.js`, `Playlist.jsx`, `playlistController.js`, `MiniPlayer.jsx` và `miniStore.js` điều khiển phát trong và ngoài trang |
 | `src/tests/listening.test.js`, `e2e/listening.e2e.js`, `e2e/responsive.e2e.js` | Kiểm thử dữ liệu, âm thanh, luồng học và điều hướng |
 | `README.md`, `LISTENING.md`, `listening.schema.json` | Hướng dẫn và hợp đồng dữ liệu |

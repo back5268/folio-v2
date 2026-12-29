@@ -53,6 +53,10 @@ export function updateRecord(r, sentence, action, value, equivalents) {
     case 'listen':
       row.listenCount++
       break
+    case 'blanks':
+      row.blanks = value
+      row.draft = value.join(' ')
+      break
     case 'input':
       row.draft = value
       break
