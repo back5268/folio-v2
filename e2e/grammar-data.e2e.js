@@ -289,3 +289,45 @@ for (const [width, height] of [
     await checkPosition(p, 'topic-30-0-1')
   })
 }
+
+for (const width of [1280, 768, 360]) {
+  test('sticky header, Focus and Settings above Grammar at ' + width, async ({ page: p }) => {
+    await p.setViewportSize({ width, height: 780 })
+    await p.goto('./#/')
+    await button(p, 'Bắt đầu').click()
+    const bar = p.locator('header.header')
+    const clock = button(p, 'Đồng hồ học tập')
+    await expect(clock).toContainText('●')
+    const height = (await bar.boundingBox()).height
+    await p.goto('./#/grammar?to=topic-30')
+    await checkPosition(p, 'topic-30')
+    await p.evaluate(() => window.scrollBy(0, 430))
+    const check = async () => {
+      const box = await bar.boundingBox()
+      expect(box.y).toBe(0)
+      expect(box.height).toBe(height)
+      expect((await p.locator('.ref-tools').boundingBox()).y).toBeGreaterThanOrEqual(height - 1)
+      expect(await p.evaluate(() => window.scrollY)).toBeGreaterThan(400)
+      if (width <= 740) {
+        const nav = await bar.locator('nav').boundingBox()
+        expect(nav.y + nav.height).toBeCloseTo(780, 0)
+      }
+    }
+    await check()
+    await clock.click()
+    await button(p, 'Tạm dừng').click()
+    await expect(clock).toContainText('Ⅱ')
+    await button(p, 'Tiếp tục').click()
+    await expect(clock).toContainText('●')
+    await p.keyboard.press('Escape')
+    await button(p, 'Cài đặt').click()
+    await expect(p.getByRole('dialog')).toBeVisible()
+    await check()
+    await p.keyboard.press('Escape')
+    await check()
+    await p.locator('.ref-tools input').fill('prepare for')
+    await p.locator('.ref-results a').first().click()
+    await expect(p.locator('.ref-results')).not.toBeVisible()
+    await check()
+  })
+}

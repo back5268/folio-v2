@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { House, Layers, Headphones, BookOpen, NotebookPen, Settings as Gear } from 'lucide-react'
 import Settings, { ThemePicker } from '../features/settings/Settings'
@@ -14,8 +14,21 @@ export const sections = [
 ]
 export function Header() {
   const [settings, showSettings] = useState(false)
+  const header = useRef(null)
+  useLayoutEffect(() => {
+    const bar = header.current
+    const style = document.documentElement.style
+    const measure = () => style.setProperty('--header-height', bar.offsetHeight + 'px')
+    const observer = new ResizeObserver(measure)
+    measure()
+    observer.observe(bar)
+    return () => {
+      observer.disconnect()
+      style.removeProperty('--header-height')
+    }
+  }, [])
   return (
-    <header className="header">
+    <header ref={header} className="header">
       <div className="container-folio head-inner">
         <Link to="/" className="logo" aria-label="Folio · Trang chủ">
           <span className="logo-mark" aria-hidden="true" />

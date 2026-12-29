@@ -7,6 +7,10 @@ import './styles/globals.css'
 import './styles/app.css'
 import App from './App'
 import { bootstrap } from './stores/useFolio'
+import { englishVoices } from './services/listening/voices'
+
+// Request the voice list during startup without playing anything.
+englishVoices()
 
 function Failure({ error }) {
   return (

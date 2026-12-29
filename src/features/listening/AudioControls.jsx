@@ -49,7 +49,6 @@ export function AudioControls({
         <Square />
       </IconButton>
       <Speed lesson={lesson} />
-      {waiting && <small>Đang nghỉ…</small>}
     </div>
   )
 }

@@ -1,4 +1,5 @@
-import { cast, englishVoices, voiceKey } from './voices.js'
+import { createUtterance } from '../utterance.js'
+import { cast, voiceKey } from './voices.js'
 
 // Each source and delay owns its callbacks until replaced. No old end event can
 // advance a new sentence, including while an IndexedDB read is pending.
@@ -99,79 +100,53 @@ export function createEngine({ getAudio, report, change, interrupt = () => {} })
       stop()
       report(message)
     }
-    function speech(waitForVoices = true) {
+    function speech() {
       if (task !== current) return
-      const synth = globalThis.speechSynthesis
       const index = Math.max(
         0,
         lesson.speakers.findIndex((s) => s.id === sentence.speakerId),
       )
-      const available = englishVoices(synth)
-      if (!available.length && waitForVoices && synth?.addEventListener) {
-        const retry = () => {
-          if (task !== current) return
-          task.dispose()
-          speech(false)
-        }
-        const timeout = setTimeout(retry, 1800)
-        task.dispose = () => {
-          clearTimeout(timeout)
-          synth.removeEventListener('voiceschanged', retry)
-        }
-        synth.addEventListener('voiceschanged', retry)
-        return
-      }
-      // Voice lists can arrive in batches. Preserve the cast once a lesson starts.
-      const key = JSON.stringify([lesson.id, lesson.speakers, options.voices])
-      if (
-        key !== assignment?.key ||
-        assignment.cast.some(
-          (c) => !c.voice || !available.some((v) => voiceKey(v) === voiceKey(c.voice)),
-        )
-      ) {
-        assignment = { key, cast: cast(lesson.speakers, available, options.voices) }
-      }
-      const { voice, fallback } = assignment.cast[index] ?? {}
-      if (!voice || !globalThis.SpeechSynthesisUtterance)
-        return fail('Chưa có giọng tiếng Anh. Thử lại sau khi tải giọng hoặc chọn tệp MP3/WAV.')
-      if (fallback)
-        report('Máy thiếu giọng phù hợp, đang dùng ' + voice.name + ' (' + voice.lang + ').')
-      let timer
-      try {
-        const msg = new SpeechSynthesisUtterance(sentence.text)
-        msg.voice = voice
-        msg.lang = voice.lang
-        msg.volume = options.volume / 100
-        msg.rate = options.speed
-        msg.onstart = () => {
-          clearTimeout(timer)
-          begin()
-        }
-        msg.onend = finish
-        msg.onerror = () => fail('Không đọc được câu. Hãy thử giọng khác hoặc nhấn phát lại.')
-        task.dispose = () => {
-          clearTimeout(timer)
-          msg.onstart = msg.onend = msg.onerror = null
-          try {
-            synth.cancel()
-          } catch {
-            /* unsupported */
+      const utterance = createUtterance({
+        text: sentence.text,
+        rate: options.speed,
+        volume: options.volume / 100,
+        select(voices) {
+          // Keep a stable cast between sentences but refresh replaced voice objects.
+          const key = JSON.stringify([
+            lesson.id,
+            lesson.speakers,
+            options.voices,
+            voices.map(voiceKey),
+          ])
+          if (assignment?.key !== key) {
+            assignment = { key, cast: cast(lesson.speakers, voices, options.voices) }
           }
-        }
-        task.pause = () => {
-          synth.pause()
-          pausedAt = performance.now()
-        }
-        task.resume = () => {
-          synth.resume()
-          pausedFor += performance.now() - pausedAt
-        }
-        timer = setTimeout(() => fail('Trình duyệt chưa phát giọng đọc. Hãy nhấn phát lại.'), 6000)
-        if (synth.paused) synth.resume()
-        synth.speak(msg)
-      } catch {
-        fail('Không khởi động được giọng đọc trên thiết bị này.')
+          const { voice, fallback } = assignment.cast[index] ?? {}
+          if (!voice) return
+          if (fallback)
+            report('Máy thiếu giọng phù hợp, đang dùng ' + voice.name + ' (' + voice.lang + ').')
+          return voices.find((v) => voiceKey(v) === voiceKey(voice))
+        },
+        onStart: begin,
+        onEnd: finish,
+        onError(reason) {
+          if (reason === 'voices')
+            fail('Chưa có giọng tiếng Anh. Thử lại sau khi tải giọng hoặc chọn tệp MP3/WAV.')
+          else if (reason === 'timeout' || reason === 'busy')
+            fail('Trình duyệt chưa phát giọng đọc. Hãy nhấn phát lại.')
+          else fail('Không đọc được câu. Hãy thử giọng khác hoặc nhấn phát lại.')
+        },
+      })
+      task.dispose = utterance.stop
+      task.pause = () => {
+        utterance.pause()
+        pausedAt = performance.now()
       }
+      task.resume = () => {
+        utterance.resume()
+        pausedFor += performance.now() - pausedAt
+      }
+      utterance.start()
     }
     const sources = sentence.blob ? [{ data: sentence.blob }] : []
     if (sentence.audio) sources.push({ name: sentence.audio })
@@ -193,6 +168,8 @@ export function createEngine({ getAudio, report, change, interrupt = () => {} })
         clearTimeout(watchdog)
         if (audio) {
           audio.onloadedmetadata =
+            audio.onseeked =
+            audio.oncanplay =
             audio.ontimeupdate =
             audio.onended =
             audio.onerror =
@@ -218,7 +195,7 @@ export function createEngine({ getAudio, report, change, interrupt = () => {} })
         nextSource()
       }
       const check = () => {
-        if (!live() || !end || audio.paused) return
+        if (!live() || !began || !end || audio.paused || audio.seeking) return
         clearTimeout(timer)
         if (audio.currentTime >= end - 0.01) return finish()
         timer = setTimeout(
@@ -233,6 +210,7 @@ export function createEngine({ getAudio, report, change, interrupt = () => {} })
           if (!blob) return fallback()
           audio = new Audio()
           url = URL.createObjectURL(blob)
+          audio.preload = 'auto'
           audio.volume = options.volume / 100
           audio.onerror = fallback
           audio.onended = () => {
@@ -246,14 +224,43 @@ export function createEngine({ getAudio, report, change, interrupt = () => {} })
               check()
             }
           }
-          audio.onloadedmetadata = () => {
-            if (!live()) return
+          // Metadata only tells us where to seek. Wait for decoded data at
+          // that position, regardless of the order of seeked and canplay.
+          let positioned = false,
+            requested = false,
+            retried = false
+          const playWhenReady = () => {
+            if (!live() || !positioned || requested || audio.seeking || audio.readyState < 3) return
             try {
-              if (end && (!Number.isFinite(audio.duration) || end > audio.duration + 0.05))
-                return fallback()
-              audio.currentTime = start
+              if (Math.abs(audio.currentTime - start) > 0.01) {
+                if (retried) return fallback()
+                retried = true
+                audio.currentTime = start
+                return
+              }
+              requested = true
               audio.playbackRate = options.speed
               audio.play().catch(fallback)
+            } catch {
+              fallback()
+            }
+          }
+          audio.oncanplay = audio.onseeked = playWhenReady
+          audio.onloadedmetadata = () => {
+            if (!live() || positioned) return
+            if (
+              end != null &&
+              (!Number.isFinite(audio.duration) ||
+                start < 0 ||
+                start >= audio.duration ||
+                end <= start ||
+                end > audio.duration + 0.05)
+            )
+              return fallback()
+            try {
+              if (audio.currentTime !== start) audio.currentTime = start
+              positioned = true
+              playWhenReady()
             } catch {
               fallback()
             }

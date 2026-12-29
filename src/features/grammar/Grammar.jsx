@@ -188,7 +188,7 @@ export default function Grammar() {
     observer.observe(toolbar)
     observer.observe(root.querySelector('.ref-book'))
     function track() {
-      const top = toolbar.offsetHeight + 58
+      const top = toolbar.getBoundingClientRect().bottom + 58
       let id = sections[0].id
       for (const section of sections) {
         if (section.getBoundingClientRect().top > top) break

@@ -9,7 +9,7 @@
   background: var(--canvas);
   padding: 12px 0 20px;
   position: sticky;
-  top: 0;
+  top: var(--header-height);
   z-index: 2;
 }
 .ref-menu {
@@ -23,8 +23,8 @@
 }
 .ref-index {
   position: sticky;
-  top: var(--ref-top);
-  max-height: calc(100dvh - var(--ref-top) - 12px);
+  top: calc(var(--header-height) + var(--ref-top));
+  max-height: calc(100dvh - var(--header-height) - var(--ref-top) - 12px);
   overflow: auto;
   scrollbar-width: thin;
   padding: 0 6px 12px;
@@ -115,7 +115,7 @@
   inset: calc(100% + 6px) 0 auto;
   padding: 8px;
   overflow: auto;
-  max-height: min(52dvh, 420px);
+  max-height: min(52dvh, 420px, 100dvh - var(--header-height) - var(--ref-top) - 10px);
   box-shadow: var(--raised);
   border-radius: 18px;
   overscroll-behavior: contain;
