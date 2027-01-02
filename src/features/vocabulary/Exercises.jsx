@@ -1,29 +1,33 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { AudioButton, Progress } from '../../components/UI'
 import { useShortcuts } from '../../hooks/useShortcuts'
+import { speak } from '../../stores/useFolio'
 import { blankPrompt } from '../../services/combined'
 import { checkWord, phraseDiff, wordDiff, writingMeaning } from '../../services/practice'
-import { SaveButton } from './WordList'
+import { Phonetic, SaveButton } from './WordList'
 
 export function PhraseCorrection({ word, answer }) {
   if (word.contentType !== 'phrase' || !answer || answer.correct) return null
   return <Correction rows={phraseDiff(word.en, answer.value)} />
 }
 
-function Correction({ rows, meanings }) {
+function Correction({ rows, meanings, word }) {
   const labels = meanings ? ['Đáp án đúng', 'Từ bạn nhập'] : ['Đáp án', 'Bạn viết']
   return (
     <div className="correction">
       {rows.map(([before, change, after], i) => (
-        <div key={i}>
-          {labels[i]} ·{' '}
-          <span lang="en">
-            {before && before + ' '}
-            {(change || !meanings) && <mark>{change || '…'}</mark>}
-            {after && ' ' + after}
-          </span>
-          {meanings && ' — ' + meanings[i]}
-        </div>
+        <Fragment key={i}>
+          <div>
+            {labels[i]} ·{' '}
+            <span lang="en">
+              {before && before + ' '}
+              {(change || !meanings) && <mark>{change || '…'}</mark>}
+              {after && ' ' + after}
+            </span>
+            {meanings && ' — ' + meanings[i]}
+          </div>
+          {i === 0 && word && <Phonetic word={word} />}
+        </Fragment>
       ))}
     </div>
   )
@@ -67,11 +71,15 @@ function Matching({ session, catalog, update, busy }) {
           {batch.ids.map((id) => (
             <button
               key={id}
+              aria-label={catalog.byId[id].en}
               disabled={paired(id) || busy}
               aria-pressed={id === left}
               onClick={() => pick(id)}
             >
-              {catalog.byId[id].en}
+              <span>
+                {catalog.byId[id].en}
+                <Phonetic word={catalog.byId[id]} />
+              </span>
             </button>
           ))}
         </div>
@@ -92,10 +100,10 @@ function Matching({ session, catalog, update, busy }) {
     </>
   )
 }
-function Question({ session, word, catalog, update, busy }) {
+function Question({ session, word, catalog, update, busy, result }) {
   const { index, questions, answers, mode } = session
   const q = questions[index]
-  const [value, set] = useState(answers[index]?.value ?? '')
+  const [value, set] = useState(result?.value ?? '')
   const phrase = word.contentType === 'phrase'
   const part = phrase ? 'Cụm từ' : word.part
   const writing = q.type === 'write'
@@ -113,7 +121,6 @@ function Question({ session, word, catalog, update, busy }) {
     )
   const english = q.type === 'meaning'
   const test = mode === 'test'
-  const result = answers[index]
   const enteredMeaning =
     mode === 'writing' && result && !result.correct && writingMeaning(catalog.words, result.value)
   const last = index === questions.length - 1
@@ -125,13 +132,21 @@ function Question({ session, word, catalog, update, busy }) {
     const row = { wordId: word.id, value, correct }
     update({ answers: [...answers, row], ...(test ? advance : {}) }, 'answer', row)
   }
+  function writingShortcut(event) {
+    if (mode !== 'writing' || ![' ', 'Enter'].includes(event.key)) return
+    if (event.target !== document.body && !event.target.closest('.exercise')) return
+    event.preventDefault()
+    if (busy || event.repeat) return
+    if (event.key === ' ') speak(word.en)
+    else update(advance)
+  }
   useShortcuts((key) => {
     if (result && key === 'Enter') update(advance)
     else if (!result && /^[1-4]$/.test(key) && q.options[Number(key) - 1])
       submit(q.options[Number(key) - 1])
     else return false
     return true
-  })
+  }, writingShortcut)
   return (
     <>
       <div className="between">
@@ -158,6 +173,7 @@ function Question({ session, word, catalog, update, busy }) {
       <div className="prompt">
         {mode === 'blank' ? blankPrompt(word) : english ? word.en : word.meaning}
       </div>
+      {english && !test && <Phonetic word={word} />}
       {mode !== 'learn' && (
         <p className="text-center mb-4">
           {word.level} · {part}
@@ -218,7 +234,10 @@ function Question({ session, word, catalog, update, busy }) {
                 onClick={() => submit(id)}
               >
                 <kbd>{i + 1}</kbd>
-                {text}
+                <span>
+                  {text}
+                  {!english && !test && <Phonetic word={catalog.byId[id]} />}
+                </span>
               </button>
             )
           })}
@@ -230,17 +249,19 @@ function Question({ session, word, catalog, update, busy }) {
             <div className="writing-comparison">
               <p className="error">Chưa đúng</p>
               <Correction
+                word={word}
                 rows={wordDiff(word.en, result.value)}
                 meanings={[word.meaning, enteredMeaning]}
               />
             </div>
           ) : (
-            <>
+            <div className="answer-text">
               <p className={result.correct ? 'success' : 'error'}>
                 {result.correct ? 'Chính xác' : 'Chưa đúng'} · {word.en} — {word.meaning}
               </p>
+              {writing && <Phonetic word={word} />}
               {writing && <PhraseCorrection word={word} answer={result} />}
-            </>
+            </div>
           )}
           <button className="btn" onClick={() => update(advance)}>
             {last ? 'Xem kết quả' : 'Tiếp theo'}
@@ -253,13 +274,16 @@ function Question({ session, word, catalog, update, busy }) {
 export default function Exercises(props) {
   const { ids, index, mode, answers } = props.session
   const matching = mode === 'matching'
+  // Skips advance the cursor without adding a row to the graded answers.
+  const result = answers.find((a) => a.wordId === ids[index])
+  const progress = mode === 'writing' ? index + Number(!!result) : answers.length
   return (
     <div className="paper panel exercise">
       <span className="eyebrow">
         {matching ? 'Đã ghép ' + answers.length : 'Câu ' + (index + 1)} / {ids.length}
       </span>
-      <Progress value={answers.length} total={ids.length} label="Tiến độ bài luyện" />
-      {matching ? <Matching {...props} /> : <Question key={index} {...props} />}
+      <Progress value={progress} total={ids.length} label="Tiến độ bài luyện" />
+      {matching ? <Matching {...props} /> : <Question key={index} {...props} result={result} />}
     </div>
   )
 }

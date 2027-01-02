@@ -58,6 +58,19 @@ test.each(decks)(
   },
 )
 
+test('both IPA readings cover the active catalog and follow the sense of each entry', () => {
+  const ipa = JSON.parse(readFileSync('src/content/ipa.json', 'utf8'))
+  expect(Object.keys(ipa).sort()).toEqual(Object.keys(byId).sort())
+  expect(words.every((w) => w.ipa.us && w.ipa.uk)).toBe(true)
+  expect(byId['A1:use'].ipa.us).toBe('/juːz/')
+  expect(byId['A2:use'].ipa.us).toBe('/juːs/')
+  expect(byId['A1:close'].ipa.uk).toBe('/kləʊz/')
+  expect(byId['A2:close'].ipa.uk).toBe('/kləʊs/')
+  expect(byId['A1:present'].ipa.us).toBe('/ˈprezənt/')
+  expect(byId['A2:present'].ipa.us).toBe('/prɪˈzent/')
+  expect(byId['A2:phrase:a piece of furniture'].ipa.uk).toBe('/ə piːs əv ˈfɜːnɪtʃə/')
+})
+
 test('source identity preserves English homographs and multiword Oxford keys', () => {
   expect(Object.keys(byId)).toHaveLength(2303)
   expect(new Set(topics.map((t) => t.id)).size).toBe(55)

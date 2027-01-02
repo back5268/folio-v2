@@ -12,7 +12,7 @@ for (const entry of readdirSync('dist', { recursive: true })) {
   assert(
     stat.isFile() &&
       stat.size > 0 &&
-      /^(index\.html|folio\.svg|assets\/[\w.-]+\.(js|css|woff2|webp))$/.test(path),
+      /^(index\.html|folio\.svg|ipa-license\.txt|assets\/[\w.-]+\.(js|css|woff2|webp))$/.test(path),
     'Tệp trống hoặc nằm ngoài danh sách xuất bản: ' + path,
   )
   files.add(path)
@@ -21,6 +21,7 @@ for (const entry of readdirSync('dist', { recursive: true })) {
 function checkUrl(url, source) {
   assert(url.startsWith(base) && files.has(url.slice(base.length)), source + ' → ' + url)
 }
+assert(files.has('ipa-license.txt'))
 const html = readFileSync('dist/index.html', 'utf8')
 const links = Array.from(html.matchAll(/(?:href|src)="([^"]+)"/g), (m) => m[1])
 for (const link of links) checkUrl(link, 'index.html')

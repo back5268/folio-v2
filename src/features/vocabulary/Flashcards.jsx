@@ -21,7 +21,7 @@ import { shuffle } from '../../services/practice'
 import { grades, preview } from '../../services/scheduler'
 import { AudioButton, Dialog, IconButton, Progress } from '../../components/UI'
 import { CardSettings } from '../settings/Settings'
-import { WordDetails, SaveButton, toggleSave } from './WordList'
+import { Phonetic, WordDetails, SaveButton, toggleSave } from './WordList'
 
 function Ratings({ id, busy, onRate }) {
   const now = useNow()
@@ -46,7 +46,7 @@ function Ratings({ id, busy, onRate }) {
     </div>
   )
 }
-function FlashFace({ word, back, flipped, reverse, accent, flip, details, note, topicName }) {
+function FlashFace({ word, back, flipped, reverse, flip, details, note, topicName }) {
   const showEnglish = reverse === back
   const phrase = word.contentType === 'phrase'
   const style = phrase
@@ -77,12 +77,12 @@ function FlashFace({ word, back, flipped, reverse, accent, flip, details, note, 
         <h1 lang={showEnglish ? 'en' : 'vi'} className={showEnglish ? style : 'meaning'}>
           {showEnglish ? word.en : word.meaning}
         </h1>
+        {showEnglish && <Phonetic word={word} />}
         {topicName && (
           <small className="word-topic">
             {word.level} · {topicName}
           </small>
         )}
-        {showEnglish && word.ipa?.[accent] && <p className="ipa">{word.ipa[accent]}</p>}
         {back && (
           <>
             {word.formula && <div className="card-formula">{word.formula}</div>}
@@ -119,7 +119,7 @@ function FlashFace({ word, back, flipped, reverse, accent, flip, details, note, 
   )
 }
 export default function Flashcards({ session, word, busy, update, catalog, words }) {
-  const { axis, reverse, accent, autoSpeak } = useFolio((s) => s.preferences)
+  const { axis, reverse, autoSpeak } = useFolio((s) => s.preferences)
   const configure = useFolio((s) => s.configure)
   const { ids, index, ratings } = session
   const entry = useLiveQuery(() => db.entries.get(word.id), [word.id])
@@ -197,7 +197,7 @@ export default function Flashcards({ session, word, busy, update, catalog, words
               {[false, true].map((back) => (
                 <FlashFace
                   key={String(back)}
-                  {...{ word, back, flipped, reverse, accent, flip }}
+                  {...{ word, back, flipped, reverse, flip }}
                   topicName={
                     session.plan && catalog.topics.find((t) => t.id === word.topicId)?.title
                   }

@@ -1,4 +1,5 @@
 import { notes } from '../content/usage.js'
+import pronunciations from '../content/ipa.json' with { type: 'json' }
 import { normalize } from './practice.js'
 
 // Import guards for the supplied releases. The UI counts the actual records.
@@ -80,10 +81,11 @@ export function readContent(sources, phrases = {}) {
       const group = groups.get(topicId)
       check(group.title === match[2], row.topic)
       group.count++
-      const ipa =
-        row.ipa || row.ipaUS || row.ipaUK
-          ? { us: row.ipaUS || row.ipa, uk: row.ipaUK || row.ipa }
-          : undefined
+      // The same spelling can have different readings in different decks (use, close).
+      const ipa = {
+        us: row.ipaUS || row.ipa || pronunciations[id]?.us,
+        uk: row.ipaUK || row.ipa || pronunciations[id]?.uk,
+      }
       words.push({
         ...row,
         sourceDataset,

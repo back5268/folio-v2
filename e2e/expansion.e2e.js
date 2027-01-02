@@ -236,10 +236,14 @@ test('phrase exercises, both multiple choice directions, guided learning, test a
   await open(p, '/a1-phrase-01')
   await button(p, 'Trắc nghiệm').click()
   await expect(p.locator('.prompt')).toHaveText('good morning')
+  await expect(p.locator('.exercise .ipa')).toHaveText('/ɡʊd ˈmɔːrnɪŋ/')
   await p.locator('.options button').filter({ hasText: 'chào buổi sáng' }).click()
   await expect(p.locator('.feedback')).toContainText('Chính xác')
   await button(p, 'Tiếp theo').click()
   await expect(p.locator('.prompt')).toHaveText('chào buổi chiều')
+  await expect(
+    p.locator('.options button').filter({ hasText: 'good afternoon' }).locator('.ipa'),
+  ).toHaveText('/ɡʊd ˌæftɚˈnuːn/')
   await p.locator('.options button').filter({ hasText: 'good afternoon' }).click()
   await expect(p.locator('.feedback')).toContainText('Chính xác')
   await p.reload()
@@ -247,6 +251,7 @@ test('phrase exercises, both multiple choice directions, guided learning, test a
   await open(p, '/a1-phrase-01')
   await p.locator('.modes button').filter({ hasText: 'Điền từ' }).click()
   await expect(p.locator('.prompt')).toHaveText('_____, Anna.')
+  await expect(p.locator('.exercise .ipa')).toHaveCount(0)
   await p.locator('.response').fill(' GOOD   morning!')
   await button(p, 'Kiểm tra').click()
   await expect(p.locator('.feedback')).toContainText('Chính xác')
@@ -262,8 +267,10 @@ test('phrase exercises, both multiple choice directions, guided learning, test a
   await p.locator('.options button').filter({ hasText: 'chào buổi sáng' }).click()
   await p.locator('.options button').filter({ hasText: 'good afternoon' }).click()
   await p.locator('.response').fill('good')
+  await expect(p.locator('.exercise .ipa')).toHaveCount(0)
   await button(p, 'Nộp bài').click()
   await expect(p.locator('.results h1')).toHaveText('Đúng 2/3 câu')
+  await expect(p.locator('.results .ipa')).toHaveCount(3)
   await expect(p.locator('.correction mark').first()).toHaveText('evening')
 })
 
@@ -328,6 +335,35 @@ test('same Vietnamese meaning and length has a disambiguating cue, with strict s
   await expect(p.locator('.correction mark')).toHaveText(['learn', 'study'])
 })
 
+test('phrase IPA follows the saved accent, stays on the English side and waits for grading', async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 360, height: 800 })
+  await open(p, '/a1-phrase-01')
+  const row = p.locator('.word-row').first()
+  await expect(row.locator('.ipa')).toHaveText('/ɡʊd ˈmɔːrnɪŋ/')
+  await row.locator('.word-info').click()
+  await expect(dialog(p).locator('.ipa')).toHaveText('/ɡʊd ˈmɔːrnɪŋ/')
+  await p.keyboard.press('Escape')
+  await button(p, 'Flashcard').click()
+  await expect(face(p).locator('.ipa')).toHaveText('/ɡʊd ˈmɔːrnɪŋ/')
+  await button(p, 'Cài đặt').click()
+  await p.getByLabel('Giọng đọc').selectOption('uk')
+  await p.keyboard.press('Escape')
+  await expect(face(p).locator('.ipa')).toHaveText('/ɡʊd ˈmɔːnɪŋ/')
+  await p.keyboard.press('Space')
+  await expect(heading(p)).toHaveText('chào buổi sáng')
+  await expect(face(p).locator('.ipa')).toHaveCount(0)
+  await open(p, '/a1-phrase-01/writing')
+  await p.reload()
+  await p.locator('.response').fill('good morning')
+  await expect(p.locator('.exercise .ipa')).toHaveCount(0)
+  await p.locator('.response').press('Enter')
+  await expect(p.locator('.feedback .ipa')).toHaveText('/ɡʊd ˈmɔːnɪŋ/')
+  await button(p, 'Tiếp theo').click()
+  await expect(p.locator('.exercise .ipa')).toHaveCount(0)
+})
+
 test('writing compares lend and borrow, keeps the score and restores feedback on reload', async ({
   page: p,
 }) => {
@@ -338,7 +374,9 @@ test('writing compares lend and borrow, keeps the score and restores feedback on
   const input = p.locator('.response')
   const feedback = p.locator('.feedback')
   await input.fill('  BoRRoW  ')
+  await expect(p.locator('.exercise .ipa')).toHaveCount(0)
   await input.press('Enter')
+  await expect(feedback.locator('.ipa')).toHaveText('/lend/')
   await expect(feedback).toContainText('Chưa đúng')
   const lines = feedback.locator('.correction div')
   const comparison = ['Đáp án đúng · lend — cho mượn; cho vay', 'Từ bạn nhập · BoRRoW — mượn; vay']

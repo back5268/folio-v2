@@ -6,6 +6,13 @@ const read = (name) => new TextDecoder('utf8', { fatal: true }).decode(readFileS
 const vocabulary = Object.fromEntries(levels.map((l) => [l, read('Oxford_' + l + '.tsv')]))
 const phrases = Object.fromEntries(levels.map((l) => [l, read('Folio_Phrases_' + l + '.tsv')]))
 const { words, topics } = readContent(vocabulary, phrases)
+for (const word of words) {
+  for (const accent of ['us', 'uk']) {
+    const ipa = word.ipa[accent]
+    if (!ipa || !/^\/[abdefhijklmnoprstuvwzæðŋɑɒɔəɚɜɝɡɪʃʊʌʒˈˌːθ…, ]+\/$/.test(ipa))
+      throw Error('Phiên âm không hợp lệ ' + word.id + ' (' + accent + ')')
+  }
+}
 const reference = JSON.parse(read('Folio_Grammar_Reference.json'))
 const groups = indexReference(reference)
 const sections = groups.flatMap((g) => g.sections).filter((s) => s.number)

@@ -324,6 +324,17 @@ main.container-folio {
 .word-row small {
   display: block;
 }
+.ipa {
+  display: block;
+  color: var(--muted);
+  font: 450 0.96rem/1.5 var(--font);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.word-info .ipa {
+  margin-block: 2px;
+  font-size: 0.9rem;
+}
 .word-info {
   text-align: left;
   display: grid;

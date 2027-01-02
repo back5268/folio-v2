@@ -417,6 +417,23 @@ kbd {
   gap: 8px;
   overflow-wrap: anywhere;
 }
+.prompt + .ipa {
+  margin: -20px 0 20px;
+  text-align: center;
+  font-size: 1.08rem;
+}
+.answer-text {
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+.answer-text .ipa {
+  margin-top: 4px;
+}
+.options .ipa,
+.pairs .ipa {
+  font-size: 0.88rem;
+  color: inherit;
+}
 .pairs {
   display: grid;
   grid-template-columns: 2fr 3fr;
@@ -628,7 +645,7 @@ kbd {
   padding: 2px 4px;
   font-weight: 630;
 }
-.correction div + div mark {
+.correction div ~ div mark {
   color: var(--error);
   background: #db725222;
 }

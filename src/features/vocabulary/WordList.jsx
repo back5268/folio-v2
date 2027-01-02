@@ -118,6 +118,17 @@ export function NoteEditor({ id, initial = '', onClose }) {
     </form>
   )
 }
+export function Phonetic({ word }) {
+  const accent = useFolio((s) => s.preferences.accent)
+  const ipa = word.ipa?.[accent]
+  if (!ipa) return null
+  return (
+    <span className="ipa" lang={accent === 'uk' ? 'en-GB-fonipa' : 'en-US-fonipa'}>
+      {ipa}
+    </span>
+  )
+}
+
 function ItemInfo({ word }) {
   return (
     <small className="item-info">
@@ -206,7 +217,6 @@ function Details({ word, onClose, follow, previous }) {
     }),
     [id],
   )
-  const accent = useFolio((s) => s.preferences.accent)
   if (!data) return null
   const { entry, card, attempts } = data
   const status = stats(entry, card)
@@ -220,7 +230,8 @@ function Details({ word, onClose, follow, previous }) {
       )}
       <div className="between">
         <span>
-          <ItemInfo word={word} /> {word.ipa?.[accent] || ''}
+          <Phonetic word={word} />
+          <ItemInfo word={word} />
         </span>
         <div className="flex">
           <AudioButton text={word.en} />
@@ -310,6 +321,7 @@ export function WordList({ words, lib, selected, select, offset = 0, onMore }) {
             <button className="word-info" onClick={() => set(w)}>
               <span>
                 <strong lang="en">{w.en}</strong>
+                <Phonetic word={w} />
                 <ItemInfo word={w} />
               </span>
               <span>

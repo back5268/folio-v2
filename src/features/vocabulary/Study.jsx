@@ -22,7 +22,7 @@ import { CombinedSetup } from './CombinedSetup'
 import { modes } from './launch'
 import Flashcards from './Flashcards'
 import Exercises, { PhraseCorrection } from './Exercises'
-import { SaveButton } from './WordList'
+import { Phonetic, SaveButton } from './WordList'
 import './study.css'
 
 export default function Study() {
@@ -54,6 +54,13 @@ export default function Study() {
     />
   )
 }
+function score(answers, total) {
+  if (!answers.length) return 'Chưa trả lời câu nào'
+  const correct = answers.filter((a) => a.correct).length
+  const skipped = total - answers.length
+  return `Đúng ${correct}/${answers.length} câu` + (skipped ? ` · Bỏ qua ${skipped} câu` : '')
+}
+
 function Session({ catalog, topic, mode: initialMode, title, back, saved, size }) {
   const [session, setSession] = useState(
     () =>
@@ -179,7 +186,7 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
                     ids.length +
                     ' ' +
                     unit(scopeOf(words).contentType)
-                  : 'Đúng ' + answers.filter((a) => a.correct).length + '/' + ids.length + ' câu'}
+                  : score(answers, ids.length)}
               </h1>
               <div className="row">
                 {!!wrong.length && (
@@ -218,6 +225,7 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
               <div className="result-row" key={w.id}>
                 <div>
                   <strong>{w.en}</strong> · {w.meaning}
+                  <Phonetic word={w} />
                   <p className={a && !a.correct ? 'error' : ''}>
                     {cards
                       ? (grades[ratings[w.id] - 1] ?? 'Chưa đánh giá')
