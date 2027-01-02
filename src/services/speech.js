@@ -1,5 +1,5 @@
 import { studySound } from '../features/dashboard/noise'
-import { feedbackDelay } from './feedback'
+import { afterFeedback } from './feedback'
 import { createUtterance } from './utterance'
 
 let cancel
@@ -11,10 +11,10 @@ export function playSpeech(text, preferences, notify, setSpeaking) {
   stopSpeech()
   if (!preferences.speechVolume) return
   window.dispatchEvent?.(new Event('folio:pronounce'))
-  let timer
+  let cancelWait
   function finish() {
     if (cancel !== stop) return
-    clearTimeout(timer)
+    cancelWait?.()
     cancel = null
     studySound('vocab', false)
     setSpeaking(null)
@@ -48,12 +48,9 @@ export function playSpeech(text, preferences, notify, setSpeaking) {
   studySound('vocab', true)
   cancel = stop
   setSpeaking(text)
-  const start = () => {
+  cancelWait = afterFeedback(() => {
     if (cancel !== stop) return
     if (document.hidden) return stop()
     voice.start()
-  }
-  const delay = feedbackDelay()
-  if (delay > 0) timer = setTimeout(start, delay)
-  else queueMicrotask(start)
+  })
 }

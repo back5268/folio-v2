@@ -28,8 +28,12 @@ export function armFeedback(e, prefs) {
   }
 }
 
-export function feedbackDelay() {
-  return playing ? Math.max(0, (playing.end - context.currentTime) * 1000) : 0
+export function afterFeedback(start) {
+  // Wait for the audio clock, even when the browser's timers run ahead of it.
+  const last = playing?.nodes.at(-1)
+  if (!last) return queueMicrotask(start)
+  last.addEventListener('ended', start, { once: true })
+  return () => last.removeEventListener('ended', start)
 }
 
 export function silence() {
@@ -65,7 +69,7 @@ export function playCue(name, { sound, volume }) {
     const bus = context.createGain()
     bus.gain.value = 0.29 * (volume / 100) * balance[name]
     bus.connect(context.destination)
-    const cue = { bus, nodes: [], start: now, end: now }
+    const cue = { bus, nodes: [], start: now }
     playing = cue
     for (const [i, hz] of tones[name].entries()) {
       const node = context.createOscillator()
@@ -81,8 +85,7 @@ export function playCue(name, { sound, volume }) {
       node.connect(envelope)
       envelope.connect(bus)
       node.start(start)
-      cue.end = start + 0.19
-      node.stop(cue.end)
+      node.stop(start + 0.19)
       cue.nodes.push(node)
     }
     cue.nodes.at(-1).onended = () => {

@@ -3,7 +3,9 @@ import { useParams, useLocation, Link } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { BackLink, Loading, Empty, AudioButton } from '../../components/UI'
 import { db } from '../../database/db'
-import { useFolio, onFailure, cue } from '../../stores/useFolio'
+import { useFolio, onFailure, cue, speak } from '../../stores/useFolio'
+import { stopSpeech } from '../../services/speech'
+import { silence } from '../../services/feedback'
 import {
   activeSession,
   createSession,
@@ -73,6 +75,7 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
     initial.current = null
   }, [])
   const lock = useRef(false)
+  const page = useRef(null)
   const [busy, setBusy] = useState(false)
   const [limit, show] = useState(40)
   const [setup, configure] = useState(null)
@@ -99,14 +102,21 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
     setBusy(true)
     try {
       let next = kind === 'new' ? patch : { ...session, ...patch }
+      if (mode === 'writing' && (next.index !== index || next.done || kind === 'new')) {
+        stopSpeech()
+        silence()
+      }
       if (kind === 'undo') next = await undo(session)
       else if (kind === 'rate') {
         if (!(await rate(next, word.id, payload))) return
         cue('card')
       } else if (kind === 'answer') {
         if (!(await answer(next, payload))) return
+        if (!page.current) return
         if (mode !== 'test') cue(payload.correct ? 'correct' : 'incorrect')
         else if (next.done) cue('test')
+        // Only a newly committed answer can trigger speech. Restored feedback stays silent.
+        if (mode === 'writing' && useFolio.getState().preferences.autoSpeak) speak(word.en)
       } else await writeSession(next)
       // A new combined run is mounted once by the live query above. Rendering it
       // here first would reset a just-flipped card or typed response on remount.
@@ -134,7 +144,7 @@ function Session({ catalog, topic, mode: initialMode, title, back, saved, size }
   }
   const combined = { ...data, change, configure }
   return (
-    <div className="study-page">
+    <div className="study-page" ref={page}>
       {setup && (
         <CombinedSetup
           session={session}

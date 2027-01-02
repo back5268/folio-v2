@@ -7,10 +7,14 @@ const feedbackLevel = (p) => p.getByRole('slider', { name: 'Âm lượng phản 
 async function instrument(p) {
   await p.addInitScript(() => {
     window.events = []
+    window.readings = []
     window.AudioContext = class extends AudioContext {
       createOscillator() {
         const node = super.createOscillator()
         const start = node.start.bind(node)
+        const cue = { ended: false }
+        window.cue = cue
+        node.addEventListener('ended', () => (cue.ended = true))
         node.start = (time) => {
           window.events.push(node.frequency.value)
           start(time)
@@ -25,9 +29,15 @@ async function instrument(p) {
     }
     Object.defineProperty(window, 'speechSynthesis', {
       value: {
-        getVoices: () => [{ lang: 'en-US', localService: true }],
+        getVoices: () => ['en-US', 'en-GB'].map((lang) => ({ lang, localService: true })),
         speak: (msg) => {
           window.events.push([msg.text, Number(msg.volume.toFixed(2))])
+          window.readings.push({
+            lang: msg.voice.lang,
+            rate: Number(msg.rate.toFixed(2)),
+            cueEnded: window.cue?.ended,
+          })
+          window.finishReading = msg.onend
           msg.onstart()
         },
         cancel: () => window.events.push('cancel'),
@@ -158,4 +168,123 @@ test('review cue precedes pronunciation and test answers stay private until subm
   await p.locator('.options button').first().click()
   await expect(p.locator('.results')).toBeVisible()
   expect(await events(p)).toEqual([...before, 523, 659, 784])
+})
+
+test('writing reads only the committed answer once after feedback and respects saved voice settings', async ({
+  page: p,
+}) => {
+  await instrument(p)
+  await p.goto('./#/vocabulary/a2-04')
+  await button(p, 'Cài đặt').click()
+  await p.getByLabel('Tự đọc từ tiếng Anh').check()
+  await p.getByLabel('Giọng đọc').selectOption('uk')
+  await p.getByLabel('Tốc độ đọc').selectOption('1.2')
+  await voiceLevel(p).fill('63')
+  await p.keyboard.press('Escape')
+  await p.getByRole('searchbox').fill('furniture')
+  await p.getByLabel('Chọn furniture', { exact: true }).check()
+  await button(p, 'Luyện viết').click()
+  const field = p.locator('.response')
+  await expect(field).toBeVisible()
+  await p.reload()
+  await field.fill('  FURNITURE ')
+  expect(await events(p)).toEqual([])
+  await field.press('Enter')
+  await expect(p.locator('.feedback')).toContainText('Chính xác · furniture')
+  const sequence = [523, 659, ['furniture', 0.63]]
+  await expect.poll(() => events(p)).toEqual(sequence)
+  const [reading] = await p.evaluate(() => window.readings)
+  expect(reading).toMatchObject({ lang: 'en-GB', rate: 1.2, cueEnded: true })
+  await p.evaluate(() => window.finishReading())
+  await button(p, 'Cài đặt').click()
+  await p.keyboard.press('Escape')
+  await expect(button(p, 'Nghe phát âm · furniture')).toBeVisible()
+  expect(await events(p)).toEqual(sequence)
+  await p.reload()
+  await expect(p.locator('.feedback')).toContainText('Chính xác')
+  expect(await events(p)).toEqual([])
+  await button(p, 'Nghe phát âm · furniture').click()
+  await expect.poll(() => events(p)).toEqual([['furniture', 0.63]])
+  await button(p, 'Xem kết quả').click()
+  await expect(p.locator('.results h1')).toHaveText('Đúng 1/1 câu')
+  expect(await events(p)).toEqual([['furniture', 0.63], 'cancel'])
+})
+
+test.describe('mobile writing', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+  test('combined phrases read the correct phrase on a mistake and keep manual playback when disabled', async ({
+    page: p,
+  }) => {
+    await instrument(p)
+    await p.goto('./#/vocabulary')
+    await button(p, 'Cài đặt').tap()
+    await p.getByLabel('Tự đọc từ tiếng Anh').check()
+    await p.keyboard.press('Escape')
+    await button(p, 'Cụm từ (250)').tap()
+    await button(p, 'Chọn nhiều chủ đề').tap()
+    for (let i = 0; i < 2; i++) await p.locator('.topic').nth(i).tap()
+    await button(p, 'Bắt đầu học').tap()
+    const modal = p.getByRole('dialog')
+    await modal.getByLabel('Thứ tự học').selectOption('topic')
+    await modal.getByLabel('Chế độ học', { exact: true }).selectOption('writing')
+    await button(modal, 'Bắt đầu học').tap()
+    const field = p.locator('.response')
+    await field.fill('good night')
+    expect(await events(p)).toEqual([])
+    await button(p, 'Kiểm tra').tap()
+    await expect(p.locator('.feedback')).toContainText('Chưa đúng')
+    const sequence = [330, 294, ['good morning', 1]]
+    await expect.poll(() => events(p)).toEqual(sequence)
+    expect(await p.evaluate(() => window.readings[0].cueEnded)).toBe(true)
+    await expect(p.locator('.exercise .eyebrow')).toContainText('Câu 1 /')
+    await button(p, 'Tiếp theo').tap()
+    await expect(p.locator('.exercise .eyebrow')).toContainText('Câu 2 /')
+    expect(await events(p)).toEqual([...sequence, 'cancel'])
+    await button(p, 'Cài đặt').tap()
+    await p.getByLabel('Tự đọc từ tiếng Anh').uncheck()
+    await p.getByRole('switch', { name: 'Âm thanh phản hồi' }).uncheck()
+    await p.keyboard.press('Escape')
+    await field.fill('good afternoon')
+    await button(p, 'Kiểm tra').tap()
+    await expect(p.locator('.feedback')).toContainText('Chính xác')
+    expect(await events(p)).toEqual([...sequence, 'cancel'])
+    await button(p, 'Nghe phát âm · good afternoon').tap()
+    await expect.poll(() => events(p)).toEqual([...sequence, 'cancel', ['good afternoon', 1]])
+  })
+})
+
+test('writing cancels queued speech when jumping to the next word and works without cues', async ({
+  page: p,
+}) => {
+  await instrument(p)
+  await p.goto('./#/vocabulary/a1-01/writing')
+  await button(p, 'Cài đặt').click()
+  await p.getByLabel('Tự đọc từ tiếng Anh').check()
+  await p.keyboard.press('Escape')
+  const field = p.locator('.response')
+  await field.fill('wrong')
+  // Advance as soon as feedback renders, without a Playwright round trip during the cue.
+  await p.locator('.exercise').evaluate((panel) => {
+    const observer = new MutationObserver(() => {
+      const next = panel.querySelector('.feedback button')
+      if (!next) return
+      observer.disconnect()
+      next.click()
+    })
+    observer.observe(panel, { childList: true, subtree: true })
+  })
+  await field.press('Enter')
+  await expect(p.locator('.exercise .eyebrow')).toContainText('Câu 2 /')
+  await expect.poll(() => p.evaluate(() => window.cue.ended)).toBe(true)
+  expect(await events(p)).toEqual([330, 294])
+  await button(p, 'Cài đặt').click()
+  await p.getByRole('switch', { name: 'Âm thanh phản hồi' }).uncheck()
+  await p.keyboard.press('Escape')
+  await field.fill('borrow')
+  await field.press('Enter')
+  await expect(p.locator('.feedback')).toContainText('about')
+  await expect.poll(() => events(p)).toEqual([330, 294, ['about', 1]])
+  await button(p, 'Tiếp theo').press('Enter')
+  await expect(p.locator('.exercise .eyebrow')).toContainText('Câu 3 /')
+  expect(await events(p)).toEqual([330, 294, ['about', 1], 'cancel'])
 })
